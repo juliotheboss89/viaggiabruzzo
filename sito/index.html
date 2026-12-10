@@ -834,15 +834,19 @@ const ILL = {
   benessere: ['0 0 300 140', '<rect width="300" height="140" fill="#0B3954"/><ellipse cx="150" cy="105" rx="120" ry="22" fill="#3B82A0"/><ellipse cx="150" cy="105" rx="80" ry="12" fill="#7CC4E0"/><path d="M120 70 Q110 55 120 40 M150 70 Q140 55 150 40 M180 70 Q170 55 180 40" stroke="#D5E9F2" stroke-width="3" fill="none" stroke-linecap="round"/>'],
 };
 const fotoOk = id => typeof id === 'string' && /^[A-Za-z0-9_-]{8,64}$/.test(id);
+// 10/12/2026: sul sito pubblico le foto arrivano da Hotel Matrix (id uuid); nel prototipo su claude.ai restano gli asset (/_blob/)
+const HM_API = 'https://hotel-matrix-uhb4.vercel.app/api/portal';
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const blobSrc = id => UUID_RE.test(id) ? `${HM_API}?a=photo&id=${id}` : '/_blob/' + id;
 const fotoDi = x => (x && Array.isArray(x.foto) ? x.foto.filter(fotoOk) : []);
 const copScelte = x => { const fs = fotoDi(x); return (x && Array.isArray(x.copertine) ? x.copertine : []).filter(f => fs.includes(f)); };
 const copDi = x => { const c = copScelte(x); return c.length ? c : fotoDi(x).slice(0, 1); };
 function carosello(x, alt, cls = 'ill', style = '') {
   const c = copDi(x);
   if (c.length < 2) return '';
-  return `<span class="carosello ${cls}" style="${style}" role="img" aria-label="${h(alt)}: ${c.length} foto a rotazione">${c.map((f, i) => `<img class="car-img${i ? '' : ' on'}" src="/_blob/${f}" alt="" decoding="async">`).join('')}<span class="car-nav prev" role="button" tabindex="0" aria-label="Foto precedente">‹</span><span class="car-nav next" role="button" tabindex="0" aria-label="Foto successiva">›</span></span>`;
+  return `<span class="carosello ${cls}" style="${style}" role="img" aria-label="${h(alt)}: ${c.length} foto a rotazione">${c.map((f, i) => `<img class="car-img${i ? '' : ' on'}" src="${h(blobSrc(f))}" alt="" decoding="async">`).join('')}<span class="car-nav prev" role="button" tabindex="0" aria-label="Foto precedente">‹</span><span class="car-nav next" role="button" tabindex="0" aria-label="Foto successiva">›</span></span>`;
 }
-const imgFoto = (id, alt, cls = 'ill', style = '') => `<img class="${cls}" style="${style}" src="/_blob/${id}" alt="${h(alt)}" loading="lazy">`;
+const imgFoto = (id, alt, cls = 'ill', style = '') => `<img class="${cls}" style="${style}" src="${h(blobSrc(id))}" alt="${h(alt)}" loading="lazy">`;
 function galleriaCamera(c, tema) {
   const fs = fotoDi(c);
   if (!fs.length) return illu(tema, 'Segnaposto foto: ' + c.nome, 'cimg');
@@ -2292,12 +2296,50 @@ function carSposta(btn) {
 }
 document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('.car-nav'); if (!b) return; ev.preventDefault(); ev.stopPropagation(); carSposta(b); }, true);
 document.addEventListener('keydown', ev => { const b = ev.target.closest && ev.target.closest('.car-nav'); if (!b || (ev.key !== 'Enter' && ev.key !== ' ')) return; ev.preventDefault(); ev.stopPropagation(); carSposta(b); }, true);
+/* ---------- sito pubblico: testi da dati.json, foto e descrizioni da Hotel Matrix ---------- */
+const normNome = x => ' ' + String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/serenity/g, 'standard').replace(/dependance/g, 'depandance')
+  .replace(/[^a-z0-9]+/g, ' ').replace(/ (camera|appartamento|il|la|lo|l) /g, ' ').replace(/ (camera|appartamento|il|la|lo|l) /g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+function tipoPerCamera(c, tipi, i, n) {
+  const a = normNome(c.nome).trim(), w = a.split(' ');
+  let t = tipi.find(x => normNome(x.name).trim() === a) || tipi.find(x => { const b = normNome(x.name).trim(); return b && (a.includes(b) || b.includes(a)); })
+    || tipi.find(x => { const b = normNome(x.name).trim().split(' '); return b.length && b.every(k => w.includes(k)); });
+  if (!t && n === 1 && tipi.length === 1) t = tipi[0];
+  return t || null;
+}
+function applicaCatalogo(cat) {
+  const perId = new Map((Array.isArray(cat) ? cat : []).map(p => [p.id, p]));
+  for (const s of D.strutture) {
+    const p = s.hotelMatrix && perId.get(s.hotelMatrix.id); if (!p) continue;
+    const tipi = p.room_types || [], cam = s.camere || [], usati = new Set();
+    cam.forEach((c, i) => { const t = tipoPerCamera(c, tipi, i, cam.length); if (!t) return; usati.add(t.id);
+      c.foto = (t.photos || []).map(f => f.id); c.matrix = { room_type_id: t.id };
+      if (!c.descrizione && t.description) c.descrizione = t.description; });
+    const tutte = [], prime = [];
+    for (const t of tipi) { const fs = (t.photos || []).map(f => f.id); if (fs[0] && !prime.includes(fs[0])) prime.push(fs[0]); }
+    for (const t of tipi) for (const f of (t.photos || [])) if (!tutte.includes(f.id)) tutte.push(f.id);
+    s.foto = [...prime, ...tutte.filter(f => !prime.includes(f))].slice(0, 30);
+    s.copertine = (prime.length > 1 ? prime : s.foto).slice(0, 4);
+  }
+}
+async function caricaStatico() {
+  S.dbStato = 'statico';
+  try {
+    const dati = await fetch('dati.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(new Error('dati ' + r.status)));
+    for (const k of Object.keys(D)) if (Array.isArray(dati[k])) D[k] = dati[k];
+    for (const k of Object.keys(D)) S.arrivati.add(k);
+    render();
+  } catch (e) { console.warn('dati', e); S.dbStato = 'assente'; render(); return; }
+  try {
+    const cat = await fetch(HM_API + '?a=catalog').then(r => r.ok ? r.json() : Promise.reject(new Error('catalogo ' + r.status)));
+    applicaCatalogo(cat); aggiorna();
+  } catch (e) { console.warn('catalogo Hotel Matrix', e); }
+}
 function avvio() {
   const hv = (location.hash || '').slice(1);
   if (HASH.includes(hv)) S.view = hv;
   render();
   const C = window.claude;
-  if (!C || !C.use) { S.dbStato = 'assente'; S.sampleStato = 'assente'; render(); return; }
+  if (!C || !C.use) { S.sampleStato = 'assente'; caricaStatico(); return; }
   C.use('db').then(db => {
     if (!db) { S.dbStato = 'assente'; render(); return; }
     S.db = db; S.dbStato = 'pronto'; subProc();

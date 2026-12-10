@@ -12,6 +12,17 @@ if (existsSync(OUT)) rmSync(OUT, { recursive: true });
 mkdirSync(OUT, { recursive: true });
 const copia = (a, b) => { for (const f of readdirSync(a)) { const p = join(a, f), q = join(b, f); if (statSync(p).isDirectory()) { mkdirSync(q, { recursive: true }); copia(p, q); } else copyFileSync(p, q); } };
 copia(SRC, OUT);
+// 10/12/2026: i contenuti del portale (strutture, esperienze, domande, contatti) stanno in dati/*.json e finiscono in dist/dati.json.
+// Foto, descrizioni delle camere, prezzi e disponibilità arrivano dal vivo da Hotel Matrix (api/portal?a=catalog e api/vetrina).
+const leggi = f => JSON.parse(readFileSync(join(R, 'dati', f), 'utf8'));
+const dati = {
+  strutture: leggi('strutture.json'),
+  esperienze: leggi('esperienze.json'),
+  info: leggi('info.json').map(i => ({ ...i, visibilita: 'sito' })),
+  impostazioni: [{ id: 'contatti', telefono: '0858542272', whatsapp: '3465297835', dalle: '08:00', alle: '23:00' }],
+  articoli: [], eventi: [], consigliati: [], domande: [], prenotazioni: [],
+};
+writeFileSync(join(OUT, 'dati.json'), JSON.stringify(dati));
 let idx = readFileSync(join(OUT, 'index.html'), 'utf8');
 if (!/<html[^>]*lang=/i.test(idx)) idx = idx.replace(/<html/i, '<html lang="it"');
 if (ORIGINE && !/rel="canonical"/.test(idx)) idx = idx.replace(/<\/head>/i, `<link rel="canonical" href="${ORIGINE}/"></head>`);
