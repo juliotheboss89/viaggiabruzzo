@@ -775,6 +775,7 @@ const oraBreve = t => String(t || '').replace(/^0(?=\d)/, '').replace(/:00$/, ''
 const soloCifre = n => String(n || '').replace(/[^\d+]/g, '').replace(/^00/, '+');
 const waLink = n => { const d = soloCifre(n).replace(/^\+/, ''); return d ? `https://wa.me/${d.length <= 10 ? '39' + d : d}` : ''; };
 function bannerIA(home = false) {
+  if (statico()) return bannerSuMisura(home);
   const passi = [['calendario', 'Ci dici date e persone', 'e cosa vi piace: mare, sentieri, benessere, sapori.'], ['ia', 'L\'IA controlla le disponibilità', 'camere libere e posti nelle escursioni in quelle date, in tempo reale.'], ['spunta', 'Ricevi la proposta', 'alloggio ed esperienze giorno per giorno, con il totale già calcolato.']];
   const es = [['soggiorni', 'Halanus a Mare', '3 notti · Suite vista mare'], ['esperienze', 'Canoa sul fiume Tirino', 'Sabato · ore 9:30'], ['esperienze', 'Giornata in spiaggia a La Prora', 'Domenica · tutto il giorno']];
   return `<div class="ia-banner">
@@ -790,13 +791,30 @@ function bannerIA(home = false) {
       <div class="ia-cta">Metti tutto nel carrello</div></div>
   </div>`;
 }
+// 11/12/2026 (Dario): sul sito pubblico l'IA non c'è: la proposta la prepara il sistema con regole fisse e la conferma lo staff
+function bannerSuMisura(home = false) {
+  const passi = [['calendario', 'Ci dici date e persone', 'e cosa vi piace: mare, sentieri, benessere, sapori.'], ['soggiorni', 'Ti proponiamo alloggio ed esperienze', 'nella zona che preferisci, con i prezzi indicativi.'], ['spunta', 'Il nostro staff la conferma', 'controlla disponibilità e prezzi e ti ricontatta per prenotare.']];
+  const es = [['soggiorni', 'Halanus a Mare', '3 notti · Suite vista mare'], ['esperienze', 'Canoa sul fiume Tirino', 'Sabato · ore 9:30'], ['esperienze', 'Giornata in spiaggia a La Prora', 'Domenica · tutto il giorno']];
+  return `<div class="ia-banner">
+    <svg class="ia-onde" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 Q75 40 150 70 T300 70 T450 70 T600 70 V120 H0Z"/><path d="M0 90 Q75 65 150 90 T300 90 T450 90 T600 90 V120 H0Z"/></svg>
+    <div class="ia-testo"><span class="ia-tag">${ico('calendario')}Vacanza su misura</span>
+      <h2>Una proposta di viaggio in un minuto, <em>poi la confermiamo noi</em></h2>
+      <p>Ci dici date, persone e interessi: ti proponiamo un alloggio e qualche esperienza della zona. Prima di prenotare, il nostro staff controlla disponibilità e prezzi e ti ricontatta.</p>
+      <ol class="ia-passi">${passi.map(([i, t, d], k) => `<li><span class="ia-cerchio">${ico(i)}<span class="ia-n">${k + 1}</span></span><span><strong>${t}</strong> ${d}</span></li>`).join('')}</ol>
+      ${home ? '<button class="btn" data-go="pianifica">' + ico('calendario') + 'Prepara la mia proposta</button>' : '<button class="btn" data-act="vaiPiano">' + ico('calendario') + 'Crea la mia proposta</button>'}</div>
+    <div class="ia-mock" aria-hidden="true"><div class="ia-mock-h"><span class="ia-spark">${ico('spunta')}</span><span><strong>La tua proposta</strong><br><span class="small muted">Esempio · 3 giorni al mare</span></span></div>
+      ${es.map(([i, t, d]) => `<div class="ia-riga"><span class="ia-ico">${ico(i)}</span><span class="ia-r-t"><strong>${t}</strong><br><span class="small muted">${d}</span></span></div>`).join('')}
+      <div class="ia-tot"><span>Prezzo indicativo, confermato dallo staff</span><span class="ia-bar"></span></div>
+      <div class="ia-cta">Invia la richiesta</div></div>
+  </div>`;
+}
 function bloccoContatti(compatto = false) {
   const c = contatti(), aperto = apertoOra();
   const num = c.telefono || '[numero da inserire nel back-office]', wa = c.whatsapp || num;
   const stato = `<span class="chip ${aperto ? 'ok' : 'warn'}"><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block"></span>${aperto ? 'Adesso siamo disponibili' : `Ti rispondiamo dalle ${h(c.dalle)}`}</span>`;
   return `<div class="contatti${compatto ? ' compatto' : ''}">
     <div class="ct-testo"><p class="eyebrow" style="color:#7CC4E0">Vacanza su misura</p><h2 style="color:#fff">${compatto ? 'Preferisci parlare con una persona?' : 'Una persona vera, non un call center'}</h2>
-      <p>Chiamaci o scrivici su WhatsApp <strong>tutti i giorni dalle ${h(oraBreve(c.dalle))} alle ${h(oraBreve(c.alle))}</strong>. Ti risponde lo nostro staff, che le strutture e il territorio li conosce davvero: ti consigliamo, componiamo il viaggio insieme e lo prenotiamo per te, senza intermediari.</p>${stato}</div>
+      <p>Chiamaci o scrivici su WhatsApp <strong>tutti i giorni dalle ${h(oraBreve(c.dalle))} alle ${h(oraBreve(c.alle))}</strong>. Ti risponde il nostro staff, che le strutture e il territorio li conosce davvero: ti consigliamo, componiamo il viaggio insieme e lo prenotiamo per te, senza intermediari.</p>${stato}</div>
     <div class="ct-azioni">
       ${c.telefono ? `<div class="ct-num"><span class="small" style="color:#D5E9F2">${ico('telefono')} Telefono</span><a class="serif num ct-big" href="tel:${h(telLink(c.telefono))}">${h(formatoNum(c.telefono))}</a></div>
       <div class="ct-num"><span class="small" style="color:#D5E9F2">${ico('whatsapp')} WhatsApp</span><a class="serif num ct-big" href="${h(waLink(wa))}" target="_blank" rel="noopener">${h(formatoNum(wa))}</a></div>
@@ -837,7 +855,7 @@ const fotoOk = id => typeof id === 'string' && /^[A-Za-z0-9_-]{8,64}$/.test(id);
 // 10/12/2026: sul sito pubblico le foto arrivano da Hotel Matrix (id uuid); nel prototipo su claude.ai restano gli asset (/_blob/)
 const HM_API = 'https://hotel-matrix-uhb4.vercel.app/api/portal';
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const CENTRO_EMAIL = 'centroprenotazioniabruzzo@gmail.com';
+const CENTRO_EMAIL = 'prenotazioni@viaggiabruzzo.it';   // 11/12: sul sito si mostra solo l'indirizzo @viaggiabruzzo.it (le richieste dei moduli arrivano comunque al centro prenotazioni)
 const T0 = Date.now();
 const statico = () => !S.db;
 // 10/12/2026: sul sito pubblico domande e richieste di prenotazione arrivano per email al centro prenotazioni (via Hotel Matrix)
@@ -1194,7 +1212,7 @@ VIEWS.home = () => {
       <div class="grid scorri">${esp.map(cardEsperienza).join('')}</div></section>
     ${articoli().length ? `<section class="section"><div class="section-head"><div><h2>Guide d'Abruzzo</h2><p class="muted" style="margin:6px 0 0">Itinerari, sentieri e consigli pratici, scritti da chi vive qui.</p></div><button class="btn sec small" data-go="guide">Tutte le guide</button></div><div class="grid scorri">${articoli().slice(0, 3).map(cardArticolo).join('')}</div></section>` : ''}
     <section class="section">${bloccoContatti(true)}</section>
-    <section class="section"><div class="grid"><div><h3>Prenotazione diretta</h3><p class="muted">Prenoti con chi gestisce le strutture, senza intermediari.</p></div><div><h3>Cancellazione gratuita</h3><p class="muted">Sulle tariffe flessibili fino a 7 giorni prima dell'arrivo, direttamente online.</p></div><div><h3>Staff sul territorio</h3><p class="muted">Ti rispondiamo noi, in chat e al telefono, prima e durante il soggiorno.</p></div></div></section></div>`;
+    <section class="section"><div class="grid"><div><h3>Prenotazione diretta</h3><p class="muted">Prenoti con chi gestisce le strutture, senza intermediari.</p></div><div><h3>Condizioni chiare</h3><p class="muted">Cancellazione e caparra secondo le condizioni di ogni struttura, indicate prima di prenotare.</p></div><div><h3>Staff sul territorio</h3><p class="muted">Ti rispondiamo noi, in chat e al telefono, prima e durante il soggiorno.</p></div></div></section></div>`;
 };
 
 VIEWS.zona = () => {
@@ -1220,7 +1238,7 @@ VIEWS.cerca = () => {
       <h3 class="serif" style="font-size:25px;font-weight:400;color:var(--link)">${h(s.nome)}</h3>
       <span class="muted small">${h([TIPI[s.tipo], s.comune].filter(Boolean).join(' · '))}</span>
       ${best ? `<span style="font-weight:600">${h(best.camera.nome)}${best.quantita > 1 ? ` × ${best.quantita}` : ''}${best.camera.mq ? ` · ${best.camera.mq} m²` : ''}</span>
-        <span style="color:var(--ok);font-weight:700">Cancellazione gratuita fino al ${dataIT(best.prev.cancellabileFino, { day: 'numeric', month: 'long' }) || '—'}</span>
+        ${best.prev.cancellabileFino ? `<span style="color:var(--ok);font-weight:700">Cancellazione gratuita fino al ${dataIT(best.prev.cancellabileFino, { day: 'numeric', month: 'long' })}</span>` : '<span class="small muted">Cancellazione secondo le condizioni della struttura</span>'}
         ${best.disp <= 1 ? `<span class="small" style="color:var(--cta);font-weight:700">Solo ${best.disp} disponibile a questo prezzo</span>` : ''}`
       : `<span class="muted">${(s.camere || []).some(c => VA.num(c.prezzo) > 0) ? 'Nessuna disponibilità per queste date.' : 'Prezzi e disponibilità in arrivo.'}</span>`}
     </div><div class="side">${best ? `<span class="small muted">${n} ${n === 1 ? 'notte' : 'notti'}, ${ospiti}</span><span class="num" style="font-size:26px;font-weight:700">${euro(best.prev.totale)}</span><span class="small muted">${best.prev.tassa ? `+ ${euro(best.prev.tassa)} tassa di soggiorno` : 'Tasse incluse'}</span>` : ''}
@@ -1263,7 +1281,10 @@ VIEWS.struttura = () => {
   const prezzate = (s.camere || []).filter(c => VA.num(c.prezzo) > 0);
   const hm = s.hotelMatrix && s.hotelMatrix.id && s.hotelMatrix.attivo !== false ? s.hotelMatrix : null;
   const hmUrl = hm ? linkHM(hm, q) : '';
-  const hmBlocco = hm ? `<div class="notice" style="margin-bottom:14px">Prezzi e disponibilità in tempo reale sul nostro booking engine: prenoti direttamente con la struttura, al prezzo migliore.</div><div class="camere">${(s.camere || []).map(c => { const det = [c.mq ? c.mq + ' m²' : '', `fino a ${h(c.ospiti)} ospiti`, ...(c.servizi || []).slice(0, 6).map(h)].filter(Boolean).join(' · '); return `<div class="card camera">${galleriaCamera(c, s.tema)}<div><h3 style="color:var(--link)">${h(c.nome)}</h3><span class="small muted">${det}</span></div><div class="piano"><div class="pinfo">${VA.num(c.prezzo) > 0 ? `da <strong style="font-size:19px">${euro(c.prezzo)}</strong> a notte` : '<span class="muted">Prezzo sul booking engine</span>'}</div><a class="btn small" href="${h(hmUrl)}" target="_blank" rel="noopener">Verifica e prenota</a></div></div>`; }).join('')}</div><div class="addbar"><span class="small muted">Si apre il booking engine con le tue date e il numero di ospiti.</span><a class="btn" href="${h(hmUrl)}" target="_blank" rel="noopener">Verifica disponibilità e prenota</a></div><p class="small muted" style="margin:10px 0 0">Se la pagina di prenotazione non si apre: <button class="linkbtn" type="button" data-act="copiaLink" data-url="${h(hmUrl)}">copia il link</button> e incollalo nel browser.</p>` : '';
+  const hmBlocco = hm ? `<div class="notice" style="margin-bottom:14px">Prezzi e disponibilità presi in tempo reale dal sistema di prenotazione della struttura: prenoti direttamente, al prezzo migliore.</div><div class="camere">${(s.camere || []).map(c => { const det = [c.mq ? c.mq + ' m²' : '', `fino a ${h(c.ospiti)} ospiti`, ...(c.servizi || []).slice(0, 6).map(h)].filter(Boolean).join(' · '); return `<div class="card camera">${galleriaCamera(c, s.tema)}<div><h3 style="color:var(--link)">${h(c.nome)}</h3><span class="small muted">${det}</span></div><div class="piano"><div class="pinfo">${(() => { const L = liveDi(s, q), x = liveCamera(L, c);
+        if (L && L.stato === 'carico') return '<span class="muted">Verifico la disponibilità…</span>';
+        if (L && L.stato === 'ok') return x && x.disponibili > 0 && x.totale > 0 ? `<strong style="font-size:19px">${euro(x.totale)}</strong> <span class="small muted">per ${n} ${n === 1 ? 'notte' : 'notti'}</span>${x.disponibili <= 1 ? '<br><span class="small" style="color:var(--cta);font-weight:700">Ne resta 1</span>' : ''}` : '<strong style="color:var(--cta)">Non disponibile nelle tue date</strong>';
+        return VA.num(c.prezzo) > 0 ? `da <strong style="font-size:19px">${euro(c.prezzo)}</strong> a notte` : '<span class="muted">Prezzo sul booking engine</span>'; })()}</div>${(() => { const L = liveDi(s, q), x = liveCamera(L, c); return L && L.stato === 'ok' && !(x && x.disponibili > 0) ? '' : `<a class="btn small" href="${h(hmUrl)}" target="_blank" rel="noopener">Verifica e prenota</a>`; })()}</div></div>`; }).join('')}</div><div class="addbar"><span class="small muted">Si apre il booking engine con le tue date e il numero di ospiti.</span><a class="btn" href="${h(hmUrl)}" target="_blank" rel="noopener">Verifica disponibilità e prenota</a></div><p class="small muted" style="margin:10px 0 0">Se la pagina di prenotazione non si apre: <button class="linkbtn" type="button" data-act="copiaLink" data-url="${h(hmUrl)}">copia il link</button> e incollalo nel browser.</p>` : '';
   const faq = D.info.filter(i => i.ambito === 'struttura' && i.rif === s.id && i.visibilita === 'sito').sort((a, b) => (a.ordine ?? 99) - (b.ordine ?? 99));
   const vicine = esperienzeOrd().filter(e => e.pubblicata && (e.struttura === s.id || (s.comune && e.comune === s.comune))).slice(0, 3);
   // camere dalla più economica (per le date scelte); quelle esaurite o non prenotabili in fondo
@@ -1477,7 +1498,7 @@ VIEWS.pianifica = () => {
     <p class="muted" style="max-width:720px">Niente moduli infiniti né risposte automatiche: raccontaci cosa cercate e costruiamo il viaggio insieme.</p>
     <div style="margin-top:20px">${bloccoContatti()}</div>
     <section class="section" style="margin-top:28px">${bannerIA()}</section>
-    <div class="piano-row"><section class="scelte" aria-labelledby="scelte-t"><h2 id="scelte-t">Cosa vorreste fare?</h2><p class="muted">Sceglietene quante volete: l'assistente cerca le esperienze adatte tra quelle disponibili nelle vostre date.</p>
+    <div class="piano-row"><section class="scelte" aria-labelledby="scelte-t"><h2 id="scelte-t">Cosa vorreste fare?</h2><p class="muted">Sceglietene quante volete: ${statico() ? 'vi proponiamo le esperienze adatte della zona.' : "l'assistente cerca le esperienze adatte tra quelle disponibili nelle vostre date."}</p>
       <div class="scelte-grid">${INTERESSI.map(([k, l, i]) => `<label class="scelta"><input type="checkbox" form="piano-form" name="interessi" value="${k}" ${(pr.interessi || ['spiaggia', 'canoa']).includes(k) ? 'checked' : ''}><span class="scelta-ico">${ico(i)}</span><span class="scelta-l">${l}</span></label>`).join('')}</div>
       <label class="f scelte-altro">Altro che vorreste fare<input form="piano-form" name="altro" value="${h(pr.altro || '')}" placeholder="Es. vedere i lupi, un corso di cucina, andare a cavallo"></label></section>
       <form class="card piano-date" id="piano-form" data-form="piano" aria-label="Date, persone e budget"><h2 class="piano-date-t">${ico('calendario')}Quando e in quanti?</h2>
@@ -1486,7 +1507,7 @@ VIEWS.pianifica = () => {
       <label class="f">Budget totale (€, facoltativo)<input name="budget" inputmode="numeric" value="${h(pr.budget || '')}" placeholder="Es. 800"></label>
       <label class="f">Altro da sapere<textarea name="note" placeholder="Es. viaggiamo con un bambino di 8 anni">${h(pr.note || '')}</textarea></label>
       <button class="btn" type="submit" ${S.pianoBusy ? 'disabled' : ''}>${S.pianoBusy ? 'Sto preparando la proposta…' : 'Crea la mia proposta'}</button>
-      <p class="small muted" style="margin:0">Assistente basato su intelligenza artificiale: prezzi e disponibilità li verifica il sistema di prenotazione.</p></form></div>
+      <p class="small muted" style="margin:0">${statico() ? 'Proposta automatica in base alla zona e agli interessi: disponibilità e prezzi li conferma il nostro staff.' : 'Assistente basato su intelligenza artificiale: prezzi e disponibilità li verifica il sistema di prenotazione.'}</p></form></div>
     <div class="piano-esito">${S.pianoErr ? `<div class="notice warn">${h(S.pianoErr)}</div>` : ''}${S.piano ? vistaPiano(S.piano) : `<div class="card pad"><h2 style="font-size:24px">La tua proposta comparirà qui</h2><p class="muted" style="margin:6px 0 0">Alloggio, esperienze giorno per giorno e totale, pronti da mettere nel carrello.</p></div>`}
       <section class="card pad" aria-label="Chat con l'assistente"><h2 style="font-size:24px">Chiedi all'assistente</h2>
         ${chatOn ? `<div class="chat" id="chatbox" aria-live="polite">${S.chat.length ? S.chat.map((m, i) => `<div class="msg ${m.role === 'user' ? 'u' : 'a'}" ${i === S.chat.length - 1 && m.role === 'assistant' ? 'id="chat-live"' : ''}>${h(m.content || '…')}</div>`).join('') : `<p class="muted" style="margin:0">Fai una domanda su strutture, escursioni, servizi o disponibilità.</p>`}</div>
@@ -1979,6 +2000,11 @@ function tappeRiserva(q, sid, interessi) {
 function candidati(q) {
   const soggiorni = [];
   for (const s of pubbliche()) for (const c of s.camere || []) {
+    if (liveOn(s)) {   // 11/12: strutture in vendita → disponibilità e totale veri da Hotel Matrix
+      const L = HMLIVE[liveKey(s, q)], x = L && L.stato === 'ok' && liveCamera(L, c);
+      if (x && x.disponibili > 0 && x.totale > 0) soggiorni.push({ id: `${s.id}|${c.id}`, struttura: s.id, camera: c.id, nome: `${s.nome} – ${c.nome}`, comune: s.comune, quantita: 1, totale: x.totale, cancellabileFino: null });
+      continue;
+    }
     if (!(VA.num(c.prezzo) > 0)) continue;
     const quantita = Math.max(1, Math.ceil((q.adulti + q.bambini) / Math.max(1, VA.num(c.ospiti))));
     if (VA.disponibili(s, c, D.prenotazioni, q.checkIn, q.checkOut) < quantita) continue;
@@ -2001,6 +2027,7 @@ FORM.piano = async fd => {
   const interessi = fd.getAll('interessi'), altro = String(fd.get('altro') || '').trim().slice(0, 300), budget = VA.num(fd.get('budget')), note = String(fd.get('note') || '').slice(0, 500);
   S.p = { piano: { ...q, interessi, altro, budget: fd.get('budget'), note } }; S.pianoErr = ''; S.piano = null;
   if (!(VA.isISO(q.checkIn) && q.checkOut > q.checkIn && q.checkIn >= oggi)) { S.pianoErr = 'Controlla le date: la partenza deve essere dopo l\'arrivo, e l\'arrivo da oggi in poi.'; render(); return; }
+  if (statico()) await attendiLive(q);
   const cand = candidati(q);
   if (!cand.soggiorni.length) { S.pianoErr = 'Per queste date non ci sono alloggi disponibili per il vostro gruppo. Prova con altre date.'; render(); return; }
   S.pianoBusy = true; render();
@@ -2353,6 +2380,45 @@ function applicaCatalogo(cat) {
     s.copertine = (prime.length > 1 ? prime : s.foto).slice(0, 4);
   }
 }
+/* ---- prezzi e disponibilità veri da Hotel Matrix (api/vetrina, come il booking engine) per le strutture in vendita ---- */
+const VETRINA = 'https://hotel-matrix-uhb4.vercel.app/api/vetrina';
+const HMLIVE = {};                                   // chiave struttura|arrivo|partenza|adulti|bambini → { stato, camere }
+const liveOn = st => statico() && st && st.hotelMatrix && st.hotelMatrix.id && st.hotelMatrix.attivo !== false;
+const liveKey = (st, q) => [st.id, q.checkIn, q.checkOut, q.adulti, q.bambini || 0].join('|');
+function liveDi(st, q) {
+  if (!liveOn(st) || !VA.isISO(q.checkIn) || !VA.isISO(q.checkOut)) return null;
+  const k = liveKey(st, q); if (HMLIVE[k]) return HMLIVE[k];
+  HMLIVE[k] = { stato: 'carico', camere: [] };
+  const u = `${VETRINA}?s=${st.hotelMatrix.id}&ci=${q.checkIn}&co=${q.checkOut}&ad=${Math.max(1, Number(q.adulti) || 2)}&ch=${Number(q.bambini) || 0}`;
+  fetch(u).then(r => r.ok ? r.json() : Promise.reject(new Error(r.status))).then(j => { HMLIVE[k] = { stato: 'ok', camere: Array.isArray(j.camere) ? j.camere : [] }; aggiorna(); })
+    .catch(() => { HMLIVE[k] = { stato: 'errore', camere: [] }; aggiorna(); });
+  return HMLIVE[k];
+}
+const liveCamera = (L, c) => L && (L.camere || []).find(x => (c.matrix && x.id === c.matrix.room_type_id) || normNome(x.nome) === normNome(c.nome));
+{ const base = VA.migliorOpzione;
+  VA.migliorOpzione = (st, pren, q) => {
+    if (!liveOn(st)) return base(st, pren, q);
+    const L = liveDi(st, q); if (!L || L.stato !== 'ok') return null;
+    let best = null;
+    for (const c of st.camere || []) { const x = liveCamera(L, c); if (!x || !(x.disponibili > 0) || !(x.totale > 0)) continue;
+      if (!best || x.totale < best.prev.totale) best = { camera: c, quantita: 1, disp: x.disponibili, prev: { ok: true, totale: x.totale, tassa: 0, cancellabileFino: null }, live: x }; }
+    return best;
+  }; }
+async function attendiLive(q) {
+  const tutte = D.strutture.filter(liveOn); tutte.forEach(st => liveDi(st, q));
+  for (let i = 0; i < 40 && tutte.some(st => (HMLIVE[liveKey(st, q)] || {}).stato === 'carico'); i++) await new Promise(res => setTimeout(res, 200));
+}
+async function prezziDa() {
+  for (const st of D.strutture) {
+    if (!liveOn(st)) { if (st.prezziDiProva) (st.camere || []).forEach(c => { c.prezzo = 0; c.prezzoAlta = 0; }); continue; }
+    try { const j = await fetch(`${VETRINA}?s=${st.hotelMatrix.id}`).then(r => r.ok ? r.json() : Promise.reject(new Error(r.status)));
+      const L = { camere: (j.camere || []).map(x => ({ ...x, nome: x.nome })) };
+      (st.camere || []).forEach(c => { const x = (L.camere || []).find(y => normNome(y.nome) === normNome(c.nome)) || liveCamera(L, c); c.prezzo = x && x.prezzo_da > 0 ? x.prezzo_da : 0; c.prezzoAlta = 0; });
+      st.prezziDiProva = false;
+    } catch (e) { (st.camere || []).forEach(c => { c.prezzo = 0; c.prezzoAlta = 0; }); }
+  }
+  aggiorna();
+}
 async function caricaStatico() {
   S.dbStato = 'statico';
   { const b = document.getElementById('demo-banner'); if (b) b.remove(); }
@@ -2360,11 +2426,13 @@ async function caricaStatico() {
     const dati = await fetch('dati.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(new Error('dati ' + r.status)));
     for (const k of Object.keys(D)) if (Array.isArray(dati[k])) D[k] = dati[k];
     for (const k of Object.keys(D)) S.arrivati.add(k);
+    D.strutture.forEach(st => { if (st.prezziDiProva) (st.camere || []).forEach(c => { c.prezzo = 0; c.prezzoAlta = 0; }); });   // niente prezzi di prova: arrivano da Hotel Matrix
     render();
   } catch (e) { console.warn('dati', e); S.dbStato = 'assente'; render(); return; }
   try {
     const cat = await fetch(HM_API + '?a=catalog').then(r => r.ok ? r.json() : Promise.reject(new Error('catalogo ' + r.status)));
     applicaCatalogo(cat); aggiorna();
+    await prezziDa();
   } catch (e) { console.warn('catalogo Hotel Matrix', e); }
 }
 function avvio() {
