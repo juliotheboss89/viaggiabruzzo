@@ -2,7 +2,7 @@
 // dati strutturati per Google e per le IA, llms.txt, sitemap e Google Analytics col consenso.
 // Le pagine si costruiscono da dati/*.json, gli stessi del portale. Il portale interattivo resta in index.html.
 import { writeFileSync, mkdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, dirname } from 'node:path';
 
 export const GA4 = 'G-SWJRLNE34E';
 const SITO = 'ViaggiAbruzzo.it';
@@ -80,7 +80,7 @@ export function costruisci({ OUT, ORIGINE, dati }) {
   const S = (dati.strutture || []).filter(s => s.pubblicata !== false).sort((a, b) => (a.ordine || 99) - (b.ordine || 99));
   const E = (dati.esperienze || []).filter(e => e.pubblicata !== false).sort((a, b) => (a.ordine || 99) - (b.ordine || 99));
   const INFO = dati.info || [];
-  const urlS = s => `/strutture/${s.id}/`, urlE = e => `/esperienze/${e.id}/`, urlZ = k => `/zone/${k}/`;
+  const urlS = s => `/strutture/${s.id}`, urlE = e => `/esperienze/${e.id}`, urlZ = k => `/zone/${k}`;
   const pagine = [];
 
   const ORG = { '@type': 'Organization', '@id': U('/#organizzazione'), name: SITO, url: U('/'), email: EMAIL, ...(tel ? { telephone: '+39' + cifre(tel) } : {}), logo: U('/anteprima.jpg'), parentOrganization: { '@type': 'Organization', name: 'Halanus Hotel SRLS' }, areaServed: { '@type': 'State', name: 'Abruzzo' } };
@@ -103,11 +103,12 @@ export function costruisci({ OUT, ORIGINE, dati }) {
 <meta name="theme-color" content="#0B3954"><link rel="alternate" type="text/plain" title="${SITO} in breve, per le intelligenze artificiali" href="/llms.txt">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap">
 ${CSS}${ANALYTICS}${schede.join('')}</head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/">ViaggiAbruzzo<span>.it</span></a><nav aria-label="Menu principale"><a href="/soggiorni/">Soggiorni</a><a href="/#offerte">Offerte</a><a href="/esperienze/">Esperienze</a><a href="/#guide">Guide</a><a href="/#pianifica">Vacanza su misura</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/">ViaggiAbruzzo<span>.it</span></a><nav aria-label="Menu principale"><a href="/soggiorni">Soggiorni</a><a href="/#offerte">Offerte</a><a href="/esperienze">Esperienze</a><a href="/#guide">Guide</a><a href="/#pianifica">Vacanza su misura</a></nav></div></header>
 <main><div class="wrap">${corpo}</div></main>${piede}${BANNER}</body></html>`;
-    const dir = join(OUT, path);
-    mkdirSync(dir, { recursive: true });
-    writeFileSync(join(dir, 'index.html'), html);
+    // file «percorso.html»: il server risponde a /percorso (come sui siti Halanus: try_files $uri $uri.html)
+    const file = join(OUT, path + '.html');
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, html);
     pagine.push(path);
   };
 
@@ -121,8 +122,8 @@ ${CSS}${ANALYTICS}${schede.join('')}</head><body>
     const z = ZONE[s.zona];
     const camere = (s.camere || []).filter(r => r.nome);
     const pacchetti = (s.pacchetti || []).filter(p => p.titolo && p.pubblicato !== false);
-    const titolo = `${s.nome} · ${TIPI[s.tipo] || 'Struttura'} ${a(s.comune)} | ${SITO}`;
-    const corpo = `<p class="crumbs"><a href="/">Home</a> › <a href="/soggiorni/">Soggiorni</a>${z ? ` › <a href="${urlZ(s.zona)}">${h(z.nome)}</a>` : ''} › ${h(s.nome)}</p>
+    const titolo = `${s.nome} · ${TIPI[s.tipo] || 'Struttura'} ${a(s.comune)}, Abruzzo | ${SITO}`;
+    const corpo = `<p class="crumbs"><a href="/">Home</a> › <a href="/soggiorni">Soggiorni</a>${z ? ` › <a href="${urlZ(s.zona)}">${h(z.nome)}</a>` : ''} › ${h(s.nome)}</p>
 <h1>${h(s.nome)}</h1><p class="lead">${h(s.breve)}</p>
 <div class="cta"><a class="btn" href="/#struttura=${encodeURIComponent(s.id)}">Vedi disponibilità e prezzi</a></div>
 <div class="prosa">${paragrafi(s.descrizione)}</div>
@@ -140,14 +141,14 @@ ${(() => { const vicine = E.filter(e => e.zona === s.zona).slice(0, 3); return v
       amenityFeature: (s.servizi || []).map(n => ({ '@type': 'LocationFeatureSpecification', name: n, value: true })),
       ...(tel ? { telephone: '+39' + cifre(tel) } : {}), image: U('/anteprima.jpg') };
     pagina({ path: urlS(s), titolo, desc: corto(`${s.nome}, ${(TIPI[s.tipo] || '').toLowerCase()} ${a(s.comune)}: ${s.breve}.`), corpo,
-      schede: [ld(lodging), briciole([['Home', '/'], ['Soggiorni', '/soggiorni/'], [s.nome, urlS(s)]]), faqLd(qs)] });
+      schede: [ld(lodging), briciole([['Home', '/'], ['Soggiorni', '/soggiorni'], [s.nome, urlS(s)]]), faqLd(qs)] });
   }
 
   // ---------- esperienze ----------
   for (const e of E) {
     const qs = INFO.filter(i => i.ambito === 'esperienza' && i.rif === e.id && i.domanda && i.risposta && i.visibilita !== 'staff');
     const z = ZONE[e.zona];
-    const corpo = `<p class="crumbs"><a href="/">Home</a> › <a href="/esperienze/">Esperienze</a>${z ? ` › <a href="${urlZ(e.zona)}">${h(z.nome)}</a>` : ''} › ${h(e.titolo)}</p>
+    const corpo = `<p class="crumbs"><a href="/">Home</a> › <a href="/esperienze">Esperienze</a>${z ? ` › <a href="${urlZ(e.zona)}">${h(z.nome)}</a>` : ''} › ${h(e.titolo)}</p>
 <h1>${h(e.titolo)}</h1><p class="lead">${h(e.breve)}</p>
 <div class="cta"><a class="btn" href="/#esperienza=${encodeURIComponent(e.id)}">Vedi date e prenota</a></div>
 <div class="prosa">${paragrafi(e.descrizione)}</div>
@@ -157,22 +158,22 @@ ${faqHtml(qs)}
 ${(() => { const vicine = S.filter(s => s.zona === e.zona).slice(0, 3); return vicine.length ? `<h2>Dove dormire</h2><div class="griglia">${vicine.map(cardS).join('')}</div>` : ''; })()}`;
     const trip = { '@type': 'TouristTrip', '@id': U(urlE(e) + '#esperienza'), name: e.titolo, url: U(urlE(e)), description: testo1(e.descrizione || e.breve), touristType: e.categoria || undefined,
       ...(e.partner ? { provider: { '@type': 'Organization', name: e.partner } } : {}), itinerary: { '@type': 'Place', name: e.comune, address: { '@type': 'PostalAddress', addressLocality: e.comune, addressRegion: 'Abruzzo', addressCountry: 'IT' } } };
-    pagina({ path: urlE(e), titolo: `${e.titolo} · ${e.comune} | ${SITO}`, desc: corto(`${e.titolo} ${a(e.comune)}: ${e.breve}.`), corpo,
-      schede: [ld(trip), briciole([['Home', '/'], ['Esperienze', '/esperienze/'], [e.titolo, urlE(e)]]), faqLd(qs)] });
+    pagina({ path: urlE(e), titolo: `${e.titolo} · ${e.comune}, Abruzzo | ${SITO}`, desc: corto(`${e.titolo} ${a(e.comune)}: ${e.breve}.`), corpo,
+      schede: [ld(trip), briciole([['Home', '/'], ['Esperienze', '/esperienze'], [e.titolo, urlE(e)]]), faqLd(qs)] });
   }
 
   // ---------- elenchi e zone ----------
-  pagina({ path: '/soggiorni/', titolo: `Dove dormire in Abruzzo: hotel, appartamenti e camere | ${SITO}`,
+  pagina({ path: '/soggiorni', titolo: `Dove dormire in Abruzzo: hotel, appartamenti e camere | ${SITO}`,
     desc: corto(`${S.length} strutture in Abruzzo da prenotare direttamente: hotel, appartamenti e affittacamere al mare, in collina e vicino a Pescara.`),
     corpo: `<p class="crumbs"><a href="/">Home</a> › Soggiorni</p><h1>Dove dormire in Abruzzo</h1><p class="lead">${S.length} strutture tra mare, colline e borghi, da prenotare direttamente con chi le gestisce.</p><div class="cta"><a class="btn" href="/#cerca">Cerca per date</a></div>
 ${Object.entries(ZONE).map(([k, z]) => { const l = S.filter(s => s.zona === k); return l.length ? `<h2><a href="${urlZ(k)}" style="color:inherit">${h(z.nome)}</a></h2><div class="griglia">${l.map(cardS).join('')}</div>` : ''; }).join('')}`,
-    schede: [ld({ '@type': 'ItemList', name: 'Strutture', itemListElement: S.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: U(urlS(s)), name: s.nome })) }), briciole([['Home', '/'], ['Soggiorni', '/soggiorni/']])] });
+    schede: [ld({ '@type': 'ItemList', name: 'Strutture', itemListElement: S.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: U(urlS(s)), name: s.nome })) }), briciole([['Home', '/'], ['Soggiorni', '/soggiorni']])] });
 
-  pagina({ path: '/esperienze/', titolo: `Esperienze ed escursioni in Abruzzo | ${SITO}`,
+  pagina({ path: '/esperienze', titolo: `Escursioni in Abruzzo: e-bike, canoa, ciaspolate e trekking | ${SITO}`,
     desc: corto('Escursioni, e-bike, canoa, ciaspolate, cavallo, spa e spiaggia in Abruzzo: esperienze con guide e partner del territorio, da prenotare online.'),
-    corpo: `<p class="crumbs"><a href="/">Home</a> › Esperienze</p><h1>Esperienze ed escursioni in Abruzzo</h1><p class="lead">Dalla Majella alla Costa dei Trabocchi, con guide e partner del territorio.</p>
+    corpo: `<p class="crumbs"><a href="/">Home</a> › Esperienze</p><h1>Escursioni ed esperienze in Abruzzo</h1><p class="lead">Dalla Majella al Gran Sasso fino alla Costa dei Trabocchi: escursioni con guide e partner del territorio, da prenotare online o su WhatsApp.</p>
 ${Object.entries(ZONE).map(([k, z]) => { const l = E.filter(e => e.zona === k); return l.length ? `<h2><a href="${urlZ(k)}" style="color:inherit">${h(z.nome)}</a></h2><div class="griglia">${l.map(cardE).join('')}</div>` : ''; }).join('')}`,
-    schede: [ld({ '@type': 'ItemList', name: 'Esperienze', itemListElement: E.map((e, i) => ({ '@type': 'ListItem', position: i + 1, url: U(urlE(e)), name: e.titolo })) }), briciole([['Home', '/'], ['Esperienze', '/esperienze/']])] });
+    schede: [ld({ '@type': 'ItemList', name: 'Esperienze', itemListElement: E.map((e, i) => ({ '@type': 'ListItem', position: i + 1, url: U(urlE(e)), name: e.titolo })) }), briciole([['Home', '/'], ['Esperienze', '/esperienze']])] });
 
   for (const [k, z] of Object.entries(ZONE)) {
     const ls = S.filter(s => s.zona === k), le = E.filter(e => e.zona === k);
@@ -186,22 +187,22 @@ ${ls.length ? `<h2>Dove dormire</h2><div class="griglia">${ls.map(cardS).join(''
   const homeLd = ld({ '@graph': [ORG, { '@type': 'WebSite', '@id': U('/#sito'), name: SITO, url: U('/'), inLanguage: 'it-IT', publisher: { '@id': U('/#organizzazione') } }] });
   const portaleQ = INFO.filter(i => i.ambito === 'portale' && i.domanda && i.risposta);
   const homeLink = `<nav class="seo-indice" aria-label="Tutte le strutture ed esperienze" style="background:#0B3954;color:#D5E9F2;font-size:14px"><div class="wrap" style="padding-block:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px">
-<div><strong style="color:#fff">Dove dormire</strong><br>${S.map(s => `<a href="${urlS(s)}" style="color:#fff">${h(s.nome)}</a>`).join(' · ')}<br><a href="/soggiorni/" style="color:#fff">Tutti i soggiorni</a></div>
 <div><strong style="color:#fff">Esperienze</strong><br>${E.map(e => `<a href="${urlE(e)}" style="color:#fff">${h(e.titolo)}</a>`).join(' · ')}</div>
+<div><strong style="color:#fff">Dove dormire</strong><br>${S.map(s => `<a href="${urlS(s)}" style="color:#fff">${h(s.nome)}</a>`).join(' · ')}<br><a href="/soggiorni" style="color:#fff">Tutti i soggiorni</a></div>
 <div><strong style="color:#fff">Zone</strong><br>${Object.entries(ZONE).map(([k, z]) => `<a href="${urlZ(k)}" style="color:#fff">${h(z.nome)}</a>`).join(' · ')}</div></div></nav>`;
 
   // ---------- llms.txt ----------
   const llms = `# ${SITO}
 
-> Portale di prenotazione per l'Abruzzo: ${S.length} strutture (hotel, appartamenti e affittacamere) e ${E.length} esperienze ed escursioni, da prenotare direttamente con chi le gestisce. Gestito da Halanus Hotel SRLS.
+> Escursioni e turismo in Abruzzo: ${E.length} esperienze ed escursioni con guide e partner del territorio (e-bike, canoa, ciaspolate, cavallo, trekking tra Majella, Gran Sasso e Costa dei Trabocchi) e ${S.length} strutture dove dormire (hotel, appartamenti e affittacamere), da prenotare direttamente. Gestito da Halanus Hotel SRLS.
 
 Contatti: ${tel ? `telefono +39 ${telFmt(tel)}` : ''}${wa ? `, WhatsApp +39 ${telFmt(wa)}` : ''}${orari ? ` (${orari})` : ''}, email ${EMAIL}.
 
-## Strutture
-${S.map(s => `- [${s.nome}](${U(urlS(s))}): ${TIPI[s.tipo] || s.tipo} ${a(s.comune)}. ${testo1(s.breve)}`).join('\n')}
-
 ## Esperienze
 ${E.map(e => `- [${e.titolo}](${U(urlE(e))}): ${e.comune}${e.partner ? `, con ${e.partner}` : ''}. ${testo1(e.breve)}`).join('\n')}
+
+## Strutture
+${S.map(s => `- [${s.nome}](${U(urlS(s))}): ${TIPI[s.tipo] || s.tipo} ${a(s.comune)}. ${testo1(s.breve)}`).join('\n')}
 
 ## Zone
 ${Object.entries(ZONE).map(([k, z]) => `- [${z.titolo}](${U(urlZ(k))}): ${z.testo}`).join('\n')}

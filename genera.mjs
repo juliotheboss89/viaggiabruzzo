@@ -27,8 +27,8 @@ writeFileSync(join(OUT, 'dati.json'), JSON.stringify(dati));
 let idx = readFileSync(join(OUT, 'index.html'), 'utf8');
 if (!/<html[^>]*lang=/i.test(idx)) idx = idx.replace(/<html/i, '<html lang="it"');
 // Titolo, descrizione e anteprima per WhatsApp/Facebook/Google: il prototipo li ha nel <body> o non li ha.
-const TIT = 'ViaggiAbruzzo.it · Soggiorni, esperienze e offerte in Abruzzo';
-const DESC = 'Mare, montagne e borghi d\'Abruzzo: hotel, appartamenti e suite da prenotare direttamente con chi li gestisce, con esperienze, escursioni e offerte.';
+const TIT = 'Escursioni e turismo in Abruzzo · esperienze e dove dormire | ViaggiAbruzzo.it';
+const DESC = 'Escursioni in Abruzzo con guide del territorio: e-bike, canoa, ciaspolate, cavallo e trekking tra Majella, Gran Sasso e Costa dei Trabocchi. E dove dormire, prenotando direttamente.';
 const BASE = ORIGINE || '';
 idx = idx.replace(/<title>[\s\S]*?<\/title>\s*/i, '');
 const testa = `<title>${TIT}</title>
