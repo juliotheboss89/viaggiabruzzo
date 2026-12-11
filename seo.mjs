@@ -3,6 +3,7 @@
 // Le pagine si costruiscono da dati/*.json, gli stessi del portale. Il portale interattivo resta in index.html.
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
+import { costruisciGuide } from './guide.mjs';
 
 export const GA4 = 'G-SWJRLNE34E';
 const SITO = 'ViaggiAbruzzo.it';
@@ -80,6 +81,7 @@ export function costruisci({ OUT, ORIGINE, dati }) {
   const S = (dati.strutture || []).filter(s => s.pubblicata !== false).sort((a, b) => (a.ordine || 99) - (b.ordine || 99));
   const E = (dati.esperienze || []).filter(e => e.pubblicata !== false).sort((a, b) => (a.ordine || 99) - (b.ordine || 99));
   const INFO = dati.info || [];
+  const G = (dati.articoli || []).filter(g => g.pubblicato !== false).sort((a, b) => (a.ordine ?? 99) - (b.ordine ?? 99));
   const urlS = s => `/strutture/${s.id}`, urlE = e => `/esperienze/${e.id}`, urlZ = k => `/zone/${k}`;
   const pagine = [];
 
@@ -93,17 +95,19 @@ export function costruisci({ OUT, ORIGINE, dati }) {
   const piede = `<footer class="foot"><div class="wrap cols">
 <div><h4>${SITO}</h4><p>Il portale delle strutture Halanus e dei partner del territorio.</p><p>Halanus Hotel SRLS<br>${EMAIL}${tel ? `<br>Tel. <a href="tel:+39${cifre(tel)}">${h(telFmt(tel))}</a>` : ''}${wa ? ` · <a href="${h(waUrl(wa))}" target="_blank" rel="noopener">WhatsApp</a>` : ''}</p><p><a href="/#privacy">Privacy e cookie</a></p></div>
 <div><h4>Dove dormire</h4><ul>${S.map(s => `<li><a href="${urlS(s)}">${h(s.nome)}</a></li>`).join('')}</ul></div>
+${G.length ? `<div><h4>Guide</h4><ul>${G.map(g => `<li><a href="/guide/${g.id}">${h(g.titolo.split(':')[0])}</a></li>`).join('')}<li><a href="/guide">Tutte le guide</a></li></ul></div>` : ''}
 <div><h4>Esperienze</h4><ul>${E.map(e => `<li><a href="${urlE(e)}">${h(e.titolo)}</a></li>`).join('')}</ul><h4 style="margin-top:16px">Zone</h4><ul>${Object.entries(ZONE).map(([k, z]) => `<li><a href="${urlZ(k)}">${h(z.nome)}</a></li>`).join('')}</ul></div>
 </div></footer>`;
 
-  const pagina = ({ path, titolo, desc, corpo, schede = [] }) => {
+  const pagina = ({ path, titolo, desc, corpo, schede = [], og = {}, attivo = '', css = '' }) => {
+    const voce = (href, t, k) => `<a href="${href}"${attivo === k ? ' aria-current="page"' : ''}>${t}</a>`;
     const html = `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${h(titolo)}</title><meta name="description" content="${h(desc)}">${ORIGINE ? `<link rel="canonical" href="${U(path)}">` : ''}
-<meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:site_name" content="${SITO}"><meta property="og:title" content="${h(titolo)}"><meta property="og:description" content="${h(desc)}">${ORIGINE ? `<meta property="og:url" content="${U(path)}"><meta property="og:image" content="${U('/anteprima.jpg')}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">` : ''}<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="${og.tipo || 'website'}"><meta property="og:locale" content="it_IT"><meta property="og:site_name" content="${SITO}"><meta property="og:title" content="${h(titolo)}"><meta property="og:description" content="${h(desc)}">${ORIGINE ? `<meta property="og:url" content="${U(path)}"><meta property="og:image" content="${og.img || U('/anteprima.jpg')}">${og.alt ? `<meta property="og:image:alt" content="${h(og.alt)}">` : ''}${og.extra || ''}<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">` : ''}<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B3954"><link rel="alternate" type="text/plain" title="${SITO} in breve, per le intelligenze artificiali" href="/llms.txt">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap">
-${CSS}${ANALYTICS}${schede.join('')}</head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/">ViaggiAbruzzo<span>.it</span></a><nav aria-label="Menu principale"><a href="/soggiorni">Soggiorni</a><a href="/#offerte">Offerte</a><a href="/esperienze">Esperienze</a><a href="/#guide">Guide</a><a href="/#pianifica">Vacanza su misura</a></nav></div></header>
+${CSS}${css}${ANALYTICS}${schede.join('')}</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/">ViaggiAbruzzo<span>.it</span></a><nav aria-label="Menu principale">${voce('/soggiorni', 'Soggiorni', 'soggiorni')}${voce('/#offerte', 'Offerte', '')}${voce('/esperienze', 'Esperienze', 'esperienze')}${voce(G.length ? '/guide' : '/#guide', 'Guide', 'guide')}${voce('/#pianifica', 'Vacanza su misura', '')}</nav></div></header>
 <main><div class="wrap">${corpo}</div></main>${piede}${BANNER}</body></html>`;
     // file «percorso.html»: il server risponde a /percorso (come sui siti Halanus: try_files $uri $uri.html)
     const file = join(OUT, path + '.html');
@@ -183,12 +187,17 @@ ${ls.length ? `<h2>Dove dormire</h2><div class="griglia">${ls.map(cardS).join(''
       schede: [briciole([['Home', '/'], [z.nome, urlZ(k)]])] });
   }
 
+  // ---------- guide ----------
+  const guide = costruisciGuide(G, { U, ld, briciole, pagina, ZONE, ORG, S, E, tel, wa, orari, cifre, telFmt, waUrl, EMAIL });
+  if (guide.llmsFull) writeFileSync(join(OUT, 'llms-full.txt'), guide.llmsFull);
+
   // ---------- home: dati strutturati e link leggibili senza JavaScript ----------
   const homeLd = ld({ '@graph': [ORG, { '@type': 'WebSite', '@id': U('/#sito'), name: SITO, url: U('/'), inLanguage: 'it-IT', publisher: { '@id': U('/#organizzazione') } }] });
   const portaleQ = INFO.filter(i => i.ambito === 'portale' && i.domanda && i.risposta);
   const homeLink = `<nav class="seo-indice" aria-label="Tutte le strutture ed esperienze" style="background:#0B3954;color:#D5E9F2;font-size:14px"><div class="wrap" style="padding-block:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px">
 <div><strong style="color:#fff">Esperienze</strong><br>${E.map(e => `<a href="${urlE(e)}" style="color:#fff">${h(e.titolo)}</a>`).join(' · ')}</div>
 <div><strong style="color:#fff">Dove dormire</strong><br>${S.map(s => `<a href="${urlS(s)}" style="color:#fff">${h(s.nome)}</a>`).join(' · ')}<br><a href="/soggiorni" style="color:#fff">Tutti i soggiorni</a></div>
+${G.length ? `<div><strong style="color:#fff">Guide</strong><br>${G.map(g => `<a href="/guide/${g.id}" style="color:#fff">${h(g.titolo.split(':')[0])}</a>`).join(' · ')}<br><a href="/guide" style="color:#fff">Tutte le guide</a></div>` : ''}
 <div><strong style="color:#fff">Zone</strong><br>${Object.entries(ZONE).map(([k, z]) => `<a href="${urlZ(k)}" style="color:#fff">${h(z.nome)}</a>`).join(' · ')}</div></div></nav>`;
 
   // ---------- llms.txt ----------
@@ -204,6 +213,7 @@ ${E.map(e => `- [${e.titolo}](${U(urlE(e))}): ${e.comune}${e.partner ? `, con ${
 ## Strutture
 ${S.map(s => `- [${s.nome}](${U(urlS(s))}): ${TIPI[s.tipo] || s.tipo} ${a(s.comune)}. ${testo1(s.breve)}`).join('\n')}
 
+${guide.llmsSezione}${guide.llmsFull ? `\nTesto completo delle guide: ${U('/llms-full.txt')}\n` : ''}
 ## Zone
 ${Object.entries(ZONE).map(([k, z]) => `- [${z.titolo}](${U(urlZ(k))}): ${z.testo}`).join('\n')}
 ${portaleQ.length ? `\n## Domande frequenti\n${portaleQ.map(q => `- ${q.domanda} ${testo1(q.risposta)}`).join('\n')}\n` : ''}`;
