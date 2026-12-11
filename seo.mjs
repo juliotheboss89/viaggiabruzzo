@@ -6,7 +6,7 @@ import { join, dirname } from 'node:path';
 
 export const GA4 = 'G-SWJRLNE34E';
 const SITO = 'ViaggiAbruzzo.it';
-const EMAIL = 'prenotazioni@viaggiabruzzo.it';
+const EMAIL = 'centroprenotazioniabruzzo@gmail.com';
 
 const h = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const cifre = n => String(n || '').replace(/[^\d]/g, '');
