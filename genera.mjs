@@ -5,6 +5,7 @@
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync, existsSync, rmSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { costruisci, ANALYTICS } from './seo.mjs';
 const R = dirname(fileURLToPath(import.meta.url)), SRC = join(R, 'sito'), OUT = join(R, 'dist');
 const DOMINIO = (process.env.DOMINIO || '').trim().replace(/^https?:\/\//, '').replace(/\/$/, '');
 const ORIGINE = DOMINIO ? `https://${DOMINIO}` : '';
@@ -42,12 +43,29 @@ ${ORIGINE ? `<meta property="og:url" content="${ORIGINE}/">\n<meta property="og:
 <meta name="twitter:description" content="${DESC}">
 `;
 idx = idx.replace(/<\/head>/i, testa + '</head>');
+// SEO e GEO: pagine statiche per strutture, esperienze e zone, llms.txt, dati strutturati (seo.mjs).
+const seo = costruisci({ OUT, ORIGINE, dati });
+const sost = (da, a, nome) => { if (!idx.includes(da)) { console.error('genera: non trovo «' + nome + '» in index.html'); process.exit(1); } idx = idx.replace(da, a); };
+idx = idx.replace(/<\/head>/i, `<meta name="theme-color" content="#0B3954">\n<link rel="alternate" type="text/plain" title="ViaggiAbruzzo.it in breve, per le intelligenze artificiali" href="/llms.txt">\n${seo.homeLd}\n${ANALYTICS}\n</head>`);
+// sul sito i dati sono quelli veri (dati.json): l'avviso del prototipo non serve, e chi legge senza JavaScript non deve vederlo
+idx = idx.replace(/<div class="demo" id="demo-banner">[\s\S]*?<\/div><\/div>\n?/, '');
+idx = idx.replace(/<footer class="foot">/, seo.homeLink + '\n<footer class="foot">');
+// consenso: avvisa Google Analytics quando il visitatore sceglie nel banner
+sost("function salvaConsenso(scelte) { LS.set('cookie', { ...scelte, necessari: true, data: new Date().toISOString(), v: 1 }); mostraCookie(false); }",
+  "function salvaConsenso(scelte) { LS.set('cookie', { ...scelte, necessari: true, data: new Date().toISOString(), v: 1 }); mostraCookie(false); try { window.dispatchEvent(new Event('va-consenso')); } catch (e) { /* ignorato */ } }", 'salvaConsenso');
+sost("Ci aiuterebbero a capire in forma anonima come viene usato il sito. Al momento non ne usiamo.", "Google Analytics 4: ci aiuta a capire in forma anonima come viene usato il sito (pagine viste, provenienza, dispositivo).", 'testo statistiche');
+sost("Al momento **non usiamo cookie di statistica n\\u00e9 di marketing**. Se in futuro li aggiungeremo, partiranno solo dopo il tuo consenso dal banner.",
+  "**Statistiche:** solo se le accetti nel banner, usiamo **Google Analytics 4** (Google Ireland Ltd.) per contare in forma aggregata pagine viste, provenienza delle visite e dispositivo. Se rifiuti, Google Analytics non viene caricato. **Non usiamo cookie di marketing.**", 'privacy statistiche');
+// indirizzi diretti dalle pagine statiche: /#struttura=<id>, /#esperienza=<id>, /#zona=<chiave>
+sost("if (HASH.includes(hv)) S.view = hv;",
+  "if (HASH.includes(hv)) S.view = hv; else { const [hk, hid] = hv.split('='); if (hid && ['struttura', 'esperienza'].includes(hk)) { S.view = hk; S.p = { id: decodeURIComponent(hid) }; } else if (hid && hk === 'zona') { S.view = 'zona'; S.p = { z: hid }; } }", 'avvio');
+
 if (ORIGINE && !/rel="canonical"/.test(idx)) idx = idx.replace(/<\/head>/i, `<link rel="canonical" href="${ORIGINE}/"></head>`);
 writeFileSync(join(OUT, 'index.html'), idx);
 writeFileSync(join(OUT, '.nojekyll'), '');
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n${ORIGINE ? `Sitemap: ${ORIGINE}/sitemap.xml\n` : ''}`);
 if (ORIGINE) {
-  writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${ORIGINE}/</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>\n</urlset>\n`);
+  writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${ORIGINE}/</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>\n${seo.pagine.map(p => `  <url><loc>${ORIGINE}${p}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>\n`).join('')}</urlset>\n`);
   writeFileSync(join(OUT, 'CNAME'), DOMINIO + '\n');
 }
 console.log(`Sito costruito in dist/${DOMINIO ? ' (dominio ' + DOMINIO + ')' : ''}`);
