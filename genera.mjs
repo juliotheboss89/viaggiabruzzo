@@ -25,6 +25,23 @@ const dati = {
 writeFileSync(join(OUT, 'dati.json'), JSON.stringify(dati));
 let idx = readFileSync(join(OUT, 'index.html'), 'utf8');
 if (!/<html[^>]*lang=/i.test(idx)) idx = idx.replace(/<html/i, '<html lang="it"');
+// Titolo, descrizione e anteprima per WhatsApp/Facebook/Google: il prototipo li ha nel <body> o non li ha.
+const TIT = 'ViaggiAbruzzo.it · Soggiorni, esperienze e offerte in Abruzzo';
+const DESC = 'Mare, montagne e borghi d\'Abruzzo: hotel, appartamenti e suite da prenotare direttamente con chi li gestisce, con esperienze, escursioni e offerte.';
+const BASE = ORIGINE || '';
+idx = idx.replace(/<title>[\s\S]*?<\/title>\s*/i, '');
+const testa = `<title>${TIT}</title>
+<meta name="description" content="${DESC}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="ViaggiAbruzzo.it">
+<meta property="og:title" content="${TIT}">
+<meta property="og:description" content="${DESC}">
+${ORIGINE ? `<meta property="og:url" content="${ORIGINE}/">\n<meta property="og:image" content="${ORIGINE}/anteprima.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="ViaggiAbruzzo.it: colline d'Abruzzo">\n<meta name="twitter:image" content="${ORIGINE}/anteprima.jpg">\n` : ''}<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${TIT}">
+<meta name="twitter:description" content="${DESC}">
+`;
+idx = idx.replace(/<\/head>/i, testa + '</head>');
 if (ORIGINE && !/rel="canonical"/.test(idx)) idx = idx.replace(/<\/head>/i, `<link rel="canonical" href="${ORIGINE}/"></head>`);
 writeFileSync(join(OUT, 'index.html'), idx);
 writeFileSync(join(OUT, '.nojekyll'), '');
