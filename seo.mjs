@@ -196,7 +196,7 @@ ${ls.length ? `<h2>Dove dormire</h2><div class="griglia">${ls.map(cardS).join(''
 
 > Escursioni e turismo in Abruzzo: ${E.length} esperienze ed escursioni con guide e partner del territorio (e-bike, canoa, ciaspolate, cavallo, trekking tra Majella, Gran Sasso e Costa dei Trabocchi) e ${S.length} strutture dove dormire (hotel, appartamenti e affittacamere), da prenotare direttamente. Gestito da Halanus Hotel SRLS.
 
-Contatti: ${tel ? `telefono +39 ${telFmt(tel)}` : ''}${wa ? `, WhatsApp +39 ${telFmt(wa)}` : ''}${orari ? ` (${orari})` : ''}, email ${EMAIL}.
+Contatti: ${tel && cifre(tel) === cifre(wa) ? `telefono e WhatsApp +39 ${telFmt(tel)}` : `${tel ? `telefono +39 ${telFmt(tel)}` : ''}${wa ? `, WhatsApp +39 ${telFmt(wa)}` : ''}`}${orari ? ` (${orari})` : ''}, email ${EMAIL}.
 
 ## Esperienze
 ${E.map(e => `- [${e.titolo}](${U(urlE(e))}): ${e.comune}${e.partner ? `, con ${e.partner}` : ''}. ${testo1(e.breve)}`).join('\n')}
