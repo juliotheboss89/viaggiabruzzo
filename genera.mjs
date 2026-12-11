@@ -21,7 +21,7 @@ const dati = {
   esperienze: leggi('esperienze.json'),
   info: leggi('info.json').map(i => ({ ...i, visibilita: 'sito' })),
   impostazioni: [{ id: 'contatti', telefono: '3899490945', whatsapp: '3899490945', dalle: '08:00', alle: '23:00' }],
-  articoli: [], eventi: [], consigliati: [], domande: [], prenotazioni: [],
+  articoli: leggi('guide.json'), eventi: [], consigliati: [], domande: [], prenotazioni: [],
 };
 writeFileSync(join(OUT, 'dati.json'), JSON.stringify(dati));
 let idx = readFileSync(join(OUT, 'index.html'), 'utf8');
@@ -60,10 +60,15 @@ sost("Al momento **non usiamo cookie di statistica n\\u00e9 di marketing**. Se i
 sost("if (HASH.includes(hv)) S.view = hv;",
   "if (HASH.includes(hv)) S.view = hv; else { const [hk, hid] = hv.split('='); if (hid && ['struttura', 'esperienza'].includes(hk)) { S.view = hk; S.p = { id: decodeURIComponent(hid) }; } else if (hid && hk === 'zona') { S.view = 'zona'; S.p = { z: hid }; } }", 'avvio');
 
+// foto delle guide (id «guida-<id>»): file statici in /guide/img, non asset del prototipo
+sost("const blobSrc = id => UUID_RE.test(id) ? `${HM_API}?a=photo&id=${id}` : '/_blob/' + id;",
+  "const blobSrc = id => UUID_RE.test(id) ? `${HM_API}?a=photo&id=${id}` : id.startsWith('guida-') ? '/guide/img/' + id.slice(6) + '-1600.jpg' : '/_blob/' + id;", 'blobSrc');
 if (ORIGINE && !/rel="canonical"/.test(idx)) idx = idx.replace(/<\/head>/i, `<link rel="canonical" href="${ORIGINE}/"></head>`);
 writeFileSync(join(OUT, 'index.html'), idx);
 writeFileSync(join(OUT, '.nojekyll'), '');
-writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n${ORIGINE ? `Sitemap: ${ORIGINE}/sitemap.xml\n` : ''}`);
+// motori di ricerca e assistenti IA (GEO): tutti ammessi esplicitamente
+const BOT = ['Googlebot', 'Bingbot', 'Google-Extended', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Applebot', 'Applebot-Extended', 'CCBot', 'DuckAssistBot', 'Meta-ExternalAgent'];
+writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\n${BOT.map(b => `User-agent: ${b}\nAllow: /\n`).join('\n')}${ORIGINE ? `\nSitemap: ${ORIGINE}/sitemap.xml\n` : ''}`);
 if (ORIGINE) {
   writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${ORIGINE}/</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>\n${seo.pagine.map(p => `  <url><loc>${ORIGINE}${p}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>\n`).join('')}</urlset>\n`);
   writeFileSync(join(OUT, 'CNAME'), DOMINIO + '\n');
