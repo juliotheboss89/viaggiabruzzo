@@ -20,7 +20,7 @@ const dati = {
   strutture: leggi('strutture.json'),
   esperienze: leggi('esperienze.json'),
   info: leggi('info.json').map(i => ({ ...i, visibilita: 'sito' })),
-  impostazioni: [{ id: 'contatti', telefono: '3899490945', whatsapp: '3899490945', dalle: '08:00', alle: '20:00' }],
+  impostazioni: [{ id: 'contatti', telefono: '3899490945', whatsapp: '3899490945', dalle: '08:00', alle: '23:00' }],
   articoli: [], eventi: [], consigliati: [], domande: [], prenotazioni: [],
 };
 writeFileSync(join(OUT, 'dati.json'), JSON.stringify(dati));
