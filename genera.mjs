@@ -63,7 +63,7 @@ sost("if (HASH.includes(hv)) S.view = hv;",
 // foto delle guide (id «guida-<id>»): file statici in /guide/img, non asset del prototipo
 sost("const blobSrc = id => UUID_RE.test(id) ? `${HM_API}?a=photo&id=${id}` : '/_blob/' + id;",
   "const blobSrc = id => UUID_RE.test(id) ? `${HM_API}?a=photo&id=${id}` : id.startsWith('guida-') ? '/guide/img/' + id.slice(6) + '-1600.jpg' : '/_blob/' + id;", 'blobSrc');
-if (ORIGINE && !/rel="canonical"/.test(idx)) idx = idx.replace(/<\/head>/i, `<link rel="canonical" href="${ORIGINE}/"></head>`);
+if (ORIGINE && !/rel="canonical"/.test(idx)) idx = idx.replace(/<\/head>/i, `<link rel="canonical" href="${ORIGINE}/"><link rel="alternate" hreflang="it" href="${ORIGINE}/"><link rel="alternate" hreflang="en" href="${ORIGINE}/en"><link rel="alternate" hreflang="x-default" href="${ORIGINE}/"></head>`);
 writeFileSync(join(OUT, 'index.html'), idx);
 writeFileSync(join(OUT, '.nojekyll'), '');
 // motori di ricerca e assistenti IA (GEO): tutti ammessi esplicitamente
