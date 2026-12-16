@@ -1,7 +1,7 @@
 // English pages (/en): landing, stays, experiences, destinations and gift voucher.
 // The detailed pages (each property, experience and guide) stay in Italian; these pages summarise them in English
 // and link to them, with hreflang pairs to the Italian equivalents.
-import { LOCALITA, prossimeDate, CSS_SPUNTI } from './spunti.mjs';
+import { LOCALITA, prossimeDate, CSS_SPUNTI, CSS_BUONI, paginaBuoni } from './spunti.mjs';
 
 const h = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -77,7 +77,7 @@ ${contact('Hello, I would like to plan a holiday in Abruzzo.')}
 <h2>Where to go</h2><div class="griglia">${LOCALITA.map(l => `<article class="card"><h3><a class="tit" href="/en/destinations/${l.id}">${h((DEST[l.id] || [l.nome])[0])}</a></h3><p>${h((DEST[l.id] || [, l.lead])[1])}</p></article>`).join('')}</div>
 <h2>Where to stay</h2><div class="griglia">${pick(S, ['hotel-halanus', 'agriexperience', 'halanus-a-mare', 'residenza-michetti']).map(cardS).join('')}</div><p><a href="/en/stays">All ${S.length} places to stay →</a></p>
 <h2>Experiences</h2><div class="griglia">${E.slice(0, 6).map(cardE).join('')}</div><p><a href="/en/experiences">All experiences →</a></p>
-<h2>Give Abruzzo as a gift</h2><p>A gift voucher for a stay, the private spa or a guided experience. <a href="/en/gift-voucher">How it works →</a></p>`,
+<h2>Give Abruzzo as a gift</h2><p>Gift vouchers for a night in a suite, the private spa or a stay, bought online. <a href="/en/gift-voucher">See the vouchers →</a></p>`,
     schede: [ld({ '@type': 'WebPage', name: 'ViaggiAbruzzo.it in English', url: U('/en'), inLanguage: 'en', about: { '@type': 'AdministrativeArea', name: 'Abruzzo' } })] });
 
   pagina({ en: true, css: CSS_SPUNTI, alt: '/soggiorni', path: '/en/stays', attivo: 'soggiorni', titolo: 'Where to stay in Abruzzo: hotels and apartments | ViaggiAbruzzo.it',
@@ -106,11 +106,8 @@ ${contact(`Hello, I would like to visit ${name}.`)}`,
     corpo: `<p class="crumbs"><a href="/en">Home</a> › Destinations</p><h1>Where to go in Abruzzo</h1><p class="lead">Seven areas from the Gran Sasso to the sea, each with experiences to book and places to stay.</p><div class="griglia">${LOCALITA.map(l => `<article class="card"><h3><a class="tit" href="/en/destinations/${l.id}">${h(DEST[l.id][0])}</a></h3><p>${h(DEST[l.id][1])}</p></article>`).join('')}</div>`,
     schede: [briciole([['Home', '/en'], ['Destinations', '/en/destinations']])] });
 
-  pagina({ en: true, css: CSS_SPUNTI, alt: '/idee-regalo', path: '/en/gift-voucher', attivo: 'regalo', titolo: 'Abruzzo gift voucher: stays, private spa and experiences | ViaggiAbruzzo.it',
-    desc: 'Give Abruzzo as a gift: a voucher for a night in a suite, the private spa or a guided experience. Request it on WhatsApp or by email.',
-    corpo: `<p class="crumbs"><a href="/en">Home</a> › Gift voucher</p><h1>Give Abruzzo as a gift</h1><p class="lead">A voucher for a stay, the private spa or a guided experience: the person who receives it chooses what to do and when.</p>
-<h2>Choose the amount</h2><div class="importi">${[50, 100, 150, 250].map(v => `<a href="${h(waUrl(wa, `Hello, I would like a ViaggiAbruzzo gift voucher for €${v}.`))}" target="_blank" rel="noopener">€${v}<span>Request on WhatsApp</span></a>`).join('')}</div>
-<h2>How it works</h2><ol class="passi"><li><b>Write to us</b><br>Amount, the recipient's name and a message.</li><li><b>Receive the voucher</b><br>We send you the voucher with its code, to print or forward.</li><li><b>They choose</b><br>The recipient contacts us with the code and picks a stay or experience and a date.</li></ol>
-<div class="nota"><p>Payment method, validity and terms are given when you request the voucher and are written on it.</p></div>${contact('Hello, I would like a gift voucher.')}`,
+  pagina({ en: true, css: CSS_SPUNTI + CSS_BUONI, alt: '/idee-regalo', path: '/en/gift-voucher', attivo: 'regalo', titolo: 'Abruzzo gift vouchers: suites, private spa and stays | ViaggiAbruzzo.it',
+    desc: 'Give Abruzzo as a gift: vouchers for a night in a suite, the private spa or a stay at the Halanus properties. Buy online, the voucher arrives by email.',
+    corpo: paginaBuoni(S, 'en', { contatti: contact('Hello, I have a question about gift vouchers.') }),
     schede: [briciole([['Home', '/en'], ['Gift voucher', '/en/gift-voucher']])] });
 }

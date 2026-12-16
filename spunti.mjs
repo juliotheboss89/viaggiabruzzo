@@ -1,7 +1,7 @@
 // Idee prese dai migliori siti di escursioni abruzzesi, adattate a ViaggiAbruzzo (vetrina + centro prenotazioni):
 // - calendario «Prossime date» costruito dai turni delle esperienze (/calendario)
 // - pagine per località (/localita e /localita/<id>): guide, esperienze, dove dormire e domande frequenti in un'unica pagina
-// - idee regalo (/idee-regalo): buono per soggiorni, spa ed esperienze, richiesto su WhatsApp o per email
+// - idee regalo (/idee-regalo): i buoni regalo in vendita su Hotel Matrix (vetrina pubblica + pagina /buoni con pagamento online)
 // - blocchi per la scheda esperienza: prezzo «da», prossime date, guide da leggere, buono a sapersi, perché prenotare con noi
 
 const h = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -150,23 +150,11 @@ ${vic.length ? `<h2>Località vicine</h2><ul class="filtri">${vic.map(v => `<li>
 ${contatti('Buongiorno, vorrei un consiglio su dove andare in Abruzzo.')}`,
     schede: [ld({ '@type': 'ItemList', name: 'Località', itemListElement: LOCALITA.map((l, i) => ({ '@type': 'ListItem', position: i + 1, url: U('/localita/' + l.id), name: l.nome })) }), briciole([['Home', '/'], ['Località', '/localita']])] });
 
-  // ---------- /idee-regalo ----------
-  const msgBuono = imp => `Buongiorno, vorrei un buono regalo ViaggiAbruzzo${imp ? ` da ${imp} €` : ''}. Per: (nome) — da usare per: (soggiorno, spa o esperienza).`;
-  const spa = E.find(e => e.id === 'centro-benessere-halanus'), hotel = S.find(s => s.id === 'hotel-halanus'), agri = S.find(s => s.id === 'agriexperience');
-  pagina({ path: '/idee-regalo', alt: '/en/gift-voucher', titolo: 'Idee regalo in Abruzzo: buono per soggiorni, spa ed escursioni | ViaggiAbruzzo.it', attivo: '', css: CSS_SPUNTI,
-    desc: 'Regala un\'esperienza in Abruzzo: buono regalo per una notte in suite, la spa privata, una ciaspolata, la canoa sul Tirino o un\'escursione. Richiedilo su WhatsApp.',
-    corpo: `<p class="crumbs"><a href="/">Home</a> › Idee regalo</p>
-<h1>Regala l'Abruzzo</h1>
-<p class="lead">Un buono regalo da usare per un soggiorno, la spa privata o un'esperienza con le guide del territorio. Scegli l'importo, chi lo riceve sceglie cosa fare e quando.</p>
-<h2>Scegli l'importo</h2>
-<div class="importi">${[50, 100, 150, 250].map(v => `<a href="${h(waUrl(wa, msgBuono(v)))}" target="_blank" rel="noopener">${v} €<span>Richiedilo su WhatsApp</span></a>`).join('')}<a href="${h(waUrl(wa, msgBuono('')))}" target="_blank" rel="noopener">Altro<span>importo a tua scelta</span></a></div>
-<h2>Come funziona</h2>
-<ol class="passi"><li><b>Scrivici</b><br>Su WhatsApp o per email: importo, nome di chi lo riceve e un messaggio.</li><li><b>Ricevi il buono</b><br>Ti mandiamo il buono con il codice, da stampare o inoltrare.</li><li><b>Chi lo riceve sceglie</b><br>Ci contatta con il codice e sceglie struttura, esperienza e data.</li></ol>
-<div class="nota"><p>Modalità di pagamento, validità e condizioni del buono te le indichiamo quando lo richiedi e sono scritte sul buono.</p></div>
-<h2>Idee per chi lo riceve</h2>
-<div class="griglia">${[hotel && cardS(hotel), spa && cardE(spa), agri && cardS(agri), ...perId(E, ['ciaspolata-voltigno', 'canoa-tirino', 'ebike-valle-giumentina', 'rocca-calascio-notturna']).map(cardE)].filter(Boolean).join('')}</div>
-<h2>Preferisci parlarne?</h2>${contatti(msgBuono(''))}`,
-    schede: [briciole([['Home', '/'], ['Idee regalo', '/idee-regalo']])] });
+  // ---------- /idee-regalo: buoni regalo di Hotel Matrix ----------
+  pagina({ path: '/idee-regalo', alt: '/en/gift-voucher', titolo: 'Buoni regalo in Abruzzo: suite, spa privata e soggiorni | ViaggiAbruzzo.it', attivo: '', css: CSS_SPUNTI + CSS_BUONI,
+    desc: 'Regala l\'Abruzzo: buoni regalo per una notte in suite, la spa privata e i soggiorni nelle strutture Halanus. Acquisto online, il buono arriva per email.',
+    corpo: paginaBuoni(S, 'it', { contatti: contatti('Buongiorno, vorrei informazioni sui buoni regalo.') }),
+    schede: [briciole([['Home', '/'], ['Buoni regalo', '/idee-regalo']])] });
 
   // ---------- pagine per chi viaggia: coppie, famiglie, gruppi e aziende ----------
   const pacchetti = (sid, filtro) => { const s = S.find(x => x.id === sid); return s ? (s.pacchetti || []).filter(p => p.titolo && p.pubblicato !== false && filtro(p)).map(p => ({ ...p, s })) : []; };
@@ -196,7 +184,7 @@ ${contatti('Buongiorno, vorrei un consiglio su dove andare in Abruzzo.')}`,
       og: gs[0] ? { img: U(`/guide/img/${gs[0].id}-social.jpg`), alt: gs[0].fotoAlt } : {},
       corpo: `<p class="crumbs"><a href="/">Home</a> › ${h(P.breve)}</p>
 <h1>${h(P.titolo)}</h1><p class="lead">${h(P.lead)}</p>
-<ul class="filtri" aria-label="Per chi viaggia">${PUBBLICI.map(x => `<li><a href="${x.path}"${x === P ? ' aria-current="page" style="background:var(--ink);color:#fff"' : ''}>${h(x.breve)}</a></li>`).join('')}<li><a href="/idee-regalo">Idee regalo</a></li></ul>
+<ul class="filtri" aria-label="Per chi viaggia">${PUBBLICI.map(x => `<li><a href="${x.path}"${x === P ? ' aria-current="page" style="background:var(--ink);color:#fff"' : ''}>${h(x.breve)}</a></li>`).join('')}<li><a href="/idee-regalo">Buoni regalo</a></li></ul>
 ${P.passi ? `<h2>Come lavoriamo</h2><ol class="passi">${P.passi.map(x => `<li>${h(x)}</li>`).join('')}</ol>${contatti(P.msg)}` : ''}
 ${P.pacchetti.length ? `<h2>Pacchetti pronti</h2><div class="griglia">${P.pacchetti.map(cardP).join('')}</div><p class="crumbs">Prezzi e condizioni dalle offerte delle strutture: si confermano alla prenotazione.</p>` : ''}
 ${ss.length ? `<h2>Dove dormire</h2><div class="griglia">${ss.map(cardS).join('')}</div>` : ''}
@@ -209,6 +197,52 @@ ${P.passi ? '' : `<h2>Organizziamo insieme</h2>${contatti(P.msg)}`}`,
         briciole([['Home', '/'], [P.breve, P.path]])] });
   }
 
-  const llms = `\n## Per chi viaggia\n${PUBBLICI.map(P => `- [${P.titolo}](${U(P.path)}): ${P.lead}`).join('\n')}\n\n## Località\n${LOCALITA.map(l => `- [${l.nome}](${U('/localita/' + l.id)}): ${l.lead}`).join('\n')}\n\n## Calendario e regali\n- [Calendario delle escursioni](${U('/calendario')}): le prossime uscite giorno per giorno, con orari e prezzi.\n- [Idee regalo](${U('/idee-regalo')}): buono regalo per soggiorni, spa ed esperienze in Abruzzo.\n`;
+  const llms = `\n## Per chi viaggia\n${PUBBLICI.map(P => `- [${P.titolo}](${U(P.path)}): ${P.lead}`).join('\n')}\n\n## Località\n${LOCALITA.map(l => `- [${l.nome}](${U('/localita/' + l.id)}): ${l.lead}`).join('\n')}\n\n## Calendario e regali\n- [Calendario delle escursioni](${U('/calendario')}): le prossime uscite giorno per giorno, con orari e prezzi.\n- [Buoni regalo](${U('/idee-regalo')}): buoni regalo delle strutture Halanus (suite, spa privata, soggiorni), acquistabili online.\n`;
   return { blocchiEsperienza, llms };
+}
+
+// ---------- buoni regalo da Hotel Matrix ----------
+// Solo le strutture collegate al gestionale (hotelMatrix.id, non «attivo: false»). Senza JavaScript restano i pulsanti verso la pagina
+// /buoni di ogni struttura; con JavaScript la pagina legge i buoni in vendita dalla vetrina pubblica (CORS aperto, cache 5 minuti):
+// nome, contenuto, prezzo, validità e condizioni sono quelli del gestionale. Il pagamento e l'invio del buono li fa Hotel Matrix.
+export const CSS_BUONI = `<style>
+.buoni-s{margin:28px 0 0}.buoni-s .griglia{margin-top:12px}.bv img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;margin:0 0 10px;background:var(--sand)}
+.bv ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--muted)}.bv .pz{font:400 26px 'DM Serif Display',Georgia,serif;color:var(--ink);margin:8px 0 0}.bv small{display:block;color:var(--muted);margin-top:6px}
+.bv .pz small{display:inline;font:600 14px 'DM Sans',sans-serif;margin:0 0 0 6px}.bv .btn{margin-top:12px}.bv-carica{color:var(--muted);font-size:15px}
+</style>`;
+const TXT = {
+  it: { h1: 'Regala l\'Abruzzo', lead: 'Buoni regalo per una notte in suite, la spa privata o un soggiorno nelle nostre strutture. Lo scegli e lo paghi online, arriva per email con il suo numero: chi lo riceve lo usa quando vuole, entro la validità indicata.',
+    come: 'Come funziona', passi: ['<b>Scegli il buono</b><br>Tra quelli in vendita qui sotto, con contenuto, validità e condizioni.', '<b>Paga online</b><br>Il pagamento è sicuro e il buono è subito valido.', '<b>Arriva per email</b><br>Con il suo numero, da stampare o inoltrare con il tuo messaggio.', '<b>Si usa in struttura</b><br>Chi lo riceve prenota indicando il numero del buono.'],
+    di: 'Buoni regalo', tutti: 'Vedi e acquista i buoni', regala: 'Regala', carica: 'Carico i buoni in vendita…', nessuno: 'In questo momento non ci sono buoni in vendita online per questa struttura: chiedici e lo prepariamo noi.',
+    valore: 'valore', da: 'da', a: 'a', importo: 'Importo a scelta', domande: 'Domande sui buoni?', paga: 'Pagamento e invio del buono sono gestiti dal sistema di prenotazione delle strutture.' },
+  en: { h1: 'Give Abruzzo as a gift', lead: 'Gift vouchers for a night in a suite, the private spa or a stay at our properties. Choose and pay online; the voucher arrives by email with its number and can be used any time within its validity.',
+    come: 'How it works', passi: ['<b>Choose a voucher</b><br>From those on sale below, with contents, validity and terms.', '<b>Pay online</b><br>Secure payment; the voucher is valid straight away.', '<b>It arrives by email</b><br>With its number, to print or forward with your message.', '<b>Use it at the property</b><br>The recipient books quoting the voucher number.'],
+    di: 'Gift vouchers', tutti: 'See and buy the vouchers', regala: 'Buy as a gift', carica: 'Loading the vouchers on sale…', nessuno: 'No vouchers are on sale online for this property right now: ask us and we will arrange one.',
+    valore: 'value', da: 'from', a: 'to', importo: 'Amount of your choice', domande: 'Questions about vouchers?', paga: 'Payment and delivery of the voucher are handled by the properties\' booking system (pages in Italian).' },
+};
+export function paginaBuoni(S, lingua, { contatti = '' } = {}) {
+  const T = TXT[lingua] || TXT.it;
+  const st = S.filter(s => s.hotelMatrix && s.hotelMatrix.id && s.hotelMatrix.attivo !== false && /^https:\/\//.test(s.hotelMatrix.url || ''))
+    .map(s => ({ s, base: new URL(s.hotelMatrix.url).origin, id: s.hotelMatrix.id }));
+  const sezioni = st.map(({ s, base, id }) => `<section class="buoni-s" data-hm="${h(base)}" data-s="${h(id)}"><h2>${h(T.di)} · ${h(s.nome)}</h2><p class="crumbs">${h(s.comune)}</p>
+<div class="griglia"><p class="bv-carica">${h(T.carica)}</p></div><p><a class="btn sec" href="${h(base)}/buoni?s=${h(id)}" target="_blank" rel="noopener">${h(T.tutti)}</a></p></section>`).join('');
+  const js = `<script>(function(){var T=${JSON.stringify({ regala: T.regala, nessuno: T.nessuno, valore: T.valore, da: T.da, a: T.a, importo: T.importo })};
+function e(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function eur(n){return n==null?'':(Math.round(n*100)%100?n.toFixed(2).replace('.',','):String(Math.round(n)))+' €'}
+function ok(u,b){try{var x=new URL(u);return x.origin===b?x.href:''}catch(_){return''}}
+document.querySelectorAll('[data-hm]').forEach(function(sec){var b=sec.getAttribute('data-hm'),id=sec.getAttribute('data-s'),g=sec.querySelector('.griglia');
+fetch(b+'/api/vetrina?s='+encodeURIComponent(id)).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var v=j&&j.buoni,p=v&&v.vendita_online&&Array.isArray(v.pacchetti)?v.pacchetti:[];
+if(!p.length){sec.remove();return}
+g.innerHTML=p.slice(0,12).map(function(k){var f=ok(k.foto,b),a=ok(k.acquista,b)||b+'/buoni?s='+encodeURIComponent(id);
+var pz=k.importo_libero?T.importo+': '+T.da+' '+eur(k.importo_min)+' '+T.a+' '+eur(k.importo_max):eur(k.prezzo)+(k.valore&&k.valore!==k.prezzo?' <small>('+T.valore+' '+eur(k.valore)+')</small>':'');
+return '<article class="card bv">'+(f?'<img src="'+e(f)+'" alt="" loading="lazy">':'')+(k.reparto?'<div class="meta">'+e(k.reparto)+'</div>':'')+'<h3>'+e(k.nome)+'</h3>'+(k.descrizione?'<p>'+e(k.descrizione)+'</p>':'')
++(k.comprende&&k.comprende.length?'<ul>'+k.comprende.map(function(c){return'<li>'+e(c)+'</li>'}).join('')+'</ul>':'')+'<p class="pz">'+(k.importo_libero?e(pz):pz)+'</p>'
++(k.validita?'<small>'+e(k.validita)+'</small>':'')+(k.condizioni?'<small>'+e(k.condizioni)+'</small>':'')+'<a class="btn" href="'+e(a)+'" target="_blank" rel="noopener">'+e(T.regala)+'</a></article>'}).join('')})
+.catch(function(){g.innerHTML=''})})})();</script>`;
+  return `<p class="crumbs"><a href="${lingua === 'en' ? '/en' : '/'}">Home</a> › ${lingua === 'en' ? 'Gift vouchers' : 'Buoni regalo'}</p>
+<h1>${h(T.h1)}</h1><p class="lead">${h(T.lead)}</p>
+<h2>${h(T.come)}</h2><ol class="passi">${T.passi.map(x => `<li>${x}</li>`).join('')}</ol>
+${sezioni}
+<p class="crumbs" style="margin-top:20px">${h(T.paga)}</p>
+<h2>${h(T.domande)}</h2>${contatti}${js}`;
 }
