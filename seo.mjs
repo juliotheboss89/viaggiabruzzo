@@ -91,7 +91,7 @@ export function costruisci({ OUT, ORIGINE, dati }) {
   const contattiHtml = msg => `<div class="cta">${tel ? `<a class="btn sec" href="tel:+39${cifre(tel)}">Chiama ${h(telFmt(tel))}</a>` : ''}${wa ? `<a class="btn wa" href="${h(waUrl(wa, msg))}" target="_blank" rel="noopener">Scrivici su WhatsApp</a>` : ''}</div>${orari ? `<p class="crumbs">Telefono e WhatsApp ${h(orari)} · ${EMAIL}</p>` : ''}`;
 
   const piede = `<footer class="foot"><div class="wrap cols">
-<div><h4>${SITO}</h4><p>Il portale delle strutture Halanus e dei partner del territorio.</p><p>Halanus Hotel SRLS<br>${EMAIL}${tel ? `<br>Tel. <a href="tel:+39${cifre(tel)}">${h(telFmt(tel))}</a>` : ''}${wa ? ` · <a href="${h(waUrl(wa))}" target="_blank" rel="noopener">WhatsApp</a>` : ''}</p><p><a href="/#privacy">Privacy e cookie</a></p></div>
+<div><h4>${SITO}</h4><p>Il portale delle strutture Halanus e dei partner del territorio.</p><p>Halanus Hotel SRLS<br>${EMAIL}${tel ? `<br>Tel. <a href="tel:+39${cifre(tel)}">${h(telFmt(tel))}</a>` : ''}${wa ? ` · <a href="${h(waUrl(wa))}" target="_blank" rel="noopener">WhatsApp</a>` : ''}</p><p><a href="/#privacy">Privacy e cookie</a></p><p>Gestionale: <a href="https://www.hotelmatrix.it/">Hotel Matrix</a></p></div>
 <div><h4>Dove dormire</h4><ul>${S.map(s => `<li><a href="${urlS(s)}">${h(s.nome)}</a></li>`).join('')}</ul></div>
 <div><h4>Esperienze</h4><ul>${E.map(e => `<li><a href="${urlE(e)}">${h(e.titolo)}</a></li>`).join('')}</ul><h4 style="margin-top:16px">Zone</h4><ul>${Object.entries(ZONE).map(([k, z]) => `<li><a href="${urlZ(k)}">${h(z.nome)}</a></li>`).join('')}</ul></div>
 </div></footer>`;
