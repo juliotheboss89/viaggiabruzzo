@@ -853,7 +853,7 @@ const ILL = {
 };
 const fotoOk = id => typeof id === 'string' && /^[A-Za-z0-9_-]{8,64}$/.test(id);
 // 10/12/2026: sul sito pubblico le foto arrivano da Hotel Matrix (id uuid); nel prototipo su claude.ai restano gli asset (/_blob/)
-const HM_API = 'https://hotel-matrix-uhb4.vercel.app/api/portal';
+const HM_API = 'https://gestionale.hotelmatrix.it/api/portal';
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const CENTRO_EMAIL = 'prenotazioni@viaggiabruzzo.it';   // 11/12: sul sito si mostra solo l'indirizzo @viaggiabruzzo.it (le richieste dei moduli arrivano comunque al centro prenotazioni)
 const T0 = Date.now();
@@ -861,7 +861,7 @@ const statico = () => !S.db;
 // 10/12/2026: sul sito pubblico domande e richieste di prenotazione arrivano per email al centro prenotazioni (via Hotel Matrix)
 async function inviaPortale(dati, sid) {
   const st = sid && struttura(sid), pid = st && st.hotelMatrix && st.hotelMatrix.id;
-  const r = await fetch('https://hotel-matrix-uhb4.vercel.app/api/richiesta', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+  const r = await fetch('https://gestionale.hotelmatrix.it/api/richiesta', { method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ tipo: 'portale', struttura: pid || '', secondi: Math.round((Date.now() - T0) / 1000), dati }) });
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !j.ok) throw new Error(j.error || 'Invio non riuscito');
@@ -1258,7 +1258,7 @@ VIEWS.cerca = () => {
 };
 
 function linkHM(hm, q) {
-  let u; try { u = new URL(hm.url || 'https://hotel-matrix-uhb4.vercel.app/prenota'); } catch (e) { u = new URL('https://hotel-matrix-uhb4.vercel.app/prenota'); }
+  let u; try { u = new URL(hm.url || 'https://gestionale.hotelmatrix.it/prenota'); } catch (e) { u = new URL('https://gestionale.hotelmatrix.it/prenota'); }
   u.searchParams.set('s', hm.id);
   if (VA.isISO(q.checkIn)) u.searchParams.set('ci', q.checkIn);
   if (VA.isISO(q.checkOut)) u.searchParams.set('co', q.checkOut);
@@ -2381,7 +2381,7 @@ function applicaCatalogo(cat) {
   }
 }
 /* ---- prezzi e disponibilità veri da Hotel Matrix (api/vetrina, come il booking engine) per le strutture in vendita ---- */
-const VETRINA = 'https://hotel-matrix-uhb4.vercel.app/api/vetrina';
+const VETRINA = 'https://gestionale.hotelmatrix.it/api/vetrina';
 const HMLIVE = {};                                   // chiave struttura|arrivo|partenza|adulti|bambini → { stato, camere }
 const liveOn = st => statico() && st && st.hotelMatrix && st.hotelMatrix.id && st.hotelMatrix.attivo !== false;
 const liveKey = (st, q) => [st.id, q.checkIn, q.checkOut, q.adulti, q.bambini || 0].join('|');

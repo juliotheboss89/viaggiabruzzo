@@ -10,4 +10,4 @@ Portale ViaggiAbruzzo. La pagina (`sito/index.html`) è il prototipo fatto su cl
 ## Limiti del prototipo
 - Fuori da claude.ai il database del prototipo non c'è: la pagina usa i suoi dati di esempio e salva le preferenze solo nel browser.
 - I link «Prenota» aprono già il booking engine di Hotel Matrix (`/prenota?s=<struttura>`).
-- Prezzi e disponibilità veri: `GET https://hotel-matrix-uhb4.vercel.app/api/vetrina?s=<id struttura>` (aperto, sola lettura) oppure `api/portal` / funzioni `va_*` (vedi `PORTALE-VIAGGIABRUZZO.md` nel repository del gestionale). Il collegamento vero va fatto nel portale.
+- Prezzi e disponibilità veri: `GET https://gestionale.hotelmatrix.it/api/vetrina?s=<id struttura>` (aperto, sola lettura) oppure `api/portal` / funzioni `va_*` (vedi `PORTALE-VIAGGIABRUZZO.md` nel repository del gestionale). Il collegamento vero va fatto nel portale.
