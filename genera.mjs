@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync, exis
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { costruisci, ANALYTICS } from './seo.mjs';
+import { TUTTE, PERCORSI, NOMI, invitoLingua } from './lingue.mjs';
 const R = dirname(fileURLToPath(import.meta.url)), SRC = join(R, 'sito'), OUT = join(R, 'dist');
 const DOMINIO = (process.env.DOMINIO || '').trim().replace(/^https?:\/\//, '').replace(/\/$/, '');
 const ORIGINE = DOMINIO ? `https://${DOMINIO}` : '';
@@ -63,7 +64,10 @@ sost("if (HASH.includes(hv)) S.view = hv;",
 // foto delle guide (id «guida-<id>»): file statici in /guide/img, non asset del prototipo
 sost("const blobSrc = id => UUID_RE.test(id) ? `${HM_API}?a=photo&id=${id}` : '/_blob/' + id;",
   "const blobSrc = id => UUID_RE.test(id) ? `${HM_API}?a=photo&id=${id}` : id.startsWith('guida-') ? '/guide/img/' + id.slice(6) + '-1600.jpg' : '/_blob/' + id;", 'blobSrc');
-if (ORIGINE && !/rel="canonical"/.test(idx)) idx = idx.replace(/<\/head>/i, `<link rel="canonical" href="${ORIGINE}/"><link rel="alternate" hreflang="it" href="${ORIGINE}/"><link rel="alternate" hreflang="en" href="${ORIGINE}/en"><link rel="alternate" hreflang="x-default" href="${ORIGINE}/"></head>`);
+if (ORIGINE && !/rel="canonical"/.test(idx)) idx = idx.replace(/<\/head>/i, `<link rel="canonical" href="${ORIGINE}/">${TUTTE.map(l => `<link rel="alternate" hreflang="${l}" href="${ORIGINE}${PERCORSI[l].home === '/' ? '/' : PERCORSI[l].home}">`).join('')}<link rel="alternate" hreflang="x-default" href="${ORIGINE}/"></head>`);
+// barra delle lingue nel portale (il portale è in italiano; le altre lingue hanno le loro pagine)
+if (!idx.includes('class="va-lingue"')) idx = idx.replace('<header class="top">', `<div class="va-lingue" style="background:#082a3f;padding:4px 16px;display:flex;justify-content:flex-end;gap:4px;font:600 13px 'DM Sans',system-ui,sans-serif">${TUTTE.map(l => `<a href="${PERCORSI[l].home}" hreflang="${l}" lang="${l}" title="${NOMI[l]}" style="color:#fff;text-decoration:none;padding:2px 6px;border-radius:6px;${l === 'it' ? 'background:rgba(255,255,255,.15)' : 'opacity:.8'}"${l === 'it' ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('')}</div><header class="top">`);
+if (!idx.includes("va:lingua")) idx = idx.replace(/<\/body>/i, invitoLingua() + '</body>');
 writeFileSync(join(OUT, 'index.html'), idx);
 writeFileSync(join(OUT, '.nojekyll'), '');
 // motori di ricerca e assistenti IA (GEO): tutti ammessi esplicitamente
