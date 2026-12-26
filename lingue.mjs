@@ -3,7 +3,8 @@
 // I testi dell'interfaccia sono qui; i contenuti tradotti (descrizioni di strutture ed esperienze, località) sono in
 // dati/traduzioni/<lingua>.json. Se manca una traduzione si usa l'inglese, poi l'italiano.
 // Restano in italiano: le guide di viaggio, il portale interattivo, il sistema di prenotazione e la pagina di acquisto dei buoni.
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { md, CSS_GUIDE, picture } from './guide.mjs';
 import { LOCALITA, prossimeDate, CSS_SPUNTI, CSS_BUONI, paginaBuoni } from './spunti.mjs';
 
 const h = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -18,15 +19,15 @@ export const TUTTE = ['it', ...LINGUE];
 export const NOMI = { it: 'Italiano', en: 'English', es: 'Español', fr: 'Français', de: 'Deutsch' };
 
 // ---------- percorsi di ogni pagina in ogni lingua ----------
-const base = (l, s, e, d, g) => ({ home: `/${l}`, soggiorni: `/${l}/${s}`, esperienze: `/${l}/${e}`, localita: `/${l}/${d}`, regalo: `/${l}/${g}`,
-  s: id => `/${l}/${s}/${id}`, e: id => `/${l}/${e}/${id}`, l: id => `/${l}/${d}/${id}` });
+const base = (l, s, e, d, g, gu) => ({ home: `/${l}`, soggiorni: `/${l}/${s}`, esperienze: `/${l}/${e}`, localita: `/${l}/${d}`, regalo: `/${l}/${g}`, guide: `/${l}/${gu}`,
+  s: id => `/${l}/${s}/${id}`, e: id => `/${l}/${e}/${id}`, l: id => `/${l}/${d}/${id}`, g: id => `/${l}/${gu}/${id}` });
 export const PERCORSI = {
-  it: { home: '/', soggiorni: '/soggiorni', esperienze: '/esperienze', localita: '/localita', regalo: '/idee-regalo',
-    s: id => `/strutture/${id}`, e: id => `/esperienze/${id}`, l: id => `/localita/${id}` },
-  en: base('en', 'stays', 'experiences', 'destinations', 'gift-voucher'),
-  es: base('es', 'alojamientos', 'experiencias', 'destinos', 'bonos-regalo'),
-  fr: base('fr', 'hebergements', 'experiences', 'destinations', 'bons-cadeaux'),
-  de: base('de', 'unterkuenfte', 'erlebnisse', 'reiseziele', 'gutscheine'),
+  it: { home: '/', soggiorni: '/soggiorni', esperienze: '/esperienze', localita: '/localita', regalo: '/idee-regalo', guide: '/guide',
+    s: id => `/strutture/${id}`, e: id => `/esperienze/${id}`, l: id => `/localita/${id}`, g: id => `/guide/${id}` },
+  en: base('en', 'stays', 'experiences', 'destinations', 'gift-voucher', 'guides'),
+  es: base('es', 'alojamientos', 'experiencias', 'destinos', 'bonos-regalo', 'guias'),
+  fr: base('fr', 'hebergements', 'experiences', 'destinations', 'bons-cadeaux', 'guides'),
+  de: base('de', 'unterkuenfte', 'erlebnisse', 'reiseziele', 'gutscheine', 'reisefuehrer'),
 };
 // { it: '/soggiorni', en: '/en/stays', … } per gli hreflang e il selettore della lingua
 export const alternati = (chiave, id) => Object.fromEntries(TUTTE.map(l => [l, id === undefined ? PERCORSI[l][chiave] : PERCORSI[l][chiave](id)]));
@@ -170,10 +171,40 @@ const DIZ = {
       valore: 'Wert', da: 'von', a: 'bis', importo: 'Betrag nach Wahl', domande: 'Fragen zu den Gutscheinen?', paga: 'Zahlung und Versand des Gutscheins übernimmt das Buchungssystem der Unterkünfte (Seiten auf Italienisch).', briciola: 'Gutscheine' },
   },
 };
+const GT = {
+  en: { nav: 'Travel guides', titolo: 'Abruzzo travel guides: hiking, villages and the sea', desc: 'Practical guides to Abruzzo checked against official sources: canoeing on the Tirino, a romantic weekend, winter snow and snowshoeing, and more.',
+    h1: 'Abruzzo travel guides', lead: 'Practical guides written by our editorial team and checked against official sources, to help you plan your trip.', altre: 'More guides (in Italian)',
+    inBreve: 'At a glance', indice: 'In this guide', faq: 'Frequently asked questions', fonti: 'Sources', fontiNota: d => `Information checked against these sources on ${d}. Opening hours, prices and openings change: always check before you go.`,
+    aggiornata: 'Updated', lettura: n => `${n} min read`, autore: 'ViaggiAbruzzo editorial team', foto: 'Photo', cta: 'Want to plan the trip?', ctaP: 'We help you choose where to stay and book the experiences in this guide.',
+    prenota: 'To book with this guide', esperienza: 'Experience', dormire: 'Where to stay', piu: 'More guides', msg: t => `Hello, I read the guide “${t}” and would like some information.` },
+  es: { nav: 'Guías', titolo: 'Guías de viaje de los Abruzos: senderismo, pueblos y mar', desc: 'Guías prácticas de los Abruzos contrastadas con fuentes oficiales: canoa en el Tirino, un fin de semana romántico, nieve y raquetas en invierno y mucho más.',
+    h1: 'Guías de viaje de los Abruzos', lead: 'Guías prácticas escritas por nuestra redacción y contrastadas con las fuentes oficiales, para organizar tu viaje.', altre: 'Más guías (en italiano)',
+    inBreve: 'En resumen', indice: 'En esta guía', faq: 'Preguntas frecuentes', fonti: 'Fuentes', fontiNota: d => `Información comprobada en estas fuentes el ${d}. Horarios, precios y aperturas cambian: compruébalos siempre antes de salir.`,
+    aggiornata: 'Actualizada el', lettura: n => `${n} min de lectura`, autore: 'Redacción de ViaggiAbruzzo', foto: 'Foto', cta: '¿Quieres organizar el viaje?', ctaP: 'Te ayudamos a elegir dónde alojarte y a reservar las experiencias de esta guía.',
+    prenota: 'Para reservar con esta guía', esperienza: 'Experiencia', dormire: 'Dónde alojarse', piu: 'Más guías', msg: t => `Hola, he leído la guía «${t}» y me gustaría información.` },
+  fr: { nav: 'Guides', titolo: 'Guides de voyage des Abruzzes : randonnée, villages et mer', desc: 'Des guides pratiques sur les Abruzzes vérifiés auprès des sources officielles : canoë sur le Tirino, week-end en amoureux, neige et raquettes en hiver, et plus encore.',
+    h1: 'Guides de voyage des Abruzzes', lead: 'Des guides pratiques rédigés par notre équipe et vérifiés auprès des sources officielles, pour préparer votre voyage.', altre: 'Autres guides (en italien)',
+    inBreve: 'En bref', indice: 'Dans ce guide', faq: 'Questions fréquentes', fonti: 'Sources', fontiNota: d => `Informations vérifiées auprès de ces sources le ${d}. Horaires, prix et ouvertures changent : vérifiez-les toujours avant de partir.`,
+    aggiornata: 'Mis à jour le', lettura: n => `${n} min de lecture`, autore: 'Rédaction ViaggiAbruzzo', foto: 'Photo', cta: 'Vous voulez organiser le voyage ?', ctaP: 'Nous vous aidons à choisir où dormir et à réserver les expériences de ce guide.',
+    prenota: 'À réserver avec ce guide', esperienza: 'Expérience', dormire: 'Où dormir', piu: 'Autres guides', msg: t => `Bonjour, j'ai lu le guide « ${t} » et je voudrais des informations.` },
+  de: { nav: 'Reiseführer', titolo: 'Reiseführer Abruzzen: Wandern, Dörfer und Meer', desc: 'Praktische Reiseführer zu den Abruzzen, geprüft anhand offizieller Quellen: Kanu auf dem Tirino, ein romantisches Wochenende, Schnee und Schneeschuhwandern im Winter und mehr.',
+    h1: 'Reiseführer Abruzzen', lead: 'Praktische Reiseführer unserer Redaktion, geprüft anhand offizieller Quellen, für die Planung Ihrer Reise.', altre: 'Weitere Reiseführer (auf Italienisch)',
+    inBreve: 'Auf einen Blick', indice: 'In diesem Reiseführer', faq: 'Häufige Fragen', fonti: 'Quellen', fontiNota: d => `Informationen am ${d} anhand dieser Quellen geprüft. Öffnungszeiten, Preise und Öffnungen ändern sich: Prüfen Sie sie immer vor der Abreise.`,
+    aggiornata: 'Aktualisiert am', lettura: n => `${n} Min. Lesezeit`, autore: 'Redaktion ViaggiAbruzzo', foto: 'Foto', cta: 'Möchten Sie die Reise planen?', ctaP: 'Wir helfen Ihnen bei der Wahl der Unterkunft und buchen die Erlebnisse aus diesem Reiseführer.',
+    prenota: 'Mit diesem Reiseführer buchen', esperienza: 'Erlebnis', dormire: 'Unterkunft', piu: 'Weitere Reiseführer', msg: t => `Guten Tag, ich habe den Reiseführer „${t}“ gelesen und hätte gern Informationen.` },
+};
+for (const l of LINGUE) DIZ[l].nav.guide = GT[l].nav;
 export const DIZIONARIO = DIZ;
 
 // ---------- contenuti tradotti ----------
 const TRAD = Object.fromEntries(LINGUE.map(l => { const f = new URL(`./dati/traduzioni/${l}.json`, import.meta.url); return [l, existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : {}]; }));
+// guide tradotte: dati/traduzioni/guide/<lingua>/<id>.json (titolo, sottotitolo, descrizione, categoria, fotoAlt, inBreve, faq [{d, r}], corpo in markdown)
+const TRAD_GUIDE = Object.fromEntries(LINGUE.map(l => { const d = new URL(`./dati/traduzioni/guide/${l}/`, import.meta.url);
+  return [l, existsSync(d) ? Object.fromEntries(readdirSync(d).filter(f => f.endsWith('.json')).map(f => [f.slice(0, -5), JSON.parse(readFileSync(new URL(f, d), 'utf8'))])) : {}]; }));
+export const guidaTradotta = (l, id) => (TRAD_GUIDE[l] || {})[id] || null;
+// hreflang di una guida: solo le lingue in cui esiste
+export const altIndiceGuide = () => Object.fromEntries(TUTTE.filter(l => l === 'it' || Object.keys(TRAD_GUIDE[l] || {}).length).map(l => [l, PERCORSI[l].guide]));
+export const altGuida = id => Object.fromEntries(TUTTE.filter(l => l === 'it' || guidaTradotta(l, id)).map(l => [l, PERCORSI[l].g(id)]));
 const voce = (l, tipo, id) => ((TRAD[l] || {})[tipo] || {})[id] || ((TRAD.en || {})[tipo] || {})[id] || {};
 const campo = (l, tipo, id, k, it) => { const v = ((TRAD[l] || {})[tipo] || {})[id]; if (v && v[k] != null && v[k] !== '') return v[k]; const e = ((TRAD.en || {})[tipo] || {})[id]; return e && e[k] != null && e[k] !== '' ? e[k] : it; };
 export const traduzioniMancanti = () => {
@@ -185,13 +216,14 @@ export const traduzioniMancanti = () => {
 // ---------- testata, piede e banner di ogni lingua (usati da pagina() in seo.mjs) ----------
 export const CSS_LINGUE = `.lingue{display:flex;gap:4px;flex-wrap:wrap;font-size:13px;margin:0}.lingue a{color:#fff;opacity:.8;text-decoration:none;padding:2px 6px;border-radius:6px}.lingue a:hover{opacity:1;text-decoration:underline}.lingue a[aria-current]{opacity:1;font-weight:700;background:rgba(255,255,255,.15)}`;
 export const selettore = (lingua, alts = {}) => `<nav class="lingue" aria-label="${h(lingua === 'it' ? 'Lingua' : DIZ[lingua].lingua)}">${TUTTE.map(l => `<a href="${h(alts[l] || PERCORSI[l].home)}" hreflang="${l}" lang="${l}"${l === lingua ? ' aria-current="true"' : ''} title="${h(NOMI[l])}">${l.toUpperCase()}</a>`).join('')}</nav>`;
+export const vociMenu = l => ['soggiorni', 'esperienze', 'localita', ...(Object.keys(TRAD_GUIDE[l] || {}).length ? ['guide'] : []), 'regalo'];
 export const navLingua = (lingua, attivo) => { const T = DIZ[lingua], P = PERCORSI[lingua];
-  return ['soggiorni', 'esperienze', 'localita', 'regalo'].map(k => `<a href="${P[k]}"${attivo === k ? ' aria-current="page"' : ''}>${h(T.nav[k])}</a>`).join(''); };
+  return vociMenu(lingua).map(k => `<a href="${P[k]}"${attivo === k ? ' aria-current="page"' : ''}>${h(T.nav[k])}</a>`).join(''); };
 export const bannerLingua = (lingua, BANNER) => { const C = DIZ[lingua].cookie;
   return BANNER.replace('Usiamo cookie tecnici, necessari al sito. Con il tuo consenso usiamo anche Google Analytics per statistiche anonime sulle visite.', C.testo).replace('Privacy e cookie', C.privacy).replace('>Rifiuta<', `>${C.no}<`).replace('>Accetta<', `>${C.si}<`); };
 
 // ---------- pagine ----------
-export function costruisciLingue({ U, ld, briciole, pagina, S, E, G, tel, wa, orari, cifre, telFmt, waUrl, EMAIL, OGGI, SITO }) {
+export function costruisciLingue({ U, ld, briciole, pagina, S, E, G, tel, wa, orari, cifre, telFmt, waUrl, EMAIL, OGGI, SITO, ORG }) {
   const pick = (list, ids) => ids.map(id => list.find(x => x.id === id)).filter(Boolean);
   const giorno = (l, s) => maiusc(new Intl.DateTimeFormat(DIZ[l].locale, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(s + 'T12:00:00Z')));
   const llms = [];
@@ -289,7 +321,7 @@ ${vicine.length ? `<h2>${h(T.e.dormire)}</h2><div class="griglia">${vicine.map(c
         corpo: `${crumbs([[T.casa, P.home], [T.nav.localita, P.localita], [n, P.l(x.id)]])}<h1>${h(n)}</h1><p class="lead">${h(lead)}</p>
 ${es.length ? `<h2>${h(T.localita.cosa)}</h2><div class="griglia">${es.map(cardE).join('')}</div>` : ''}
 <h2>${h(T.home.dormire)}</h2><div class="griglia">${pick(S, x.strutture).slice(0, 6).map(cardS).join('')}</div>
-${gs.length ? `<h2>${h(T.localita.guide)}</h2><ul>${gs.map(g => `<li><a href="/guide/${g.id}" hreflang="it">${h(g.titolo)}</a></li>`).join('')}</ul>` : ''}
+${gs.length ? `<h2>${h(GT[l].nav)}</h2><ul>${gs.map(g => { const t = guidaTradotta(l, g.id); return t ? `<li><a href="${P.g(g.id)}">${h(t.titolo)}</a></li>` : `<li><a href="/guide/${g.id}" hreflang="it" lang="it">${h(g.titolo)}</a> ${h(T.italiano)}</li>`; }).join('')}</ul>` : ''}
 ${contatti(T.localita.msg(n))}`,
         schede: [ld({ '@type': 'TouristDestination', name: n, description: lead, url: U(P.l(x.id)), inLanguage: l, containedInPlace: { '@type': 'AdministrativeArea', name: 'Abruzzo' } }), briciole([[T.casa, P.home], [T.nav.localita, P.localita], [n, P.l(x.id)]])] });
     }
@@ -299,6 +331,60 @@ ${contatti(T.localita.msg(n))}`,
       corpo: paginaBuoni(S, l, { contatti: contatti(T.regalo.msg), testi: T.buoni, home: [T.casa, P.home] }),
       schede: [briciole([[T.casa, P.home], [T.buoni.briciola, P.regalo]])] });
 
+
+    // guide di viaggio tradotte
+    const GTr = G.filter(g => guidaTradotta(l, g.id)), Gi = G.filter(g => !guidaTradotta(l, g.id)), K = GT[l];
+    if (GTr.length) {
+      const data = d => { const [y, m, dd] = String(d).split('-').map(Number); return y ? new Intl.DateTimeFormat(T.locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, dd))) : String(d || ''); };
+      // i link interni del testo (scritti con i percorsi italiani) portano alle pagine nella stessa lingua
+      const linkLingua = t => String(t || '').replace(/\]\(\/(strutture|esperienze|localita|guide)\/([a-z0-9-]+)\)/g, (m, tipo, id) => {
+        if (tipo === 'strutture') return `](${P.s(id)})`; if (tipo === 'esperienze') return `](${P.e(id)})`; if (tipo === 'localita') return `](${P.l(id)})`;
+        return guidaTradotta(l, id) ? `](${P.g(id)})` : m; });
+      const cardGT = g => { const t = guidaTradotta(l, g.id); return `<article class="card foto">${picture({ ...g, fotoAlt: t.fotoAlt || g.fotoAlt }, false, '(max-width:600px) 100vw, 330px')}<div class="in"><div class="meta">${h(t.categoria || '')}</div><h3><a class="tit" href="${P.g(g.id)}">${h(t.titolo)}</a></h3><p>${h(t.descrizione)}</p></div></article>`; };
+      const cardGI = g => `<li><a href="/guide/${g.id}" hreflang="it" lang="it">${h(g.titolo)}</a></li>`;
+      for (const g of GTr) {
+        const t = guidaTradotta(l, g.id), path = P.g(g.id), { html: corpo, toc } = md(linkLingua(t.corpo)), fc = g.fotoCredito || {}, col = g.collegati || {};
+        const corto1 = String(t.titolo).split(':')[0];
+        const cards = [...(col.esperienze || []).map(id => E.find(e => e.id === id)).filter(Boolean).map(e => `<article class="card"><div class="meta">${h(K.esperienza)} · ${h(e.comune)}</div><h3><a class="tit" href="${P.e(e.id)}">${h(nomeE(e))}</a></h3><p>${h(breveE(e))}</p></article>`),
+          ...(col.strutture || []).map(id => S.find(x => x.id === id)).filter(Boolean).map(x => `<article class="card"><div class="meta">${h(K.dormire)} · ${h(x.comune)}</div><h3><a class="tit" href="${P.s(x.id)}">${h(x.nome)}</a></h3><p>${h(breveS(x))}</p></article>`)];
+        const altre = GTr.filter(x => x.id !== g.id).slice(0, 3);
+        pag({ path, alts: altGuida(g.id), attivo: 'guide', css: CSS_GUIDE, titolo: titolo(t.titolo), desc: corto(t.descrizione),
+          og: { tipo: 'article', img: U(`/guide/img/${g.id}-social.jpg`), alt: t.fotoAlt || g.fotoAlt, extra: `<meta property="article:published_time" content="${h(g.aggiornato)}"><meta property="article:modified_time" content="${h(g.aggiornato)}">` },
+          corpo: `${crumbs([[T.casa, P.home], [K.nav, P.guide], [corto1, path]])}
+<article>
+<h1>${h(t.titolo)}</h1>
+<p class="lead">${h(t.sottotitolo)}</p>
+<p class="metaart">${h(t.categoria || '')} · ${h(K.aggiornata)} <time datetime="${h(g.aggiornato)}">${data(g.aggiornato)}</time> · ${h(K.lettura(g.tempoLettura || 6))} · ${h(K.autore)}</p>
+<figure class="hero">${picture({ ...g, fotoAlt: t.fotoAlt || g.fotoAlt }, true)}<figcaption>${h(t.fotoAlt || g.fotoAlt)}${fc.autore ? `. ${h(K.foto)}: <a href="${h(fc.pagina)}" target="_blank" rel="noopener nofollow">${h(fc.autore)}</a> (${h(fc.licenza)})` : ''}</figcaption></figure>
+<section class="inbreve" aria-labelledby="in-breve"><h2 id="in-breve">${h(K.inBreve)}</h2><ul>${(t.inBreve || []).map(x => `<li>${h(x)}</li>`).join('')}</ul></section>
+<nav class="indice" aria-label="${h(K.indice)}"><b>${h(K.indice)}</b><ol>${toc.map(([id, x]) => `<li><a href="#${id}">${h(x)}</a></li>`).join('')}<li><a href="#faq">${h(K.faq)}</a></li><li><a href="#fonti">${h(K.fonti)}</a></li></ol></nav>
+<div class="prosa">
+${corpo}
+</div>
+<section class="box-cta"><h2>${h(K.cta)}</h2><p>${h(K.ctaP)}</p>${contatti(K.msg(corto1))}</section>
+${cards.length ? `<h2>${h(K.prenota)}</h2><div class="griglia">${cards.join('')}</div>` : ''}
+<h2 id="faq">${h(K.faq)}</h2>
+<div class="prosa">${(t.faq || []).map(f => `<details><summary>${h(f.d)}</summary><p>${h(f.r)}</p></details>`).join('')}</div>
+<h2 id="fonti">${h(K.fonti)}</h2>
+<p class="prosa" style="color:var(--muted);font-size:15px">${h(K.fontiNota(data(g.aggiornato)))}</p>
+<ol class="fonti">${(g.fonti || []).map(f => `<li><a href="${h(f.url)}" target="_blank" rel="noopener" lang="it">${h(f.titolo)}</a></li>`).join('')}</ol>
+</article>
+${altre.length ? `<h2>${h(K.piu)}</h2><div class="griglia">${altre.map(cardGT).join('')}</div>` : ''}`,
+          schede: [ld({ '@type': 'Article', '@id': U(path + '#articolo'), headline: t.titolo, alternativeHeadline: t.sottotitolo, description: t.descrizione,
+            image: [U(`/guide/img/${g.id}-1600.jpg`), U(`/guide/img/${g.id}-social.jpg`)], datePublished: g.aggiornato, dateModified: g.aggiornato, inLanguage: l,
+            author: { '@type': 'Organization', name: K.autore, url: U(P.guide) }, ...(ORG ? { publisher: ORG } : {}), mainEntityOfPage: { '@type': 'WebPage', '@id': U(path) },
+            translationOfWork: { '@type': 'Article', '@id': U(`/guide/${g.id}#articolo`) }, citation: (g.fonti || []).map(f => f.url), isAccessibleForFree: true,
+            about: (g.luoghi || []).map(x => ({ '@type': 'Place', name: x.nome })), spatialCoverage: { '@type': 'AdministrativeArea', name: 'Abruzzo' } }),
+            briciole([[T.casa, P.home], [K.nav, P.guide], [corto1, path]]),
+            ld({ '@type': 'FAQPage', mainEntity: (t.faq || []).map(f => ({ '@type': 'Question', name: f.d, acceptedAnswer: { '@type': 'Answer', text: f.r } })) })] });
+      }
+      pag({ path: P.guide, alts: altIndiceGuide(), attivo: 'guide', css: CSS_GUIDE, titolo: titolo(K.titolo), desc: corto(K.desc),
+        og: { img: U(`/guide/img/${GTr[0].id}-social.jpg`), alt: guidaTradotta(l, GTr[0].id).fotoAlt },
+        corpo: `${crumbs([[T.casa, P.home], [K.nav, P.guide]])}<h1>${h(K.h1)}</h1><p class="lead">${h(K.lead)}</p>
+<div class="griglia">${GTr.map(cardGT).join('')}</div>
+${Gi.length ? `<h2>${h(K.altre)}</h2><ul>${Gi.map(cardGI).join('')}</ul>` : ''}${contatti(T.home.msg)}`,
+        schede: [ld({ '@type': 'CollectionPage', name: K.h1, url: U(P.guide), inLanguage: l, mainEntity: { '@type': 'ItemList', itemListElement: GTr.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: U(P.g(g.id)), name: guidaTradotta(l, g.id).titolo })) } }), briciole([[T.casa, P.home], [K.nav, P.guide]])] });
+    }
     llms.push(`- ${NOMI[l]}: [${T.home.titolo}](${U(P.home)}) · [${T.nav.soggiorni}](${U(P.soggiorni)}) · [${T.nav.esperienze}](${U(P.esperienze)}) · [${T.nav.localita}](${U(P.localita)}) · [${T.nav.regalo}](${U(P.regalo)})`);
   }
   return { llms: `\n## Other languages\n${llms.join('\n')}\n` };

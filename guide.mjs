@@ -2,6 +2,8 @@
 // con dati strutturati Article, BreadcrumbList e FAQPage, blocco «In breve» per le IA e llms-full.txt.
 // Le foto stanno in sito/guide/img/<id>-{800,1600}.{webp,jpg} e <id>-social.jpg (1200×630).
 
+import { altGuida, altIndiceGuide } from './lingue.mjs';
+
 const h = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
 export const dataIT = s => { const [y, m, d] = String(s).split('-').map(Number); return y && m && d ? `${d} ${MESI[m - 1]} ${y}` : String(s || ''); };
@@ -57,7 +59,7 @@ ol.fonti{font-size:14px;color:var(--muted);max-width:760px;padding-left:20px}ol.
 @media (max-width:600px){h2{margin-top:28px}.lead{font-size:17px}}
 </style>`;
 
-const picture = (g, eager = false, sizes = '(max-width:1040px) 100vw, 1008px') => {
+export const picture = (g, eager = false, sizes = '(max-width:1040px) 100vw, 1008px') => {
   const s = g.id, lazy = eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"';
   return `<picture><source type="image/webp" srcset="/guide/img/${s}-800.webp 800w, /guide/img/${s}-1600.webp 1600w" sizes="${sizes}"><img src="/guide/img/${s}-1600.jpg" srcset="/guide/img/${s}-800.jpg 800w, /guide/img/${s}-1600.jpg 1600w" sizes="${sizes}" width="${g.fotoW || 1600}" height="${g.fotoH || 1067}" alt="${h(g.fotoAlt)}" ${lazy}></picture>`;
 };
@@ -107,7 +109,7 @@ ${cards.length ? `<h2>Da prenotare con questa guida</h2><div class="griglia">${c
       spatialCoverage: ABRUZZO, about: (g.luoghi || []).map(l => ({ '@type': TIPI_LUOGO.has(l.tipo) ? l.tipo : 'Place', name: l.nome, containedInPlace: ABRUZZO })),
       citation: (g.fonti || []).map(f => f.url), isAccessibleForFree: true,
       speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.lead', '.inbreve'] } };
-    pagina({ path, titolo: `${g.titolo} | ViaggiAbruzzo.it`, desc: g.descrizione, corpo: html, attivo: 'guide', css: CSS_GUIDE,
+    pagina({ path, alts: altGuida(g.id), titolo: `${g.titolo} | ViaggiAbruzzo.it`, desc: g.descrizione, corpo: html, attivo: 'guide', css: CSS_GUIDE,
       og: { tipo: 'article', img: U(`/guide/img/${g.id}-social.jpg`), alt: g.fotoAlt, extra: `<meta property="article:published_time" content="${h(g.aggiornato)}"><meta property="article:modified_time" content="${h(g.aggiornato)}"><meta property="article:section" content="${h(g.categoria)}">` },
       schede: [ld(articolo), briciole([['Home', '/'], ['Guide', '/guide'], [breve(g.titolo), path]]),
         ld({ '@type': 'FAQPage', mainEntity: (g.faq || []).map(f => ({ '@type': 'Question', name: f.d, acceptedAnswer: { '@type': 'Answer', text: f.r } })) })] });
@@ -120,7 +122,7 @@ ${cards.length ? `<h2>Da prenotare con questa guida</h2><div class="griglia">${c
     ['Le informazioni delle guide sono aggiornate?', 'Ogni guida riporta la data di aggiornamento e l\'elenco delle fonti consultate. Orari, prezzi e aperture cambiano spesso: prima di partire verificali sui siti ufficiali o chiedi a noi.'],
   ];
   const gruppi = ['montagna', 'mare', 'colline'].map(z => { const l = G.filter(g => g.zona === z); return l.length ? `<h2 id="${z}">${h(zonaNome(z))}</h2><div class="griglia">${l.map(cardG).join('')}</div>` : ''; }).join('');
-  pagina({ path: '/guide', titolo: 'Guide di viaggio sull\'Abruzzo: escursioni, borghi e mare | ViaggiAbruzzo.it', attivo: 'guide', css: CSS_GUIDE,
+  pagina({ path: '/guide', alts: altIndiceGuide(), titolo: 'Guide di viaggio sull\'Abruzzo: escursioni, borghi e mare | ViaggiAbruzzo.it', attivo: 'guide', css: CSS_GUIDE,
     desc: 'Guide pratiche sull\'Abruzzo con fonti verificate: Majella, Gran Sasso, Trabocchi in bici, canoa sul Tirino, borghi, cosa mangiare e Abruzzo con bambini.',
     og: { tipo: 'website', img: U(`/guide/img/${G[0].id}-social.jpg`), alt: G[0].fotoAlt },
     corpo: `<p class="crumbs"><a href="/">Home</a> › Guide</p>

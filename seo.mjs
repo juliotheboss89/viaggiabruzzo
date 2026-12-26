@@ -5,7 +5,7 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { costruisciGuide } from './guide.mjs';
 import { costruisciSpunti, CSS_SPUNTI } from './spunti.mjs';
-import { costruisciLingue, invitoLingua, alternati, selettore, navLingua, bannerLingua, CSS_LINGUE, DIZIONARIO, PERCORSI, TUTTE, NOMI } from './lingue.mjs';
+import { costruisciLingue, invitoLingua, vociMenu, alternati, selettore, navLingua, bannerLingua, CSS_LINGUE, DIZIONARIO, PERCORSI, TUTTE, NOMI } from './lingue.mjs';
 
 export const GA4 = 'G-SWJRLNE34E';
 const SITO = 'ViaggiAbruzzo.it';
@@ -104,7 +104,7 @@ ${G.length ? `<div><h4>Guide</h4><ul>${G.map(g => `<li><a href="/guide/${g.id}">
 </div></footer>`;
   const piedeLingua = l => { const T = DIZIONARIO[l], P = PERCORSI[l];
     return `<footer class="foot"><div class="wrap cols"><div><h4>${SITO}</h4><p>${h(T.piede.desc)}</p><p>Halanus Hotel SRLS<br>${EMAIL}${tel ? `<br>${h(T.piede.tel)} <a href="tel:+39${cifre(tel)}">+39 ${h(telFmt(tel))}</a>` : ''}${wa ? ` · <a href="${h(waUrl(wa))}" target="_blank" rel="noopener">WhatsApp</a>` : ''}</p><p><a href="/#privacy" hreflang="it">${h(T.piede.privacy)}</a></p><p>${TUTTE.filter(x => x !== l).map(x => `<a href="${PERCORSI[x].home}" hreflang="${x}" lang="${x}">${NOMI[x]}</a>`).join(' · ')}</p><p>${h(T.piede.gestionale)}: <a href="https://www.hotelmatrix.it/">Hotel Matrix</a></p></div>
-<div><h4>${h(T.piede.esplora)}</h4><ul>${['soggiorni', 'esperienze', 'localita', 'regalo'].map(k => `<li><a href="${P[k]}">${h(T.nav[k])}</a></li>`).join('')}</ul></div>
+<div><h4>${h(T.piede.esplora)}</h4><ul>${vociMenu(l).map(k => `<li><a href="${P[k]}">${h(T.nav[k])}</a></li>`).join('')}</ul></div>
 <div><h4>${h(T.nav.soggiorni)}</h4><ul>${S.map(s => `<li><a href="${P.s(s.id)}">${h(s.nome)}</a></li>`).join('')}</ul></div></div></footer>`; };
 
   const pagina = ({ path, titolo, desc, corpo, schede = [], og = {}, attivo = '', css = '', lingua = 'it', alts = null }) => {
@@ -208,7 +208,7 @@ ${ls.length ? `<h2>Dove dormire</h2><div class="griglia">${ls.map(cardS).join(''
   const guide = costruisciGuide(G, { U, ld, briciole, pagina, ZONE, ORG, S, E, tel, wa, orari, cifre, telFmt, waUrl, EMAIL });
   if (guide.llmsFull) writeFileSync(join(OUT, 'llms-full.txt'), guide.llmsFull);
 
-  const lingue = costruisciLingue({ U, ld, briciole, pagina, S, E, G, tel, wa, orari, cifre, telFmt, waUrl, EMAIL, OGGI, SITO });
+  const lingue = costruisciLingue({ U, ld, briciole, pagina, S, E, G, tel, wa, orari, cifre, telFmt, waUrl, EMAIL, OGGI, SITO, ORG });
 
   // ---------- home: dati strutturati e link leggibili senza JavaScript ----------
   const homeLd = ld({ '@graph': [ORG, { '@type': 'WebSite', '@id': U('/#sito'), name: SITO, url: U('/'), inLanguage: 'it-IT', publisher: { '@id': U('/#organizzazione') } }] });
