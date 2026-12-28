@@ -1064,7 +1064,7 @@ async function boAvvia() {
   aggiorna();
 }
 async function boRiprendi() {
-  const s = boSess.leggi(); if (!s || !s.refresh_token) return;
+  const s = boSess.leggi(); if (!s || !s.access_token || (s.expires_at && s.expires_at * 1000 < Date.now())) { boSess.scrivi(null); return; }
   BO_SITO.sess = s; S.boCarico = true; aggiorna();
   try { await boAvvia(); }
   catch (e) { console.warn('back-office', e); if (e.status === 401 || e.status === 403) { BO_SITO.sess = null; boSess.scrivi(null); } }
@@ -1809,7 +1809,7 @@ function vistaPiano(pl) {
 /* ---------- back-office ---------- */
 const BO_TABS = [['dashboard', 'Dashboard'], ['prenotazioni', 'Prenotazioni'], ['prenotare', 'Come prenotare'], ['strutture', 'Strutture e camere'], ['esperienze', 'Esperienze ed escursioni'], ['guide', 'Guide e articoli'], ['domande', 'Domande degli ospiti'], ['info', 'Informazioni del portale']];
 VIEWS.backoffice = () => {
-  if (!S.canEdit && S.dbStato === 'statico') return S.boCarico ? `<div class="wrap section"><p class="muted">Accesso al back-office in corso…</p></div>` : `<div class="wrap section" style="max-width:460px"><h1>Area riservata</h1><p class="muted" style="margin:6px 0 0">Entra con l'email e la password del gestionale Hotel Matrix.</p>${S.boErr ? `<div class="notice warn" role="alert" style="margin-top:14px">${h(S.boErr)}</div>` : ''}<form class="card pad" data-form="boLogin" style="display:flex;flex-direction:column;gap:12px;margin-top:14px"><label class="f">Email<input type="email" name="email" autocomplete="username" required value="${h(S.boMailT || '')}"></label><label class="f">Password<input type="password" name="password" autocomplete="current-password" required></label><button class="btn" type="submit" ${S.boAttesa ? 'disabled' : ''}>${S.boAttesa ? 'Accesso in corso…' : 'Entra'}</button></form><p class="small muted" style="margin-top:10px">Possono entrare solo gli amministratori del portale.</p></div>`;
+  if (!S.canEdit && S.dbStato === 'statico') return S.boCarico ? `<div class="wrap section"><p class="muted">Accesso al back-office in corso…</p></div>` : `<div class="wrap section" style="max-width:460px"><h1>Area riservata</h1><p class="muted" style="margin:6px 0 0">Entra con l'email e la password del gestionale Hotel Matrix.</p>${S.boErr ? `<div class="notice warn" role="alert" style="margin-top:14px">${h(S.boErr)}</div>` : ''}${S.boPre ? `<form class="card pad" data-form="boCodice" style="display:flex;flex-direction:column;gap:12px;margin-top:14px"><p style="margin:0">${S.boPre.need === 'totp' ? 'Scrivi il codice di 6 cifre dell\'app di autenticazione (come nel gestionale).' : `Ti abbiamo mandato un codice via email a <b>${h(S.boPre.email || '')}</b>.`}</p><label class="f">Codice<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="9" required placeholder="6 cifre" autofocus></label><button class="btn" type="submit" ${S.boAttesa ? 'disabled' : ''}>${S.boAttesa ? 'Verifica in corso…' : 'Verifica e entra'}</button>${S.boPre.need === 'email' ? '<button class="btn ghost" type="button" data-act="boReinvia">Mandami un altro codice</button>' : ''}<button class="btn ghost" type="button" data-act="boAnnulla">Torna a email e password</button></form>` : `<form class="card pad" data-form="boLogin" style="display:flex;flex-direction:column;gap:12px;margin-top:14px"><label class="f">Email<input type="email" name="email" autocomplete="username" required value="${h(S.boMailT || '')}"></label><label class="f">Password<input type="password" name="password" autocomplete="current-password" required></label><button class="btn" type="submit" ${S.boAttesa ? 'disabled' : ''}>${S.boAttesa ? 'Accesso in corso…' : 'Entra'}</button></form>`}<p class="small muted" style="margin-top:10px">Possono entrare solo gli amministratori del portale.</p></div>`;
   if (!S.canEdit) return `<div class="wrap section" style="max-width:720px"><h1>Area riservata</h1><div class="notice warn" style="margin-top:14px">Il back-office è riservato allo staff: serve l'accesso in modifica a questo portale.</div></div>`;
   const aperte = D.domande.filter(d => d.stato === 'da_rispondere').length;
   const t = S.bo.tab;
@@ -2788,11 +2788,22 @@ ACT.foto = d => {
 FORM.boLogin = async fd => {
   S.boErr = ''; S.boAttesa = true; S.boMailT = String(fd.get('email') || '').trim(); render();
   try {
-    BO_SITO.sess = await boChiama({ a: 'login', email: String(fd.get('email') || '').trim(), password: String(fd.get('password') || '') }, false);
-    boSess.scrivi(BO_SITO.sess); await boAvvia(); flash('ok', 'Sei nel back-office: ogni salvataggio va online sul sito entro circa 5 minuti.');
+    const r = await boChiama({ a: 'login', email: String(fd.get('email') || '').trim(), password: String(fd.get('password') || '') }, false);
+    if (r && r.need) { S.boPre = r; S.boAttesa = false; render(); return; }   // secondo passaggio: codice via email o app
+    BO_SITO.sess = r; boSess.scrivi(BO_SITO.sess); await boAvvia(); flash('ok', 'Sei nel back-office: ogni salvataggio va online sul sito entro circa 5 minuti.');
   } catch (e) { BO_SITO.sess = null; boSess.scrivi(null); S.boErr = e.boMsg || e.message || 'Accesso non riuscito: riprova.'; }
   S.boAttesa = false; render();
 };
+FORM.boCodice = async fd => {
+  S.boErr = ''; S.boAttesa = true; render();
+  try {
+    BO_SITO.sess = await boChiama({ a: 'mfa', pre: S.boPre && S.boPre.pre, code: String(fd.get('code') || '').trim() }, false);
+    S.boPre = null; boSess.scrivi(BO_SITO.sess); await boAvvia(); flash('ok', 'Sei nel back-office: ogni salvataggio va online sul sito entro circa 5 minuti.');
+  } catch (e) { S.boErr = e.boMsg || e.message || 'Codice non corretto: riprova.'; if (e.status === 401 && /scadut/i.test(S.boErr)) S.boPre = null; BO_SITO.sess = null; boSess.scrivi(null); }
+  S.boAttesa = false; render();
+};
+ACT.boReinvia = async () => { S.boErr = ''; try { await boChiama({ a: 'mfa_resend', pre: S.boPre && S.boPre.pre }, false); flash('ok', 'Ti abbiamo mandato un nuovo codice'); } catch (e) { S.boErr = e.boMsg || e.message; if (e.status === 401) S.boPre = null; } render(); };
+ACT.boAnnulla = () => { S.boPre = null; S.boErr = ''; render(); };
 ACT.boEsci = () => { BO_SITO.sess = null; boSess.scrivi(null); location.hash = '#home'; location.reload(); };
 avvio();
 })();
