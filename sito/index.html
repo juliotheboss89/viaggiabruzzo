@@ -1284,7 +1284,7 @@ VIEWS.struttura = () => {
   const hmBlocco = hm ? `<div class="notice" style="margin-bottom:14px">Prezzi e disponibilità presi in tempo reale dal sistema di prenotazione della struttura: prenoti direttamente, al prezzo migliore.</div><div class="camere">${(s.camere || []).map(c => { const det = [c.mq ? c.mq + ' m²' : '', `fino a ${h(c.ospiti)} ospiti`, ...(c.servizi || []).slice(0, 6).map(h)].filter(Boolean).join(' · '); return `<div class="card camera">${galleriaCamera(c, s.tema)}<div><h3 style="color:var(--link)">${h(c.nome)}</h3><span class="small muted">${det}</span></div><div class="piano"><div class="pinfo">${(() => { const L = liveDi(s, q), x = liveCamera(L, c);
         if (L && L.stato === 'carico') return '<span class="muted">Verifico la disponibilità…</span>';
         if (L && L.stato === 'ok') return x && x.disponibili > 0 && x.totale > 0 ? `<strong style="font-size:19px">${euro(x.totale)}</strong> <span class="small muted">per ${n} ${n === 1 ? 'notte' : 'notti'}</span>${x.disponibili <= 1 ? '<br><span class="small" style="color:var(--cta);font-weight:700">Ne resta 1</span>' : ''}` : '<strong style="color:var(--cta)">Non disponibile nelle tue date</strong>';
-        return VA.num(c.prezzo) > 0 ? `da <strong style="font-size:19px">${euro(c.prezzo)}</strong> a notte` : '<span class="muted">Prezzo sul booking engine</span>'; })()}</div>${(() => { const L = liveDi(s, q), x = liveCamera(L, c); return L && L.stato === 'ok' && !(x && x.disponibili > 0) ? '' : `<a class="btn small" href="${h(hmUrl)}" target="_blank" rel="noopener">Verifica e prenota</a>`; })()}</div></div>`; }).join('')}</div><div class="addbar"><span class="small muted">Si apre il booking engine con le tue date e il numero di ospiti.</span><a class="btn" href="${h(hmUrl)}" target="_blank" rel="noopener">Verifica disponibilità e prenota</a></div><p class="small muted" style="margin:10px 0 0">Se la pagina di prenotazione non si apre: <button class="linkbtn" type="button" data-act="copiaLink" data-url="${h(hmUrl)}">copia il link</button> e incollalo nel browser.</p>` : '';
+        return VA.num(c.prezzo) > 0 ? `da <strong style="font-size:19px">${euro(c.prezzo)}</strong> a notte` : '<span class="muted">Prezzo sul booking engine</span>'; })()}</div>${(() => { const L = liveDi(s, q), x = liveCamera(L, c); return L && L.stato === 'ok' && !(x && x.disponibili > 0) ? '' : `<a class="btn small" href="${h(hmUrl)}" target="_blank" rel="noopener">Verifica e prenota</a>`; })()}</div></div>`; }).join('')}</div><div class="addbar"><span class="small muted">Scegli la camera e prenoti qui, con le tue date e il numero di ospiti, senza lasciare ViaggiAbruzzo.</span><a class="btn" href="${h(hmUrl)}" target="_blank" rel="noopener">Verifica disponibilità e prenota</a></div><p class="small muted" style="margin:10px 0 0">Se la pagina di prenotazione non si apre: <button class="linkbtn" type="button" data-act="copiaLink" data-url="${h(hmUrl)}">copia il link</button> e incollalo nel browser.</p>` : '';
   const faq = D.info.filter(i => i.ambito === 'struttura' && i.rif === s.id && i.visibilita === 'sito').sort((a, b) => (a.ordine ?? 99) - (b.ordine ?? 99));
   const vicine = esperienzeOrd().filter(e => e.pubblicata && (e.struttura === s.id || (s.comune && e.comune === s.comune))).slice(0, 3);
   // camere dalla più economica (per le date scelte); quelle esaurite o non prenotabili in fondo
@@ -2493,4 +2493,42 @@ avvio();
 })();
 </script>
 
+<style>
+.hmpop{position:fixed;inset:0;z-index:9999;background:rgba(8,14,22,.72);display:flex;align-items:center;justify-content:center;padding:18px}
+.hmpop-box{position:relative;width:min(1100px,100%);height:min(92vh,100%);background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45);display:flex;flex-direction:column}
+.hmpop-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;background:#0f2233;color:#fff;font-size:14px}
+.hmpop-bar a{color:#cfe3ff;font-size:13px}
+.hmpop-x{background:transparent;border:0;color:#fff;font-size:26px;line-height:1;cursor:pointer;padding:0 6px}
+.hmpop iframe{flex:1;width:100%;border:0;background:#fff}
+@media (max-width:640px){.hmpop{padding:0}.hmpop-box{height:100%;border-radius:0}}
+</style>
+<script>
+/* 28/12/2026: la prenotazione delle strutture collegate a Hotel Matrix si fa dentro il portale (riquadro sopra la pagina),
+   non in un'altra scheda. Il booking engine resta quello del gestionale (prezzi, condizioni, carta a garanzia, email). */
+(function(){
+  var HM='https://gestionale.hotelmatrix.it', last=null;
+  function chiudi(){ var m=document.getElementById('hmpop'); if(m) m.remove(); document.documentElement.style.overflow=''; if(last&&last.focus) last.focus(); }
+  function apri(href, titolo){
+    var u; try{ u=new URL(href); }catch(e){ return false; }
+    u.searchParams.set('embed','1'); if(!u.searchParams.get('utm_source')) u.searchParams.set('utm_source','viaggiabruzzo');
+    chiudi(); last=document.activeElement;
+    var m=document.createElement('div'); m.id='hmpop'; m.className='hmpop'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true'); m.setAttribute('aria-label',titolo||'Prenota');
+    m.innerHTML='<div class="hmpop-box"><div class="hmpop-bar"><strong></strong><span><a target="_blank" rel="noopener">Apri in una nuova scheda</a> <button class="hmpop-x" type="button" aria-label="Chiudi">&times;</button></span></div><iframe title="Prenota" allow="payment"></iframe></div>';
+    m.querySelector('strong').textContent=titolo||'Prenota';
+    var full=new URL(u.href); full.searchParams.delete('embed'); m.querySelector('.hmpop-bar a').href=full.href;
+    m.querySelector('iframe').src=u.href;
+    m.addEventListener('click',function(e){ if(e.target===m||e.target.closest('.hmpop-x')) chiudi(); });
+    document.body.appendChild(m); document.documentElement.style.overflow='hidden'; m.querySelector('.hmpop-x').focus();
+    return true;
+  }
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') chiudi(); });
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
+    var h=a.getAttribute('href')||''; if(h.indexOf(HM+'/prenota')!==0 && h.indexOf(HM+'/offerte')!==0) return;
+    var t=(document.querySelector('h1')||{}).textContent||''; 
+    if(apri(h, (h.indexOf('/offerte')>0?'Offerte':'Prenota')+(t?' · '+t.trim():''))) e.preventDefault();
+  }, true);
+})();
+</script>
 </body></html>
