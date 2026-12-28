@@ -58,8 +58,16 @@ sost("Ci aiuterebbero a capire in forma anonima come viene usato il sito. Al mom
 sost("Al momento **non usiamo cookie di statistica n\\u00e9 di marketing**. Se in futuro li aggiungeremo, partiranno solo dopo il tuo consenso dal banner.",
   "**Statistiche:** solo se le accetti nel banner, usiamo **Google Analytics 4** (Google Ireland Ltd.) per contare in forma aggregata pagine viste, provenienza delle visite e dispositivo. Se rifiuti, Google Analytics non viene caricato. **Non usiamo cookie di marketing.**", 'privacy statistiche');
 // indirizzi diretti dalle pagine statiche: /#struttura=<id>, /#esperienza=<id>, /#zona=<chiave>
-sost("if (HASH.includes(hv)) S.view = hv;",
-  "if (HASH.includes(hv)) S.view = hv; else { const [hk, hid] = hv.split('='); if (hid && ['struttura', 'esperienza'].includes(hk)) { S.view = hk; S.p = { id: decodeURIComponent(hid) }; } else if (hid && hk === 'zona') { S.view = 'zona'; S.p = { z: hid }; } }", 'avvio');
+// e ogni pagina del portale ha il suo indirizzo (#struttura=hotel-halanus…), condivisibile, con il tasto Indietro funzionante
+sost("if (HASH.includes(hv)) S.view = hv;", "vaLeggiHash();", 'avvio');
+sost("function go(view, p = {}) {",
+  `const VA_DETT = ['struttura', 'esperienza', 'guida', 'evento'];
+function vaHash(view, p = {}) { return HASH.includes(view) ? '#' + view : VA_DETT.includes(view) && p.id ? '#' + view + '=' + encodeURIComponent(p.id) : view === 'zona' && p.z ? '#zona=' + encodeURIComponent(p.z) : ''; }
+function vaLeggiHash() { const hv = (location.hash || '').slice(1); S.p = {}; if (HASH.includes(hv)) { S.view = hv; return; } const [hk, hid] = hv.split('='); if (hid && VA_DETT.includes(hk)) { S.view = hk; S.p = { id: decodeURIComponent(hid) }; } else if (hid && hk === 'zona') { S.view = 'zona'; S.p = { z: decodeURIComponent(hid) }; } else S.view = 'home'; }
+window.addEventListener('popstate', () => { vaLeggiHash(); S.flash = null; S.editing = false; render(); window.scrollTo(0, 0); });
+function go(view, p = {}) {`, 'go helper');
+sost("try { history.replaceState(null, '', HASH.includes(view) ? '#' + view : location.pathname + location.search); } catch (e) { /* ignorato */ }",
+  "try { const u = vaHash(view, p); if (u !== location.hash) history.pushState(null, '', u || location.pathname + location.search); } catch (e) { /* ignorato */ }", 'go url');
 
 // foto delle guide (id «guida-<id>»): file statici in /guide/img, non asset del prototipo
 sost("const blobSrc = id => UUID_RE.test(id) ? `${HM_API}?a=photo&id=${id}` : '/_blob/' + id;",
