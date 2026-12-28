@@ -1449,7 +1449,7 @@ VIEWS.struttura = () => {
     }).join('');
     tabella = `<div class="bk-tw"><table class="bk-tab">${testa}<tbody>${righe}</tbody></table></div>
       <div class="bk-solo-m addbar"><span class="small muted">${h(nn)} · ${h(ospitiTxt)}</span><a class="btn" href="${h(hmUrl)}" target="_blank" rel="noopener">Prenoterò</a></div>
-      <p class="small muted" style="margin:10px 0 0">Si apre il sistema di prenotazione della struttura con le tue date. Se non si apre: <button class="linkbtn" type="button" data-act="copiaLink" data-url="${h(hmUrl)}">copia il link</button> e incollalo nel browser.</p>`;
+      <p class="small muted" style="margin:10px 0 0">Scegli camera e tariffa e prenoti qui, senza lasciare ViaggiAbruzzo: le tue date e gli ospiti sono già inseriti. Se la prenotazione non si apre: <button class="linkbtn" type="button" data-act="copiaLink" data-url="${h(hmUrl)}">copia il link</button> e incollalo nel browser.</p>`;
   } else if (prezzate.length) {
     const prevCam = (c, pid) => VA.preventivoSoggiorno({ struttura: s, camera: c, checkIn: q.checkIn, checkOut: q.checkOut, piano: pid, quantita: 1, adulti: Math.min(q.adulti, c.ospiti), bambini: 0, oggiISO: oggi });
     const minCam = c => { if (VA.disponibili(s, c, D.prenotazioni, q.checkIn, q.checkOut) <= 0) return Infinity; const t = VA.PIANI.map(p => prevCam(c, p.id)).filter(x => x.ok).map(x => x.totale); return t.length ? Math.min(...t) : Infinity; };
@@ -2683,4 +2683,42 @@ avvio();
 })();
 </script>
 
+<style>
+.hmpop{position:fixed;inset:0;z-index:9999;background:rgba(8,14,22,.72);display:flex;align-items:center;justify-content:center;padding:18px}
+.hmpop-box{position:relative;width:min(1100px,100%);height:min(92vh,100%);background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45);display:flex;flex-direction:column}
+.hmpop-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;background:#0f2233;color:#fff;font-size:14px}
+.hmpop-bar a{color:#cfe3ff;font-size:13px}
+.hmpop-x{background:transparent;border:0;color:#fff;font-size:26px;line-height:1;cursor:pointer;padding:0 6px}
+.hmpop iframe{flex:1;width:100%;border:0;background:#fff}
+@media (max-width:640px){.hmpop{padding:0}.hmpop-box{height:100%;border-radius:0}}
+</style>
+<script>
+/* 28/12/2026: la prenotazione delle strutture collegate a Hotel Matrix si fa dentro il portale (riquadro sopra la pagina),
+   non in un'altra scheda. Il booking engine resta quello del gestionale (prezzi, condizioni, carta a garanzia, email). */
+(function(){
+  var HM='https://gestionale.hotelmatrix.it', last=null;
+  function chiudi(){ var m=document.getElementById('hmpop'); if(m) m.remove(); document.documentElement.style.overflow=''; if(last&&last.focus) last.focus(); }
+  function apri(href, titolo){
+    var u; try{ u=new URL(href); }catch(e){ return false; }
+    u.searchParams.set('embed','1'); if(!u.searchParams.get('utm_source')) u.searchParams.set('utm_source','viaggiabruzzo');
+    chiudi(); last=document.activeElement;
+    var m=document.createElement('div'); m.id='hmpop'; m.className='hmpop'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true'); m.setAttribute('aria-label',titolo||'Prenota');
+    m.innerHTML='<div class="hmpop-box"><div class="hmpop-bar"><strong></strong><span><a target="_blank" rel="noopener">Apri in una nuova scheda</a> <button class="hmpop-x" type="button" aria-label="Chiudi">&times;</button></span></div><iframe title="Prenota" allow="payment"></iframe></div>';
+    m.querySelector('strong').textContent=titolo||'Prenota';
+    var full=new URL(u.href); full.searchParams.delete('embed'); m.querySelector('.hmpop-bar a').href=full.href;
+    m.querySelector('iframe').src=u.href;
+    m.addEventListener('click',function(e){ if(e.target===m||e.target.closest('.hmpop-x')) chiudi(); });
+    document.body.appendChild(m); document.documentElement.style.overflow='hidden'; m.querySelector('.hmpop-x').focus();
+    return true;
+  }
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') chiudi(); });
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
+    var h=a.getAttribute('href')||''; if(h.indexOf(HM+'/prenota')!==0 && h.indexOf(HM+'/offerte')!==0) return;
+    var t=(document.querySelector('h1')||{}).textContent||''; 
+    if(apri(h, (h.indexOf('/offerte')>0?'Offerte':'Prenota')+(t?' · '+t.trim():''))) e.preventDefault();
+  }, true);
+})();
+</script>
 </body></html>
