@@ -6,6 +6,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # ogni notte: il calendario e le «prossime date» restano aggiornati
+  schedule:
+    - cron: '17 3 * * *'
 
 permissions:
   contents: read

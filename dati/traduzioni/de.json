@@ -1,0 +1,220 @@
+{
+ "strutture": {
+  "hotel-halanus": {
+   "breve": "Resort für Paare in den Hügeln von Alanno: Suiten mit eigenem Whirlpool, privates Spa mit 70 m² und Panoramapool",
+   "descrizione": "Ein mediterraner Rückzugsort in den Hügeln der Abruzzen, gedacht für Paare, die Zweisamkeit, Ruhe und echte Schönheit suchen. Vier Themensuiten nach den vier Elementen, mit eigenem Whirlpool, edlen Materialien und natürlichem Licht, dazu drei Zimmerkategorien. Wenn Sie direkt bei uns buchen, erwarten Sie in den Suiten ein Begrüßungs-Prosecco und das Frühstück auf dem Zimmer.\n\nDas private Spa mit 70 m² ist jeweils nur einem Paar vorbehalten, nach Reservierung und ganz exklusiv: Sauna, Dampfbad, Erlebnisdusche, Ruhebereich, beheizter Pool mit Whirlpooldüsen und Wasserfall, beheiztes Wasserbett. Das Massage House ist täglich von 9 bis 20 Uhr nach vorheriger Reservierung geöffnet, mit einem Gesichtsbehandlungsraum, einem Körperbehandlungsraum für Paare und einem Bereich für private Spezialbehandlungen. Der Panoramapool öffnet sich zu den Hügeln, zwischen Olivenbäumen und Stille.\n\nNach der Buchung schicken wir Ihnen per E-Mail den Link zum Online-Check-in: Sie erledigen ihn vor der Abreise und kommen an, wann Sie möchten. In der Nähe der Autobahnausfahrt Alanno-Scafa, etwa 20 Minuten von Pescara: mittelalterliche Dörfer, Weingüter, Nationalparks und Strände in weniger als einer Stunde.",
+   "servizi": ["Privates Spa mit 70 m², exklusiv", "Pool mit Whirlpooldüsen inklusive", "Kinderbecken und Spielplatz", "Bereich nur für Erwachsene (2026)", "Massage House: Massagen und Behandlungen", "Suiten mit eigenem Whirlpool", "Prosecco und Frühstück auf dem Zimmer in den Suiten bei Direktbuchung", "Online-Check-in vor der Anreise", "Kostenloser Parkplatz", "Kostenloses WLAN", "Gutscheine"],
+   "animali": "Nicht erlaubt"
+  },
+  "halanus-a-mare": {
+   "breve": "Gästezimmer direkt am Meer im Zentrum von Pescara, mit Self-Check-in und Partnerstrand La Prora",
+   "descrizione": "Gästezimmer direkt am Meer im Herzen von Pescara, in der Via Trilussa 56: ein ruhiger Aufenthalt nahe der Strandpromenade, den Lokalen und den Geschäften. Fünf Unterkünfte: zwei Standard-Zimmer, zwei Deluxe-Zimmer mit Balkon zur Promenade und eine Suite a Mare im Dachgeschoss mit Holz-Whirlpool. Die Zimmer sind ohne Frühstück.\n\nKostenloses WLAN, Klimaanlage und Heizung, Bettwäsche und Reinigung inklusive, Self-Check-in ab 15 Uhr. Es gibt keinen eigenen Parkplatz: In den Straßen in der Nähe gibt es öffentliche Parkplätze, teils gebührenpflichtig (blaue Linien).\n\nEtwa 200 Meter entfernt liegt der Strandclub La Prora am Lungomare Giacomo Matteotti 46: Für die Gäste ist der Zugang inklusive, wie eine Lounge zum Arbeiten, zum Abstellen des Gepäcks und zum Frühstücken (9 bis 12 Uhr), mit 15 % Rabatt auf Strand, Restaurant und Frühstück. Im La Prora gibt es zwei Pools (einen für Kinder), ein Fischrestaurant mit Cocktailbar, Beachvolleyballfelder und eine Gepäckaufbewahrung an der Rezeption.",
+   "servizi": ["Direkt am Meer", "Self-Check-in", "Bahnhof in 7-8 Minuten", "Kostenloses WLAN", "Klimaanlage und Heizung", "Strandclub La Prora in 200 m: Zugang inklusive", "15 % Rabatt auf Strand, Restaurant und Frühstück", "Zwei Pools und Beachvolleyball im La Prora", "Gepäckaufbewahrung im La Prora", "Whirlpool in der Suite a Mare"],
+   "animali": "Nicht erlaubt"
+  },
+  "agriexperience": {
+   "breve": "Unabhängige Ferienwohnungen und Suiten mit privatem Spa im Grünen von Alanno, mit Blick auf die Majella",
+   "descrizione": "Eine Anlage mitten im Grünen zwischen den Olivenbäumen von Alanno, mit Blick auf die Majella: unabhängige Ferienwohnungen für Familien, Paare und Gruppen, die neue Dependance Majella und Suiten mit privatem Spa.\n\nKostenloser Parkplatz, großer Garten, Fahrradstellplatz, E-Bikes auf Anfrage gratis und 24-Stunden-Videoüberwachung. 50 Meter entfernt liegt ein Partnerrestaurant mit regionaler Küche; Pool, Spa und Massagen gibt es im Halanus Hotel, 3 km entfernt.\n\nPescara und die Trabocchi-Küste sind etwa 30 Autominuten entfernt, historische Dörfer, Burgen und Abteien nur wenige Minuten.",
+   "servizi": ["Kostenloser Parkplatz", "Großer Garten", "E-Bikes auf Anfrage gratis", "Pool im Halanus Hotel (3 km)", "Spa und Massagen im Halanus Hotel (3 km)", "Partnerrestaurant in 50 m", "Fahrradstellplatz", "24-Stunden-Videoüberwachung"]
+  },
+  "residenza-michetti": {
+   "breve": "Drei Ferienwohnungen 300 Meter vom Meer in Francavilla, mit Self-Check-in und Parkplatz nebenan",
+   "descrizione": "„Ihr Zuhause an der Adria“: drei Ferienwohnungen 300 Meter vom Meer und von der Seebrücke Pontile Sirena in Francavilla al Mare, gegenüber dem Bahnhof, mit großem Parkplatz nebenan.\n\nSelf-Check-in rund um die Uhr, kostenloses WLAN, Klimaanlage und Heizung, Küche, Bettwäsche, Handtücher und Seife inklusive, wöchentliche Reinigung mit Wäschewechsel. Gedacht für Familien bis 5 Personen, praktisch für E-Bike-Touren entlang der Trabocchi-Küste.\n\nNationaler Identifikationscode (CIN) IT069035B46CT8V5W9 · CIR 069035CAV0013.",
+   "servizi": ["300 m vom Meer", "Self-Check-in rund um die Uhr", "Parkplatz nebenan", "Kostenloses WLAN", "Klimaanlage und Heizung", "Küche", "Bettwäsche inklusive", "Gegenüber dem Bahnhof"]
+  },
+  "fabrizi79": {
+   "breve": "Zweizimmerwohnung für 2 mitten in Pescara, wenige Meter vom Meer und der Piazza Salotto",
+   "descrizione": "Eine Zweizimmerwohnung mit 35 m² im Zentrum von Pescara, im ersten Stock mit Aufzug in der Via Nicola Fabrizi: Meer, Piazza Salotto und Einkaufsstraße sind nur ein paar Schritte entfernt. Ideal für ein Paar oder Geschäftsreisende; Krankenhaus und Flughafen sind etwa 2 km entfernt.\n\nWohnzimmer mit Sofa und Kochnische, Doppelzimmer und Bad mit Dusche. Parkplatz auf Anfrage, gegen Gebühr.\n\nNationaler Identifikationscode (CIN) IT068028C24EGZK98D · CIR 068028CVP0527.",
+   "servizi": ["Bettwäsche und Handtücher", "Pflegeset für Bad und Küche", "Klimaanlage", "WLAN", "2 Fernseher", "Kapselkaffeemaschine", "Wasserkocher", "Föhn", "Aufzug"]
+  },
+  "matteotti-nove": {
+   "breve": "Zweizimmerwohnung mit kleiner Terrasse an der Strandpromenade von Pescara, bis 3 Gäste, mit Parkplatz",
+   "descrizione": "Eine Zweizimmerwohnung mit 37 m² im vierten Stock mit Aufzug, am Lungomare Matteotti: Strand, Geschäfte und Lokale sind zu Fuß erreichbar, der Parkplatz liegt im Innenhof des Hauses.\n\nEingang, Wohnküche, Doppelzimmer mit zusätzlichem Einzelbett auf Anfrage, kleine Terrasse und Bad.\n\nNationaler Identifikationscode (CIN) IT068028C29VPBH3WS · CIR 068028CVP0087.",
+   "servizi": ["Bettwäsche und Handtücher", "Seife für Bad und Küche", "Klimaanlage", "WLAN", "Fernseher", "Waschmaschine", "Kapselkaffeemaschine", "Parkplatz im Innenhof", "Aufzug"]
+  },
+  "terrazza-sul-mare": {
+   "breve": "Hochparterre mit eigenem Eingang und Terrasse am Strand, zwanzig Schritte vom Meer",
+   "descrizione": "Das Meer liegt vor der Tür: eine 44 m² große Wohnung im Hochparterre, mit eigenem Eingang und großer Terrasse am Strand, an der Strandpromenade von Francavilla in zentraler Lage.\n\nWohnzimmer mit Kochnische und Doppelschlafsofa, Doppelzimmer mit zusätzlichem Einzelbett auf Anfrage, Bad mit Dusche und Waschmaschine. Reinigung einmal pro Woche mit Wäschewechsel.\n\nNationaler Identifikationscode (CIN) IT069035C2WF5PEKI9 · CIR 069035CVP0170.",
+   "servizi": ["Bettwäsche und Handtücher", "Pflegeset für Bad und Küche", "Wöchentliche Reinigung mit Wäschewechsel", "Klimaanlage", "WLAN", "Föhn", "Waschmaschine", "Eigener Eingang", "Terrasse am Meer"]
+  },
+  "acquacorrente-rooms": {
+   "breve": "Vier neue Zimmer und eine Zweizimmerwohnung im Norden von Pescara, 250 Meter vom Strand",
+   "descrizione": "Neue, liebevoll eingerichtete Zimmer und eine Zweizimmerwohnung im Norden von Pescara: Der Strand ist 250 Meter entfernt, die Parkstraße mit dem Oberleitungsbus ins Zentrum 150 Meter, öffentliche Parkplätze gibt es in der Nähe. Das Zentrum von Pescara ist 3 km entfernt, der Hauptbahnhof 4 km und der Flughafen 9 km.\n\nIm ersten Stock drei Doppelzimmer und ein Zimmer mit Etagenbett, alle mit eigenem Bad; im zweiten Stock, ohne Aufzug, eine unabhängige Zweizimmerwohnung mit kleiner Terrasse.\n\nNationaler Identifikationscode (CIN) IT068028B4H5CYBKMM · CIR 068028CVP0813.",
+   "servizi": ["Eigenes Bad mit Dusche", "Klimaanlage", "WLAN", "Schreibtisch", "Kapselkaffeemaschine", "Minibar", "Smart-TV", "Föhn", "Öffentliche Parkplätze in der Nähe"]
+  },
+  "acqua-room": {
+   "breve": "Ferienwohnung mit Water Room in Città Sant'Angelo Marina, 5 Gehminuten vom Meer",
+   "descrizione": "Eine Wohnung im dritten Stock mit Aufzug, 5 Gehminuten vom Meer in Città Sant'Angelo Marina und 2 Minuten von der Ausfahrt Pescara Nord der A14: großzügige Räume mit Parkett und dem Komfort eines Boutique-Hotels, Parkplätze direkt am Haus.\n\nGroßes Wohnzimmer mit Kochnische und Schlafsofa, Schlafzimmer mit Kingsize-Bett und Bad mit Dusche. Auf Anfrage die Water Room mit Whirlpool und Farblichttherapie, für eine entspannte Auszeit zu zweit.\n\nNationaler Identifikationscode (CIN) IT068012B4QGUTBEBC · CIR 068012CVP0095.",
+   "servizi": ["Water Room auf Anfrage", "Bettwäsche", "Pflegeset für Bad und Küche", "Klimaanlage", "WLAN", "2 Fernseher", "Parkett", "Parkplätze direkt am Haus", "Aufzug"]
+  },
+  "alcione-233": {
+   "breve": "Ferienwohnung mit großem Balkon und Meerblick in Francavilla, für Familien und kleine Gruppen",
+   "descrizione": "Eine geräumige Wohnung mit großem Balkon und Meerblick in Francavilla, an der Grenze zu Pescara: die Stadt in der Nähe, aber mit der Ruhe der Küste. 2 Minuten von der Schnellstraße Asse Attrezzato.\n\nGroßes Wohnzimmer, kleine Küche, Doppelzimmer und ein Kinderzimmer mit Etagenbett, für Kinder oder einen weiteren Gast.",
+   "servizi": ["Bettwäsche und Handtücher", "Klimaanlage", "WLAN", "Waschmaschine", "Geschirrspüler", "Kapselkaffeemaschine", "Balkon mit Meerblick"]
+  },
+  "borsi-44": {
+   "breve": "Renovierte Ferienwohnung in Pescara, 10 Gehminuten vom Meer, für Familien und Freunde",
+   "descrizione": "Eine renovierte, neu eingerichtete Wohnung: Das Meer ist 10 Gehminuten entlang der Parkstraße entfernt, das Zentrum 15 Minuten mit dem Oberleitungsbus, Supermärkte, Einkaufszentrum und Tabakladen 5 Minuten.\n\nHelles Wohnzimmer mit Kochnische und Doppelschlafsofa, Doppelzimmer, kleines Schlafzimmer, Bad mit Dusche und umlaufender Balkon.",
+   "servizi": ["Bettwäsche und Handtücher", "Seife für Bad und Küche", "Klimaanlage", "Waschmaschine"]
+  },
+  "lavino": {
+   "breve": "Renovierte Ferienwohnung in Montesilvano, wenige Meter vom Meer, für Familien und Paare",
+   "descrizione": "Eine renovierte Wohnung, das Meer wenige Meter entfernt und Pescara gleich hinter der Gemeindegrenze: ein einfacher, praktischer Urlaub, im ersten Stock mit Aufzug, bequem auch mit Koffern und Kinderwagen.\n\nWohnzimmer mit Kochnische, Doppelzimmer, ein Zimmer für die Kleinen und Bad mit Dusche.",
+   "servizi": ["Bettwäsche und Handtücher", "Waschmaschine", "Wäschetrockner", "Aufzug"]
+  },
+  "livenza": {
+   "breve": "Großes Studio im ruhigen Viertel Naiadi in Montesilvano, nur ein paar Schritte vom Meer",
+   "descrizione": "Ein großes, helles Studio im Viertel Naiadi in Montesilvano, ruhig und nur ein paar Schritte vom Meer: eine praktische, gut ausgestattete Lösung für einen unabhängigen Urlaub.\n\nEin Raum mit Sitzecke, Doppelbett, kleiner Küche und Bad mit Dusche.",
+   "servizi": ["Bettwäsche und Handtücher", "Seife für Bad und Küche", "Kapselkaffeemaschine", "Klimaanlage"]
+  },
+  "piano9-the-place": {
+   "breve": "Im neunten Stock eines Neubaus: Terrasse mit Meerblick, zwei Bäder und Parkplatz",
+   "descrizione": "Im neunten Stock eines Neubaus, mit Aufzug: eine Terrasse mit Meerblick, zwei Bäder und ganz Pescara zu Ihren Füßen. In der Nähe gibt es einen 24-Stunden-Supermarkt, Apotheke, Bank, Pubs und Restaurants; Meer und Zentrum sind 20 Gehminuten entfernt.\n\nWohnzimmer mit Kochnische, Terrasse mit Meerblick, Doppelzimmer, kleines Schlafzimmer, Hauptbad und Gäste-WC.",
+   "servizi": ["Bettwäsche und Handtücher", "WLAN", "Klimaanlage", "Geschirrspüler", "Eigener Parkplatz im Innenhof", "Aufzug"]
+  },
+  "demetra": {
+   "breve": "Moderne Ferienwohnung in einer neuen Wohnanlage in Montesilvano, mit kleiner Terrasse und Parkplatz",
+   "descrizione": "Eine moderne Wohnung im ersten Stock mit Aufzug, in einer neu gebauten Wohnanlage wenige Minuten vom Meer, in einer Gegend mit guter Infrastruktur. Ideal für ein Paar.\n\nGroßes Wohnzimmer mit Kochnische, kleine Terrasse mit Sitzplatz, Doppelzimmer und Bad mit Dusche.",
+   "servizi": ["Bettwäsche und Handtücher", "Seife für Bad und Küche", "Klimaanlage", "2 Fernseher", "Geschirrspüler", "Waschmaschine", "Eigener Parkplatz im Innenhof", "Aufzug"]
+  }
+ },
+ "esperienze": {
+  "ebike-valle-giumentina": {
+   "titolo": "E-Bike im Valle Giumentina",
+   "breve": "Geführte E-Bike-Tour am Fuß der Majella bis zum Weiler Decontra",
+   "descrizione": "Rund 20 km mit 300 Höhenmetern, auf Schotter und Asphalt, im weiten Tal am Fuß der Majella, mit Ausblicken bis zum Meer. Es geht hinauf zum alten Weiler Decontra über dem Orfento-Tal, mit Pausen an Bergquellen und an einer seltenen zweistöckigen Steinhütte (Tholos); in den Wäldern sieht man manchmal Rothirsche und Rehe.\n\nLeichter Schwierigkeitsgrad, ab 13 Jahren (Mindestgröße 1,55 m). Start täglich außer montags: um 10:15 Uhr und nachmittags um 15:30 Uhr (im Juli und August um 16:30 Uhr); im Winter nur vormittags, von 10:15 bis 12:45 Uhr (Treffpunkt um 9:45 Uhr).\n\nMitbringen: Sportkleidung, Turnschuhe, eine leichte Jacke, einen kleinen Rucksack und eine Trinkflasche; Radhose empfohlen. Hunde sind nicht erlaubt. Bezahlung am Tag der Tour; bei schlechtem Wetter meldet sich Majellando am Vortag per WhatsApp.",
+   "include": ["E-Bike", "Helm", "Haftpflichtversicherung", "qualifizierter Guide"],
+   "eta": "ab 13 Jahren",
+   "ritrovo": "Contrada San Giovanni, San Valentino in Abruzzo Citeriore (PE): Treffpunkt 30 Minuten vor dem Start"
+  },
+  "canoa-tirino": {
+   "titolo": "Kanu auf dem Fluss Tirino",
+   "breve": "Eine Stunde im Kanu auf dem glasklaren Tirino, auch mit Kindern ab 2 Jahren",
+   "descrizione": "Nach einer kurzen Einweisung an Land und im Wasser paddelt man etwa eine Stunde auf einem ruhigen Abschnitt des glasklaren Tirino: insgesamt anderthalb Stunden. Die Guides begleiten die Gruppe im eigenen Kanu und erzählen Geschichten und Legenden des Tals; zum Schluss gibt es ein digitales Erinnerungsfoto gratis.\n\nLeicht, geeignet für Anfänger und Kinder ab 2 Jahren, Höchstgewicht 120 kg pro Person. Kanus für 2-3 Personen (bis zu 4 mit kleinen Kindern) und Einer für Erfahrene. Ein ruhiger, daran gewöhnter Hund pro Kanu ist erlaubt, bitte bei der Buchung angeben; alternativ gibt es einen eingezäunten, schattigen Hundebereich. Vor Ort: kostenlose Toiletten und Umkleiden, ein Picknickplatz und ein gemauerter Grill, gratis für Kanugäste, sowie ein großer kostenloser Parkplatz. Die Saison dauert von Juni bis Oktober, täglich, mit Abfahrten alle 45 Minuten von 9:30 bis 18:15 Uhr; im Sommer gibt es auch Abendtouren um 20 Uhr mit Stirnlampen. Bezahlt wird vor Ort, bar oder mit Karte (lieber bar).",
+   "include": ["Kanu, Paddel und Schwimmweste", "Einführungsstunde", "Guide", "Sportmitgliedschaft mit Versicherung", "digitales Foto", "Toiletten und Umkleiden"],
+   "eta": "ab 2 Jahren",
+   "ritrovo": "Kanubereich Majellando, Bussi sul Tirino (PE), kostenloser Parkplatz: Treffpunkt 30 Minuten vorher"
+  },
+  "gole-fara-san-martino": {
+   "titolo": "Die Schlucht von Fara San Martino",
+   "breve": "Zu Fuß durch den Canyon der Majella bis zur Abtei San Martino in Valle",
+   "descrizione": "Leichte Wanderung von etwa 3 km und 100 Höhenmetern durch eine enge Schlucht zwischen sehr hohen Felswänden, Helm wird gestellt. Am Ausgang erreicht man die Benediktinerabtei San Martino in Valle, teils in den Fels gehauen, dann eine Quelle mit frischem Wasser; zum Abschluss geht es zu den Quellen des Flusses Verde mit der Geschichte der Pasta aus Fara San Martino.\n\nGeeignet für Familien mit Kindern ab 6 Jahren (Kinderpreis bis 10 Jahre); Weg in der Sonne, keine Hunde und keine Kinderwagen.",
+   "include": ["Guide", "Helm"],
+   "eta": "ab 6 Jahren",
+   "ritrovo": "Quellen des Flusses Verde, Via San Pietro, Fara San Martino (CH)"
+  },
+  "rocca-calascio-notturna": {
+   "titolo": "Rocca Calascio bei Nacht",
+   "breve": "Zur Burg Rocca Calascio zum Sonnenuntergang über dem Gran Sasso, Rückweg unter den Sternen mit Stirnlampen",
+   "descrizione": "Von Santo Stefano di Sessanio fährt man mit dem Auto nach Calascio, 5 Minuten hinter dem Guide, und wandert von dort über die Hochebene bis zur Burg Rocca Calascio: etwa 6 km hin und zurück, 230 Höhenmeter, auf Erd- und Steinwegen. Von der Festung sieht man den Gran Sasso, das Tirino-Tal und die Hochebene von Navelli; nach Sonnenuntergang geht es im Dunkeln mit den vom Team gestellten Stirnlampen zurück. In Wäldern und Wiesen leben Rehe, Hirsche, Hasen und Greifvögel wie Mäusebussard und Wanderfalke.\n\nLeicht und für alle geeignet, etwa 3,5 Stunden mit Pausen; Hunde an der Leine sind willkommen. Treffpunkt um 15 Uhr, Rückkehr gegen 18 Uhr. Im Winter braucht man warme Kleidung, Mütze und Handschuhe, Schuhe mit Profilsohle, Wasser und etwas zu essen. Barzahlung am Tag der Tour; danach kann man in den Gasthäusern des Dorfes zu Abend essen, separat. Bei schlechtem Wetter kann die Tour abgesagt werden: Majellando meldet sich meist am Vortag per WhatsApp.",
+   "include": ["Guide", "Stirnlampen"],
+   "eta": "Kinder ab 7 Jahren",
+   "ritrovo": "La Locanda sul Lago, Via del Lago, Santo Stefano di Sessanio (AQ), um 15 Uhr; dann mit dem Auto nach Calascio (5 Minuten)"
+  },
+  "zafferano-navelli": {
+   "titolo": "Safranernte in der Ebene von Navelli",
+   "breve": "Blüten pflücken, Narben trennen und Mittagessen auf einem Agriturismo",
+   "descrizione": "Während der Herbstblüte pflückt man die Safranblüten auf einem Feld in der Ebene von Navelli und lernt, die Narben zu trennen und zu trocknen. Zum Abschluss gibt es ein Mittagessen auf einem Agriturismo: Vorspeisen, ein Pastagericht, Safran-Panna-cotta, Kaffee und Hausgetränke (festes Menü, nicht vegan, nicht gluten- oder laktosefrei).\n\nFür alle geeignet, auch für Familien (Kinderpreis unter 10 Jahren); findet ab 10 Teilnehmenden statt und kann sich verschieben, wenn die Blüte später kommt.",
+   "include": ["Ernte und Verarbeitung des Safrans", "Mittagessen auf einem Agriturismo"],
+   "eta": "",
+   "ritrovo": "Agriturismo in San Pio delle Camere (AQ), Parkplatz in der Via Pie' le Vigne"
+  },
+  "giorno-da-pastore": {
+   "titolo": "Ein Tag als Hirte",
+   "breve": "Mit der Herde nahe der Sagittario-Schlucht, Käsewerkstatt und Mittagessen aus der Region",
+   "descrizione": "Auf einem Biohof nahe der Sagittario-Schlucht: Begrüßungsfrühstück, dann begleitet man die Herde auf einem Spaziergang von etwa 2 km in der Umgebung. Nach dem typischen Mittagessen mit den Käsesorten des Hofes stellt man in der Werkstatt selbst Käse her, auch für Kinder geeignet, und am Ende des Tages kann man beim Melken zusehen. Urkunde als „guter Hirte“.\n\nGeeignet für Kinder ab 3 Jahren (Kinderpreis von 3 bis 10 Jahren; unter 3 Jahren gratis, in der Babytrage); mindestens 4 Teilnehmende. Bei Regen Hofbesichtigung und Melken statt des Spaziergangs.",
+   "include": ["Begrüßungsfrühstück", "typisches Mittagessen aus der Region", "Käsewerkstatt", "Urkunde als guter Hirte"],
+   "eta": "ab 3 Jahren",
+   "ritrovo": "Bio-Agriturismo in der Ortschaft Fonte di Curzio, Anversa degli Abruzzi (AQ)"
+  },
+  "spiaggia-la-prora": {
+   "titolo": "Ein Strandtag im La Prora",
+   "breve": "Sonnenschirme und Palmendächer an der Strandpromenade von Pescara, auch für einen Tag, mit Beachvolleyball, Kinderbereich und Hunden willkommen",
+   "descrizione": "Strandclub an der Promenade von Pescara mit klassischen Sonnenschirmen und Palmendächern in verschiedenen Größen, buchbar auch für einen einzigen Tag, ohne Abo: Die ersten beiden Reihen stehen, wenn frei, auch Tagesgästen offen. Es gibt Bereiche für Familien, Jugendliche und ältere Gäste, Duschen, Toiletten, WLAN, Rettungsschwimmer, eine Rezeption und Service am Schirm. Das Meer von Pescara trägt seit fünf Jahren die Blaue Flagge.\n\nAuf Anfrage: Liegen mit 10-cm-Auflage, Handtuchset sowie Eimer und Schaufel für Kinder (gegen Ausweis oder 20 € Kaution), ein leichtes Mittagessen am Strand und ein Coworking-Bereich. Sonnencreme gratis an der Rezeption. Beachvolleyballfelder für Spiele, Kurse für jedes Alter und Turniere in der Saison; rund 80 videoüberwachte Fahrradstellplätze innen.\n\nHundefreundlich: Hunde bis 10 kg (15 kg unter den XL-Palmendächern), an der Leine, am Strand und im Restaurant, mit Waschplatz und Hunde-Set (Napf, frisches Wasser, Snacks und Ruhebereich); nicht am Pool. Buchung über das Online-System des La Prora oder unter +39 347 118 1360, auch per WhatsApp.",
+   "include": ["Sonnenschirm oder Palmendach mit Liegen", "Duschen und Toiletten", "WLAN", "Rettungsschwimmer", "Service am Schirm", "Beachvolleyball", "Hundebereich"],
+   "eta": "",
+   "ritrovo": "Lungomare Giacomo Matteotti 46, Pescara (Bereich Bagni 41)"
+  },
+  "piscine-la-prora": {
+   "titolo": "Pools und Sonnenterrasse im La Prora",
+   "breve": "Zwei Pools am Meer, einer für Erwachsene mit Aussicht und einer für Kinder, mit Sonnenterrasse, Pavillons und Lounge-Bar",
+   "descrizione": "Zwei Pools wenige Schritte vom Sand: der Relax Pool, 1,50 m tief mit Meerblick, neben der Sonnenterrasse und der Lounge-Bar, und der runde Family Pool, 50 cm tief, für die Kleinen. Rundherum Liegen, Sonnenschirme, Pavillons und ein Familienbereich; in der Lounge-Bar Aperitifs, Cocktails und Snacks.\n\nGeöffnet vom 1. Juni bis 5. September: Juni und September 11–19 Uhr, Juli 9–19 Uhr, August 10–19 Uhr. Vom 20. Juni bis 30. Juli sind die Becken werktags von 9 bis 12 Uhr den Sommercamps vorbehalten; im Juli dienstags und donnerstags von 15 bis 16 Uhr den Schwimmkursen. Tageseintritt ohne Abo: Sonnenschirm mit 2 Liegen für 2 Personen 20 bis 30 €, 5 € für jedes weitere Kind, Palmendach und Feiertage 5 € mehr. Buchung unter +39 347 118 1360, auch per WhatsApp; kostenlose Stornierung bis 48 Stunden vorher.\n\nDusche, Fußbad und Badekappe sind Pflicht; Kinder müssen immer von einem Erwachsenen beaufsichtigt werden. Kein Glas und keine Sprünge. Hunde sind nicht erlaubt.",
+   "include": ["Erwachsenenpool 1,50 m", "Kinderpool 50 cm", "Liegen und Sonnenschirm oder Pavillon", "Sonnenterrasse", "Lounge-Bar"],
+   "eta": "",
+   "ritrovo": "Lungomare Giacomo Matteotti 46, Pescara (Bereich Bagni 41)"
+  },
+  "ristorante-la-prora": {
+   "titolo": "Restaurant und Bar La Prora",
+   "breve": "Adriatische Fischküche, Pizza, Poke und Cocktailbar an der Promenade, im Winter auch am Wochenende geöffnet",
+   "descrizione": "Restaurant am Meer mit traditioneller adriatischer Küche: Vorspeisen, Pasta mit Fisch und Meeresfrüchten, Frittiertes und Hauptgerichte, dazu Pizza, Poke, eine Theke mit kalten Speisen und Essen zum Mitnehmen, das man auch am Sonnenschirm abholen kann. Man kann auch ohne Strandplatz kommen. In der Cocktailbar klassische und Signature-Cocktails, Aperitifs, Bier und Drinks zum Sonnenuntergang; Frühstück ab dem Morgen. Neu 2026: die große Fischpfanne zum Teilen, an den Strand gebracht, für Gruppen ab 4 Personen, beim Team zu reservieren.\n\nIm Winter ist es am Wochenende geöffnet: Freitag Abendessen mit Musik und Samstag Abendessen mit Fischsuppe (Brodetto), von 19:30 Uhr bis Mitternacht; Sonntag Mittagessen auf der Veranda am Meer, von 10 bis 15:30 Uhr. Tische reserviert man auf der Website des La Prora (Bestätigung per E-Mail und WhatsApp) oder unter +39 393 151 1000. Feiern auf Anfrage: Geburtstage, auch Kindergeburtstage, Abschlussfeiern, 18. Geburtstage, Hochzeiten und Feiern, Poolpartys, Gruppenfeiern und Firmenevents.",
+   "include": [],
+   "eta": "",
+   "ritrovo": "Lungomare Giacomo Matteotti 46, Pescara (Bereich Bagni 41)"
+  },
+  "centro-benessere-halanus": {
+   "titolo": "Privates Spa im Halanus Hotel",
+   "breve": "70 m² nur für Sie zu zweit: Sauna, Dampfbad und beheizter Pool mit Whirlpooldüsen",
+   "descrizione": "Privates Spa von etwa 70 m² zur exklusiven Nutzung für ein Paar, mit Bademantel und Badeschuhen: Sauna, Dampfbad, Erlebnisdusche, Ruhebereich, beheizter Pool mit Whirlpooldüsen und Wasserfall, beheiztes Wasserbett. Auch für Gäste, die nicht im Hotel übernachten.\n\nMassagen und Behandlungen täglich von 9 bis 20 Uhr nach vorheriger Reservierung: Anti-Stress, Entspannung, Lockerung, Hot Stone, Gesichts- und Körperrituale. Raum für Paarmassagen.",
+   "include": ["privates Spa exklusiv", "Bademantel und Badeschuhe", "Sauna und Dampfbad", "beheizter Pool mit Whirlpooldüsen"],
+   "eta": "",
+   "ritrovo": "Halanus Hotel & Resort, Via P. Borsellino 16, Alanno (PE)"
+  },
+  "piscina-halanus": {
+   "titolo": "Pool im Halanus Hotel",
+   "breve": "Becken mit 1,40 m und Massage-Wasserfall, Kinderbecken und 400 m² Wiese mit Liegen, Bar und Grill",
+   "descrizione": "Für Familien gedacht und zum Entspannen gemacht: Hauptbecken mit 1,40 m Tiefe und innenliegendem Massage-Wasserfall, ein Becken unter 50 cm für die Kleinen, ein Spielbereich mit Neuheiten 2026 und 400 m² im Freien mit Bar, Wiese, Liegen, Strohschirmen und Grill.\n\nNeu 2026: ein Ruhebereich nur für Erwachsene mit kleinem Whirlpool, zu ausgewählten Zeiten.\n\nFür Hotelgäste ist der Pool inklusive. Externe Gäste nur nach telefonischer Reservierung unter +39 085 854 2272, bis zu 10 Personen pro Tag, mit reserviertem Parkplatz. Preise 2026: Sonnenschirm oder Pavillon mit 2 Liegen, ganzer Tag 22 € (Juni und September) oder 26 € (Juli und August), halber Tag 16 € oder 20 €, 5 € mehr pro Kind; Badekappe Pflicht, 3 €.",
+   "include": ["Sonnenschirm oder Pavillon", "2 Liegen", "Kinderbecken", "Spielbereich"],
+   "eta": "",
+   "ritrovo": "Halanus Hotel & Resort, Via P. Borsellino 16, Alanno (PE)"
+  },
+  "cavallo-trabocchi": {
+   "titolo": "Reiten an der Trabocchi-Küste",
+   "breve": "Ausritt zu den Klippen der Trabocchi und zum Strand von Mottagrossa, auch für Anfänger",
+   "descrizione": "Vom Reitstall nahe dem Naturschutzgebiet Punta Aderci reitet man auf einem Feldweg bis zu den Klippen, wo man einen Trabocco sieht, und weiter entlang der Küste bis zum Strand von Mottagrossa, bevor es zurückgeht: etwa 7 km in anderthalb Stunden, mit kurzer Eingewöhnung und einer Einweisung vor dem Start.\n\nKeine Erfahrung und kein Reitabzeichen nötig: ab 14 Jahren (Minderjährige mit einem Elternteil oder einer bevollmächtigten erwachsenen Person), Höchstgewicht 110 kg. Ausritte täglich mit wenigen Ausnahmen, vormittags und nachmittags, zu manchen Zeiten auch bei Sonnenaufgang und Sonnenuntergang; von April bis Oktober ist das Reiten an der Wasserlinie verboten. Nötig sind geschlossene Schuhe oder Stiefel, lange Hosen und bedeckte Knöchel; auf dem Pferd nur eine Gürteltasche. Den Helm für Minderjährige stellt der Reitstall. Hunde sind nicht erlaubt. Bezahlung am selben Tag, bar oder mit Karte.",
+   "include": ["Pferd", "Guide", "Helm für Minderjährige"],
+   "eta": "ab 14 Jahren",
+   "ritrovo": "Reitstall an der SS 16 Adriatica 78, Vasto (CH), nahe dem Naturschutzgebiet Punta Aderci: 15 Minuten vor dem Ausritt"
+  },
+  "cavallo-valle-orta": {
+   "titolo": "Reiten in der Majella, im Valle dell'Orta",
+   "breve": "Anderthalb Stunden zu Pferd durch Wälder und alte Saumpfade im Valle dell'Orta, im Majella-Nationalpark",
+   "descrizione": "Vom Reitstall in Caramanico Terme startet man nach kurzer Eingewöhnung zu einer Runde von 5 km mit 150 Höhenmetern, auf Panoramawegen, durch jahrhundertealte Wälder und über alte Saumpfade des Valle dell'Orta im Nationalpark Majella. An einigen Sommerterminen gibt es eine längere Variante von etwa 3 Stunden bis zur Burg Salle mit Aperitif und Besichtigung (60 €, für Reiter mit etwas Erfahrung).\n\nDie klassische Tour eignet sich auch für Anfänger, ohne Reitabzeichen: ab 14 Jahren, Minderjährige mit einem Elternteil oder einer bevollmächtigten erwachsenen Person. Nötig sind geschlossene Schuhe, lange Hosen, Kleidung im Zwiebellook und ein Regencape; auf dem Pferd nur eine Gürteltasche. Den Helm für Minderjährige stellt der Reitstall. Die letzte Saison fand an den Wochenenden im September und Oktober statt: Die Termine der nächsten erscheinen bald im Kalender von Majellando. Barzahlung am selben Tag.",
+   "include": ["Pferd", "Guide", "Helm für Minderjährige"],
+   "eta": "ab 14 Jahren",
+   "ritrovo": "Reitstall in Caramanico Terme (PE): 30 Minuten vor dem Start"
+  },
+  "ciaspolata-voltigno": {
+   "titolo": "Schneeschuhwandern auf dem Voltigno, mit Mittagessen",
+   "breve": "Mit Schneeschuhen durch Buchenwälder und Lichtungen der Voltigno-Hochebene, mit Blick auf den Gran Sasso und Mittagessen im Gasthaus",
+   "descrizione": "Eine leichte Runde auf der Hochebene des Voltigno im Gran-Sasso-Nationalpark: etwa 6,5 km und 200 Höhenmeter mit sanftem Anstieg, durch Buchenwälder und Lichtungen mit Blick auf den Gran Sasso, in rund 3 Stunden mit Pausen. Die Schneeschuhe stellt das Team.\n\nAm Wochenende kann man zum Abschluss in der Locanda del Voltigno ein Bergmenü essen: Wurst- und Pecorinoplatte, frittierte Pizza, Gnocchi mit Pilzen und Trüffel, Pasta „mugnaia“ mit Ragù, Grillfleisch und Arrosticini-Spieße, mit Wasser, Hauswein und Kaffee (30 €, Kinder 18 €, separat zu zahlen). Ab 12 Jahren, Hunde erlaubt. Treffpunkt um 9:30 Uhr, Ende gegen 13 Uhr. Nötig sind Wander- oder Schneestiefel (keine Moon Boots), warme Kleidung im Zwiebellook und mindestens ein Liter Wasser; ab 15. November Winterreifen oder Schneeketten. Barzahlung beim Guide am selben Tag.",
+   "include": ["Guide", "Schneeschuhe"],
+   "eta": "ab 12 Jahren",
+   "ritrovo": "La Locanda del Voltigno, Contrada Santa Maria 10, Villa Celiera (PE), um 9:30 Uhr"
+  },
+  "ciaspolata-prati-di-tivo": {
+   "titolo": "Schneeschuhwandern in Prati di Tivo, am Fuß des Gran Sasso",
+   "breve": "Schneeschuhrunde unter dem Corno Piccolo, zwischen Ausblicken und Wald",
+   "descrizione": "Von Prati di Tivo steigt man mit Blick auf Corno Piccolo, Pizzo d'Intermesoli und Cima Alta auf, geht dann in den Wald und kehrt auf einer Runde zurück: etwa 5 km und 250 Höhenmeter in zweieinhalb Stunden. Die Schneeschuhe stellt das Team.\n\nEs ist eine Wanderroute mit Anstieg auf dem Hinweg, geeignet für gesunde Personen ab 14 Jahren. Hunde sind nicht erlaubt. Zwei Termine: Treffpunkt 10:30 Uhr mit Start um 11 Uhr oder Treffpunkt 14:30 Uhr mit Start um 15 Uhr. Nötig sind Wander- oder Schneeschuhe, warme Kleidung im Zwiebellook, Sonnenbrille, Sonnencreme und Wasser; ab 15. November Winterreifen oder Schneeketten. Barzahlung am selben Tag.",
+   "include": ["Guide", "Schneeschuhe"],
+   "eta": "ab 14 Jahren",
+   "ritrovo": "Piazzale Amorocchi, Parkplatz der Kabinenbahn, Prati di Tivo, Pietracamela (TE): 30 Minuten vor dem Start"
+  },
+  "ciaspolata-majella-spa": {
+   "titolo": "Schneeschuhwandern mit Meerblick auf der Majella, mit Polenta oder Spa",
+   "breve": "Schneeschuhe an der Majelletta mit Blick aufs Meer, danach Polenta in der Hütte, Aperitif zum Sonnenuntergang oder Spa",
+   "descrizione": "Eine leichte Schneeschuhwanderung auf den Wegen von Mammarosa und Passo Lanciano, nahe den Pisten, mit Blick bis zum Meer: etwa 4 km und 150 Höhenmeter in zweieinhalb Stunden, ohne ausgesetzte Stellen. Der Guide wählt die Route je nach Schnee; fehlt er, wird eine Wanderung daraus. Schneeschuhe und Stöcke stellt das Team.\n\nMan kann nur die Schneeschuhtour machen (15 €, Kinder unter 10 Jahren 10 €), Polenta mit Wurstsoße im Chalet oder einen Aperitif mit regionalen Produkten zum Sonnenuntergang dazunehmen (30 €) oder zusätzlich eine Stunde Spa mit Whirlpool, Sauna und Dampfbad (45 €, ab 14 Jahren). Termine vormittags und zum Sonnenuntergang; mindestens 8 Teilnehmende sind nötig. Ab 6 Jahren, Hunde an der Leine (nicht im Spa). Ab 15. November Winterreifen oder Schneeketten. Die Termine der Saison erscheinen bald im Kalender von Majellando. Barzahlung am selben Tag.",
+   "include": ["Guide", "Schneeschuhe und Stöcke"],
+   "eta": "ab 6 Jahren",
+   "ritrovo": "Chalet in der Ortschaft Majelletta, nahe dem Parkplatz, Passo Lanciano (CH)"
+  }
+ },
+ "localita": {
+  "gran-sasso-campo-imperatore": { "nome": "Gran Sasso, Campo Imperatore und Rocca Calascio", "lead": "Die größte Hochebene des Apennins, der Gipfel des Corno Grande und die Dörfer der Baronia: Rocca Calascio, Santo Stefano di Sessanio und die Safranebene von Navelli." },
+  "majella": { "nome": "Nationalpark Majella", "lead": "UNESCO Global Geopark: die Schlucht von Fara San Martino, das Orfento-Tal, die Einsiedeleien Cölestins V., der Blockhaus und der Monte Amaro." },
+  "valle-del-tirino": { "nome": "Tirino-Tal und Capestrano", "lead": "Der Fluss mit dem glasklaren Quellwasser zwischen Capestrano und Bussi sul Tirino: Kanufahren für die ganze Familie, die Burg Piccolomini und der See von Capodacqua." },
+  "parco-abruzzo-sulmona-scanno": { "nome": "Nationalpark Abruzzen, Sulmona und Scanno", "lead": "Bären, Wölfe und Gämsen im ältesten Nationalpark Italiens, die Sagittario-Schlucht, der herzförmige Lago di Scanno und Sulmona, die Stadt der Zuckermandeln." },
+  "costa-dei-trabocchi": { "nome": "Die Trabocchi-Küste", "lead": "Von Ortona bis Vasto: der Radweg Via Verde auf der alten Bahntrasse, hölzerne Fischfangmaschinen auf Pfählen und die Buchten von Punta Aderci." },
+  "pescara-francavilla": { "nome": "Pescara, Francavilla und Montesilvano", "lead": "Strände mit Blauer Flagge, der Ponte del Mare, die Altstadt von Pescara und die Seebrücke von Francavilla: ein bequemer Standort am Meer, mit Bahn und Küstenradweg." },
+  "colline-pescaresi": { "nome": "Das Hügelland um Pescara", "lead": "Alanno, Loreto Aprutino und die Abtei San Clemente a Casauria: Montepulciano-Weinberge, Olivenhaine und Wellness, 20 Minuten vom Meer." }
+ }
+}

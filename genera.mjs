@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync, exis
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { costruisci, ANALYTICS } from './seo.mjs';
+import { TUTTE, PERCORSI, NOMI, invitoLingua } from './lingue.mjs';
 const R = dirname(fileURLToPath(import.meta.url)), SRC = join(R, 'sito'), OUT = join(R, 'dist');
 const DOMINIO = (process.env.DOMINIO || '').trim().replace(/^https?:\/\//, '').replace(/\/$/, '');
 const ORIGINE = DOMINIO ? `https://${DOMINIO}` : '';
@@ -21,7 +22,7 @@ const dati = {
   esperienze: leggi('esperienze.json'),
   info: leggi('info.json').map(i => ({ ...i, visibilita: 'sito' })),
   impostazioni: [{ id: 'contatti', telefono: '3899490945', whatsapp: '3899490945', dalle: '08:00', alle: '23:00' }],
-  articoli: [], eventi: [], consigliati: [], domande: [], prenotazioni: [],
+  articoli: leggi('guide.json'), eventi: [], consigliati: [], domande: [], prenotazioni: [],
 };
 writeFileSync(join(OUT, 'dati.json'), JSON.stringify(dati));
 let idx = readFileSync(join(OUT, 'index.html'), 'utf8');
@@ -57,13 +58,29 @@ sost("Ci aiuterebbero a capire in forma anonima come viene usato il sito. Al mom
 sost("Al momento **non usiamo cookie di statistica n\\u00e9 di marketing**. Se in futuro li aggiungeremo, partiranno solo dopo il tuo consenso dal banner.",
   "**Statistiche:** solo se le accetti nel banner, usiamo **Google Analytics 4** (Google Ireland Ltd.) per contare in forma aggregata pagine viste, provenienza delle visite e dispositivo. Se rifiuti, Google Analytics non viene caricato. **Non usiamo cookie di marketing.**", 'privacy statistiche');
 // indirizzi diretti dalle pagine statiche: /#struttura=<id>, /#esperienza=<id>, /#zona=<chiave>
-sost("if (HASH.includes(hv)) S.view = hv;",
-  "if (HASH.includes(hv)) S.view = hv; else { const [hk, hid] = hv.split('='); if (hid && ['struttura', 'esperienza'].includes(hk)) { S.view = hk; S.p = { id: decodeURIComponent(hid) }; } else if (hid && hk === 'zona') { S.view = 'zona'; S.p = { z: hid }; } }", 'avvio');
+// e ogni pagina del portale ha il suo indirizzo (#struttura=hotel-halanus…), condivisibile, con il tasto Indietro funzionante
+sost("if (HASH.includes(hv)) S.view = hv;", "vaLeggiHash();", 'avvio');
+sost("function go(view, p = {}) {",
+  `const VA_DETT = ['struttura', 'esperienza', 'guida', 'evento'];
+function vaHash(view, p = {}) { return HASH.includes(view) ? '#' + view : VA_DETT.includes(view) && p.id ? '#' + view + '=' + encodeURIComponent(p.id) : view === 'zona' && p.z ? '#zona=' + encodeURIComponent(p.z) : ''; }
+function vaLeggiHash() { const hv = (location.hash || '').slice(1); S.p = {}; if (HASH.includes(hv)) { S.view = hv; return; } const [hk, hid] = hv.split('='); if (hid && VA_DETT.includes(hk)) { S.view = hk; S.p = { id: decodeURIComponent(hid) }; } else if (hid && hk === 'zona') { S.view = 'zona'; S.p = { z: decodeURIComponent(hid) }; } else S.view = 'home'; }
+window.addEventListener('popstate', () => { const hv = (location.hash || '').slice(1); if (hv && !HASH.includes(hv) && !hv.includes('=')) return; vaLeggiHash(); S.flash = null; S.editing = false; render(); window.scrollTo(0, 0); });
+function go(view, p = {}) {`, 'go helper');
+sost("try { history.replaceState(null, '', HASH.includes(view) ? '#' + view : location.pathname + location.search); } catch (e) { /* ignorato */ }",
+  "try { const u = vaHash(view, p); if (u !== location.hash) history.pushState(null, '', u || location.pathname + location.search); } catch (e) { /* ignorato */ }", 'go url');
 
-if (ORIGINE && !/rel="canonical"/.test(idx)) idx = idx.replace(/<\/head>/i, `<link rel="canonical" href="${ORIGINE}/"></head>`);
+// foto delle guide (id «guida-<id>»): file statici in /guide/img, non asset del prototipo
+sost("const blobSrc = id => UUID_RE.test(id) ? `${HM_API}?a=photo&id=${id}` : '/_blob/' + id;",
+  "const blobSrc = id => UUID_RE.test(id) ? `${HM_API}?a=photo&id=${id}` : id.startsWith('guida-') ? '/guide/img/' + id.slice(6) + '-1600.jpg' : '/_blob/' + id;", 'blobSrc');
+if (ORIGINE && !/rel="canonical"/.test(idx)) idx = idx.replace(/<\/head>/i, `<link rel="canonical" href="${ORIGINE}/">${TUTTE.map(l => `<link rel="alternate" hreflang="${l}" href="${ORIGINE}${PERCORSI[l].home === '/' ? '/' : PERCORSI[l].home}">`).join('')}<link rel="alternate" hreflang="x-default" href="${ORIGINE}/"></head>`);
+// barra delle lingue nel portale (il portale è in italiano; le altre lingue hanno le loro pagine)
+if (!idx.includes('class="va-lingue"')) idx = idx.replace('<header class="top">', `<div class="va-lingue" style="background:#082a3f;padding:4px 16px;display:flex;justify-content:flex-end;gap:4px;font:600 13px 'DM Sans',system-ui,sans-serif">${TUTTE.map(l => `<a href="${PERCORSI[l].home}" hreflang="${l}" lang="${l}" title="${NOMI[l]}" style="color:#fff;text-decoration:none;padding:2px 6px;border-radius:6px;${l === 'it' ? 'background:rgba(255,255,255,.15)' : 'opacity:.8'}"${l === 'it' ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('')}</div><header class="top">`);
+if (!idx.includes("va:lingua")) idx = idx.replace(/<\/body>/i, invitoLingua() + '</body>');
 writeFileSync(join(OUT, 'index.html'), idx);
 writeFileSync(join(OUT, '.nojekyll'), '');
-writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n${ORIGINE ? `Sitemap: ${ORIGINE}/sitemap.xml\n` : ''}`);
+// motori di ricerca e assistenti IA (GEO): tutti ammessi esplicitamente
+const BOT = ['Googlebot', 'Bingbot', 'Google-Extended', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Applebot', 'Applebot-Extended', 'CCBot', 'DuckAssistBot', 'Meta-ExternalAgent'];
+writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\n${BOT.map(b => `User-agent: ${b}\nAllow: /\n`).join('\n')}${ORIGINE ? `\nSitemap: ${ORIGINE}/sitemap.xml\n` : ''}`);
 if (ORIGINE) {
   writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${ORIGINE}/</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>\n${seo.pagine.map(p => `  <url><loc>${ORIGINE}${p}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>\n`).join('')}</urlset>\n`);
   writeFileSync(join(OUT, 'CNAME'), DOMINIO + '\n');

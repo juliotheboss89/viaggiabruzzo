@@ -595,6 +595,118 @@ form.infoitem{background:var(--bg)}
 }
 @media (max-width:640px){ .gallery{grid-template-columns:1fr} }
 @media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important} }
+/* pagina struttura in stile Booking */
+.bk [id]{scroll-margin-top:60px}
+.bk-tabs{position:sticky;top:0;z-index:20;display:flex;gap:2px;overflow-x:auto;background:var(--bg);border-bottom:1px solid var(--line);margin:6px 0 0;scrollbar-width:none}
+.bk-tabs::-webkit-scrollbar{display:none}
+.bk-tabs button{font:inherit;font-size:14px;font-weight:600;background:none;border:0;border-bottom:3px solid transparent;padding:12px 14px;color:var(--fg);cursor:pointer;white-space:nowrap}
+.bk-tabs button:hover,.bk-tabs button:focus-visible{border-bottom-color:var(--sea);color:var(--link)}
+.bk-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 20px;margin-top:16px}
+.bk-top h1{margin:2px 0 6px;font-size:clamp(28px,4vw,40px)}
+.bk-ind{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;margin:0}
+.bk-ind .ico{width:16px;height:16px;color:var(--ink-2)}
+.bk-ind a{font-weight:700}
+.bk-azioni{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bk-gal{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:190px 190px;gap:8px;margin-top:14px}
+.bk-gal.uno{grid-template-columns:1fr;grid-template-rows:420px}
+.g-f{position:relative;padding:0;border:0;background:var(--sand);border-radius:10px;overflow:hidden;cursor:zoom-in;display:block;width:100%;height:100%}
+.g-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.g-f:hover .g-img{transform:scale(1.03)}
+.g-big{grid-row:1/3;grid-column:1}
+.bk-gal.uno .g-big{grid-row:1}
+.g-dx{grid-column:2}
+.g-sotto{grid-column:1/3;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.g-sotto .g-f{height:105px}
+.g-piu{position:absolute;inset:0;display:grid;place-items:center;background:rgba(11,57,84,.55);color:#fff;font-weight:700;font-size:16px}
+.bk-pan{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;margin-top:24px;align-items:start}
+.bk-pop{display:flex;flex-wrap:wrap;gap:10px 20px;margin:0 0 8px;padding:0 0 14px;list-style:none;border-bottom:1px solid var(--line)}
+.bk-pop li{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600}
+.bk-pop .ico,.bk-tutti .ico,.bk-forza li .ico,.bk-serv .ico,.bk-scelte .bk-ok .ico{color:#1F7A4D}
+.bk-pop .ico{width:20px;height:20px}
+.bk-forza{padding:18px;background:var(--sand);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;gap:12px;position:sticky;top:60px}
+.bk-forza h3{font-size:18px;margin:0}
+.bk-forza ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.bk-forza li{display:flex;gap:8px;align-items:flex-start}
+.bk-forza li .ico{flex:none;width:18px;height:18px;margin-top:1px}
+.bk-prezzo{display:flex;flex-direction:column;gap:1px;border-top:1px solid var(--line);padding-top:12px}
+.bk-prezzo strong{font-size:26px;color:var(--fg);line-height:1.15}
+.btn.full{width:100%;justify-content:center;box-sizing:border-box;text-align:center}
+.bk-cerca{display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:#E9B949;border-radius:10px;margin:14px 0 16px}
+.bk-cerca label.f{flex:1 1 150px;background:var(--surface);border-radius:7px;padding:6px 12px;gap:0;font-size:12px}
+.bk-cerca .f input,.bk-cerca .f select{border:0;background:transparent;padding:0;min-height:28px;font-weight:600;border-radius:0}
+.bk-cerca .btn{flex:0 0 auto;border-radius:7px;min-width:120px;justify-content:center}
+.bk-tab{width:100%;border-collapse:collapse;background:var(--surface);font-size:14px}
+.bk-tab th{background:var(--ink-2);color:#fff;text-align:left;padding:10px 12px;font-weight:700;font-size:13px;border:1px solid var(--ink-2)}
+.bk-tab th.bk-riep-h{background:var(--ink-2)}
+.bk-tab td{border:1px solid var(--line);padding:12px;vertical-align:top}
+.bk-tip{min-width:280px}
+.bk-cam{display:flex;gap:12px;align-items:flex-start}
+.g-cam{flex:none;width:110px!important;height:82px!important;border-radius:8px}
+.g-cam .g-piu{font-size:12px;align-items:end;padding-bottom:6px;background:linear-gradient(transparent 50%,rgba(0,0,0,.55))}
+.bk-cnome{font-size:16px;font-weight:700;color:var(--link);text-decoration:underline;display:block;margin:0 0 3px}
+.bk-meta{color:var(--muted);font-size:13px;margin:0 0 6px}
+.bk-serv{display:flex;flex-wrap:wrap;gap:3px 10px;margin:0;padding:0;list-style:none;font-size:12.5px}
+.bk-serv li{display:flex;align-items:center;gap:4px}
+.bk-serv .ico{width:14px;height:14px}
+.bk-tab details{margin-top:8px;font-size:13px}
+.bk-tab summary{cursor:pointer;color:var(--link);font-weight:600}
+.bk-tab details p{margin:6px 0}
+.bk-osp{white-space:nowrap}
+.bk-osp .ico{width:18px;height:18px;margin-right:-3px;color:var(--fg)}
+.bk-pr{white-space:nowrap}
+.bk-pr>*{display:block}
+.bk-tot{font-size:20px;color:var(--fg)}
+.bk-ultime{display:block;color:#B42318;font-weight:700;font-size:13px;margin-top:4px}
+.bk-no{color:#B42318;font-weight:700;white-space:normal}
+.bk-scelte{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.bk-scelte li{display:flex;gap:6px;align-items:flex-start}
+.bk-scelte .ico{flex:none;width:16px;height:16px;margin-top:1px}
+.bk-ok{color:#1F7A4D;font-weight:700}
+.bk-riep{width:210px;background:var(--sand)}
+.bk-riep-in{position:sticky;top:60px;display:flex;flex-direction:column;gap:10px}
+.bk-riep ul{margin:0;padding-left:18px;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.bk-esaurita td:not(.bk-riep){background:var(--sand)}
+.bk-solo-m{display:none;position:static!important}
+.bk-tutti{columns:3 220px;column-gap:28px;margin:0;padding:0;list-style:none}
+.bk-tutti li{display:flex;gap:8px;align-items:flex-start;break-inside:avoid;padding:5px 0;font-size:14px}
+.bk-tutti .ico{flex:none;width:18px;height:18px}
+.bk-regole{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:0}
+.bk-regole>div{display:grid;grid-template-columns:240px 1fr;gap:12px;padding:14px 18px;border-top:1px solid var(--line)}
+.bk-regole>div:first-child{border-top:0}
+.bk-regole dt{display:flex;gap:10px;align-items:center;font-weight:700}
+.bk-regole dt .ico{width:20px;height:20px;color:var(--ink-2)}
+.bk-regole dd{margin:0}
+.bk-mbar{display:none}
+.bk-lb{position:fixed;inset:0;z-index:1000;background:rgba(6,20,30,.93);display:flex;align-items:center;justify-content:center;gap:10px;padding:20px}
+.bk-lb figure{margin:0;max-width:min(1100px,100%);display:flex;flex-direction:column;align-items:center;gap:8px}
+.bk-lb img{max-width:100%;max-height:82vh;object-fit:contain;border-radius:8px}
+.bk-lb figcaption{color:#fff;font-size:14px}
+.lb-x{position:absolute;top:10px;right:14px;font-size:36px;line-height:1;background:none;border:0;color:#fff;cursor:pointer;padding:6px 12px}
+.lb-n{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.lb-n:hover{background:rgba(255,255,255,.3)}
+@media (max-width:900px){.bk-pan{grid-template-columns:1fr}.bk-forza{position:static}}
+@media (max-width:860px){
+  .bk-tab,.bk-tab tbody,.bk-tab tr,.bk-tab td{display:block;width:100%;box-sizing:border-box}
+  .bk-tab thead,.bk-riep{display:none!important}
+  .bk-tab{background:none}
+  .bk-tab tr{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+  .bk-tab td{border:0;border-top:1px solid var(--line)}
+  .bk-tab td:first-child{border-top:0}
+  .bk-tab td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:4px}
+  .bk-tip{min-width:0}
+  .bk-solo-m{display:flex}
+}
+@media (max-width:760px){
+  .bk-gal{grid-template-columns:1fr 1fr;grid-template-rows:230px 110px}
+  .g-big{grid-column:1/3;grid-row:1}
+  .g-dx{grid-row:2;grid-column:auto}
+  .g-sotto{display:none}
+  .bk-gal.uno{grid-template-rows:260px}
+  .bk-regole>div{grid-template-columns:1fr;gap:4px}
+  .bk-mbar{display:flex;position:sticky;bottom:0;z-index:30;justify-content:space-between;align-items:center;gap:12px;background:var(--surface);border-top:1px solid var(--line);padding:10px 16px;margin:24px -16px 0;box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+  .bk-mbar .bk-prezzo strong{font-size:19px}
+  .lb-n{position:absolute;bottom:22px}.lb-p{left:22px}.lb-s{right:22px}
+}
 </style>
 
 <header class="top">
@@ -1275,54 +1387,114 @@ function formChiedi(rif, titolo) {
     <button class="btn ink" type="submit" style="align-self:flex-start">Invia la domanda</button><p class="small muted" style="margin:0">${statico() ? `La domanda arriva al nostro centro prenotazioni (${CENTRO_EMAIL}): ti rispondiamo per email o al telefono.` : 'La domanda arriva allo staff nel back-office.'}</p></form>`;
 }
 
+ICONE.persona = '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.6-3.6 3.4-5.6 7-5.6s6.4 2 7 5.6"/>';
+ICONE.condividi = '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>';
+const icoServ = x => /spa|sauna|jacuzzi|idromass|piscin/i.test(x) ? 'spa' : /bambin/i.test(x) ? 'bambini' : /massag|tratt/i.test(x) ? 'relax' : /colazion|prosecco|cena|ristor/i.test(x) ? 'cucina' : /check-in|arrivo/i.test(x) ? 'calendario' : /regalo/i.test(x) ? 'cuore' : 'spunta';
+function fotoBtn(s, c, f, i, cls, over = '') {
+  return `<button class="g-f ${cls}" type="button" data-act="foto" data-sid="${h(s.id)}"${c ? ` data-cid="${h(c.id)}"` : ''} data-i="${i}" aria-label="Apri le foto${c ? ' di ' + h(c.nome) : ''}">${imgFoto(f, `${(c || s).nome}, foto ${i + 1}`, 'g-img')}${over ? `<span class="g-piu">${over}</span>` : ''}</button>`;
+}
 VIEWS.struttura = () => {
   const s = struttura(S.p.id); if (!s) return `<div class="wrap section"><p>Struttura non trovata. <button class="linkbtn" data-go="cerca">Torna ai soggiorni</button></p></div>`;
   const q = { ...S.q, oggi }; const n = VA.notti(q.checkIn, q.checkOut).length;
+  const nn = `${n} ${n === 1 ? 'notte' : 'notti'}`;
+  const ospitiTxt = `${q.adulti} ${Number(q.adulti) === 1 ? 'adulto' : 'adulti'}${Number(q.bambini) ? ` · ${q.bambini} ${Number(q.bambini) === 1 ? 'bambino' : 'bambini'}` : ''}`;
   const prezzate = (s.camere || []).filter(c => VA.num(c.prezzo) > 0);
   const hm = s.hotelMatrix && s.hotelMatrix.id && s.hotelMatrix.attivo !== false ? s.hotelMatrix : null;
   const hmUrl = hm ? linkHM(hm, q) : '';
-  const hmBlocco = hm ? `<div class="notice" style="margin-bottom:14px">Prezzi e disponibilità presi in tempo reale dal sistema di prenotazione della struttura: prenoti direttamente, al prezzo migliore.</div><div class="camere">${(s.camere || []).map(c => { const det = [c.mq ? c.mq + ' m²' : '', `fino a ${h(c.ospiti)} ospiti`, ...(c.servizi || []).slice(0, 6).map(h)].filter(Boolean).join(' · '); return `<div class="card camera">${galleriaCamera(c, s.tema)}<div><h3 style="color:var(--link)">${h(c.nome)}</h3><span class="small muted">${det}</span></div><div class="piano"><div class="pinfo">${(() => { const L = liveDi(s, q), x = liveCamera(L, c);
-        if (L && L.stato === 'carico') return '<span class="muted">Verifico la disponibilità…</span>';
-        if (L && L.stato === 'ok') return x && x.disponibili > 0 && x.totale > 0 ? `<strong style="font-size:19px">${euro(x.totale)}</strong> <span class="small muted">per ${n} ${n === 1 ? 'notte' : 'notti'}</span>${x.disponibili <= 1 ? '<br><span class="small" style="color:var(--cta);font-weight:700">Ne resta 1</span>' : ''}` : '<strong style="color:var(--cta)">Non disponibile nelle tue date</strong>';
-        return VA.num(c.prezzo) > 0 ? `da <strong style="font-size:19px">${euro(c.prezzo)}</strong> a notte` : '<span class="muted">Prezzo sul booking engine</span>'; })()}</div>${(() => { const L = liveDi(s, q), x = liveCamera(L, c); return L && L.stato === 'ok' && !(x && x.disponibili > 0) ? '' : `<a class="btn small" href="${h(hmUrl)}" target="_blank" rel="noopener">Verifica e prenota</a>`; })()}</div></div>`; }).join('')}</div><div class="addbar"><span class="small muted">Scegli la camera e prenoti qui, con le tue date e il numero di ospiti, senza lasciare ViaggiAbruzzo.</span><a class="btn" href="${h(hmUrl)}" target="_blank" rel="noopener">Verifica disponibilità e prenota</a></div><p class="small muted" style="margin:10px 0 0">Se la pagina di prenotazione non si apre: <button class="linkbtn" type="button" data-act="copiaLink" data-url="${h(hmUrl)}">copia il link</button> e incollalo nel browser.</p>` : '';
+  const L = hm ? liveDi(s, q) : null;
+  const luogo = [s.indirizzo || s.comune].filter(x => x && !/completare/i.test(x)).join('');
+  const mappa = luogo ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.nome + ', ' + luogo)}` : '';
+  const liveTot = L && L.stato === 'ok' ? (L.camere || []).filter(x => x.disponibili > 0 && x.totale > 0).map(x => x.totale) : [];
+  const da = prezzoDa(s);
+  const prezzoTop = liveTot.length ? `<span class="small muted">${nn}, ${h(ospitiTxt)}, da</span><strong class="num">${euro(Math.min(...liveTot))}</strong>`
+    : da ? `<span class="small muted">a partire da</span><strong class="num">${euro(da)}</strong><span class="small muted">a notte</span>` : '';
   const faq = D.info.filter(i => i.ambito === 'struttura' && i.rif === s.id && i.visibilita === 'sito').sort((a, b) => (a.ordine ?? 99) - (b.ordine ?? 99));
   const vicine = esperienzeOrd().filter(e => e.pubblicata && (e.struttura === s.id || (s.comune && e.comune === s.comune))).slice(0, 3);
-  // camere dalla più economica (per le date scelte); quelle esaurite o non prenotabili in fondo
-  const prevCam = (c, pid) => VA.preventivoSoggiorno({ struttura: s, camera: c, checkIn: q.checkIn, checkOut: q.checkOut, piano: pid, quantita: 1, adulti: Math.min(q.adulti, c.ospiti), bambini: 0, oggiISO: oggi });
-  const minCam = c => { if (VA.disponibili(s, c, D.prenotazioni, q.checkIn, q.checkOut) <= 0) return Infinity; const t = VA.PIANI.map(p => prevCam(c, p.id)).filter(x => x.ok).map(x => x.totale); return t.length ? Math.min(...t) : Infinity; };
-  const ordinate = prezzate.map(c => ({ c, m: minCam(c) })).sort((a, b) => a.m - b.m || VA.num(a.c.prezzo) - VA.num(b.c.prezzo)).map(x => x.c);
-  const blocchi = ordinate.map(c => {
-    const disp = VA.disponibili(s, c, D.prenotazioni, q.checkIn, q.checkOut);
-    const piani = VA.PIANI.map(p => ({ p, prev: prevCam(c, p.id) })).sort((a, b) => (a.prev.ok ? a.prev.totale : Infinity) - (b.prev.ok ? b.prev.totale : Infinity)).map(({ p, prev }) => {
-      const ok = prev.ok && disp > 0;
-      const cond = p.cancGiorni != null ? (prev.cancellabileFino ? `<span style="color:var(--ok);font-weight:700">Cancellazione gratuita fino al ${dataIT(prev.cancellabileFino, { day: 'numeric', month: 'long' })}</span>` : '<span class="muted">Cancellazione gratuita non più disponibile</span>') : `<span class="muted">Prezzo scontato del ${p.sconto}%, nessun rimborso</span>`;
-      return `<div class="piano"><div class="pinfo"><strong>${p.nome}</strong><br>${cond}</div>
-        <div class="pprezzo num">${ok ? `<strong style="font-size:19px">${euro(prev.totale)}</strong><br><span class="small muted">${n} ${n === 1 ? 'notte' : 'notti'}</span>` : `<span class="small muted">${disp > 0 ? h(prev.motivo) : 'Esaurita'}</span>`}</div>
-        ${ok ? `<label class="psel"><span class="small muted" style="display:block">Camere</span><select name="q|${h(c.id)}|${p.id}" aria-label="Quante ${h(c.nome)}, tariffa ${p.nome}">${Array.from({ length: disp + 1 }, (_, k) => `<option>${k}</option>`).join('')}</select></label>` : ''}</div>`;
-    }).join('');
-    const det = [c.mq ? c.mq + ' m²' : '', `fino a ${h(c.ospiti)} ospiti`, ...(c.servizi || []).map(h)].filter(Boolean).join(' · ');
-    const ic = infoCamera(s, c, true);
-    return `<div class="card camera">${galleriaCamera(c, s.tema)}<div><h3 style="color:var(--link)">${h(c.nome)}</h3><span class="small muted">${det}</span>${disp > 0 && disp <= 1 ? `<br><span class="small" style="color:var(--cta);font-weight:700">Ne resta ${disp}</span>` : ''}</div>${ic.length ? `<details class="caminfo"><summary>Informazioni sulla camera (${ic.length})</summary>${ic.map(i => `<p><strong>${h(i.domanda)}</strong><br>${h(i.risposta)}</p>`).join('')}</details>` : ''}${piani}</div>`;
-  }).join('');
-  return `<div class="wrap"><p class="crumbs"><button data-go="home">Home</button> › <button data-go="cerca">Soggiorni</button> › ${h(s.nome)}</p>
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px"><div><p class="eyebrow">${h([TIPI[s.tipo], s.indirizzo || s.comune].filter(x => x && !/completare/i.test(x)).join(' · '))}</p><h1>${h(s.nome)}</h1></div><div style="display:flex;flex-wrap:wrap;gap:8px">${S.canEdit ? `<button class="btn sec small" data-act="bo" data-tab="struttura" data-id="${h(s.id)}" data-edit="1">${ico('modifica')}Modifica pagina</button>` : ''}${prezzate.length ? '<a class="btn" href="#disponibilita">Vedi le camere</a>' : ''}</div></div>
-    <div class="gallery">${carosello(s, s.nome, 'ill big') || media(s, s.tema, s.nome, 'ill big')}${fotoDi(s).length > 1 ? (fotoDi(s).filter(f => !copDi(s).includes(f)).length ? fotoDi(s).filter(f => !copDi(s).includes(f)) : fotoDi(s).slice(1)).slice(0, 4).map(f => imgFoto(f, s.nome)).join('') : (s.servizi || []).slice(0, 4).map((x, i) => `<div class="tile" style="background:${['#0B3954', '#3B82A0', '#1D5577', '#A9432E'][i]}">${h(x)}</div>`).join('')}</div>
-    <div class="layout"><div class="mainc" style="gap:10px">${/completare/i.test(s.descrizione) ? '<div class="notice warn">Le informazioni su questa struttura sono in arrivo.</div>' : paragrafi(s.descrizione)}
-      ${(s.servizi || []).length ? `<h2 style="font-size:26px;margin-top:12px">Servizi più apprezzati</h2><div class="pills">${s.servizi.map(x => `<span class="chip">${h(x)}</span>`).join('')}</div>` : ''}</div>
-      ${prezzate.length ? `<div class="aside card" style="padding:18px">${formRicerca('formgrid', `<input type="hidden" name="ritorno" value="${h(s.id)}"><p class="serif full" style="font-size:22px;margin:0">Le tue date</p>`)}</div>` : ''}</div>
-    ${s.prezziDiProva && !hm ? '<p class="small muted" style="margin-top:20px">Prezzi indicativi di prova: quelli definitivi arriveranno da Hotel Matrix o dal back-office.</p>' : ''}
-    <section id="disponibilita" class="section" style="margin-top:28px"><h2>Disponibilità</h2><p class="muted" style="margin:4px 0 12px">${dataIT(q.checkIn, { weekday: 'long', day: 'numeric', month: 'long' })} – ${dataIT(q.checkOut, { weekday: 'long', day: 'numeric', month: 'long' })}</p>
-      ${hm ? hmBlocco : prezzate.length ? `<form data-form="aggiungiSoggiorno"><input type="hidden" name="sid" value="${h(s.id)}"><div class="camere">${blocchi}</div>
-        <div class="addbar"><span class="small muted">Prezzo per camera per tutto il soggiorno.${VA.num(s.tassa) ? ` Tassa di soggiorno ${euro(s.tassa)} a persona a notte, in struttura.` : ''}</span><button class="btn" type="submit">Aggiungi al carrello</button></div></form>`
-      : `<div style="max-width:640px">${formChiedi(s.id, s.nome)}</div>`}</section>
-    ${hm && urlOk(hm.offerte) ? `<section class="section"><div class="card pad" style="display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between"><div style="min-width:0;flex:1 1 300px"><h2 style="font-size:26px">Offerte del momento</h2><p class="muted" style="margin:6px 0 0">Tutte le offerte aggiornate di ${h(s.nome)}, con prezzi e condizioni, sul nostro sistema di prenotazione.</p><p class="small muted" style="margin:6px 0 0">Se la pagina non si apre: <button class="linkbtn" type="button" data-act="copiaLink" data-url="${h(hm.offerte)}">copia il link</button>.</p></div><a class="btn" href="${h(hm.offerte)}" target="_blank" rel="noopener">Vedi le offerte</a></div></section>` : ''}
-    ${pacchettiDi(s).length ? `<section class="section"><h2 style="margin-bottom:12px">Pacchetti e offerte</h2><div class="grid scorri pk-grid">${gruppiPk(s).map(g => cardGruppo(s, g)).join('')}</div><p style="margin:10px 0 0"><button class="linkbtn" data-go="offerte">Tutte le offerte delle nostre strutture</button></p></section>` : ''}
-    ${faq.length ? `<section class="section"><h2>Domande frequenti</h2><p class="muted" style="margin:4px 0 12px">Le risposte arrivano dal back-office e le usa anche l'assistente.</p><div style="display:flex;flex-direction:column;gap:8px">${faq.map((i, k) => `<details class="faq" ${k < 2 ? 'open' : ''}><summary>${h(i.domanda)}</summary><p>${h(i.risposta)}</p></details>`).join('')}</div><p><button class="linkbtn" data-go="pianifica">Hai un'altra domanda? Chiedi all'assistente</button></p></section>` : ''}
-    <section class="section"><h2 style="margin-bottom:12px">Regole della struttura</h2><dl class="card rules"><div><dt>Check-in</dt><dd>dalle ${h(s.checkIn || '—')}</dd></div><div><dt>Check-out</dt><dd>entro le ${h(s.checkOut || '—')}</dd></div><div><dt>Animali</dt><dd>${h(s.animali || 'da definire')}</dd></div><div><dt>Tassa di soggiorno</dt><dd>${VA.num(s.tassa) ? euro(s.tassa) + ' a persona a notte' : 'No'}</dd></div></dl></section>
-    ${vicine.length ? `<section class="section"><h2 style="margin-bottom:16px">Da fare nei dintorni</h2><div class="grid scorri">${vicine.map(cardEsperienza).join('')}</div></section>` : ''}
-    ${bloccoGuide('strutture', s.id)}</div>`;
-};
+  const haOfferte = pacchettiDi(s).length > 0 || (hm && urlOk(hm.offerte));
+  const serv = s.servizi || [];
+  const tuttiServ = [...new Set([...serv, ...(s.camere || []).flatMap(c => c.servizi || [])])].filter(x => !/\bletto\b|letti\b|m²/i.test(x));
 
+  /* galleria come Booking: una grande, due a destra, una fila sotto con «+N foto» */
+  const fs = fotoDi(s);
+  let gal;
+  if (fs.length >= 3) {
+    const sotto = fs.slice(3, 8), resto = fs.length - 3 - sotto.length;
+    gal = `<div class="bk-gal">${fotoBtn(s, null, fs[0], 0, 'g-big')}${fotoBtn(s, null, fs[1], 1, 'g-dx')}${fotoBtn(s, null, fs[2], 2, 'g-dx')}${sotto.length ? `<div class="g-sotto">${sotto.map((f, i) => fotoBtn(s, null, f, i + 3, 'g-s', i === sotto.length - 1 && resto > 0 ? `+${resto} foto` : '')).join('')}</div>` : ''}</div>`;
+  } else if (fs.length) gal = `<div class="bk-gal uno">${fotoBtn(s, null, fs[0], 0, 'g-big', fs.length > 1 ? `+${fs.length - 1} foto` : '')}</div>`;
+  else gal = `<div class="gallery">${media(s, s.tema, s.nome, 'ill big')}${serv.slice(0, 4).map((x, i) => `<div class="tile" style="background:${['#0B3954', '#3B82A0', '#1D5577', '#A9432E'][i]}">${h(x)}</div>`).join('')}</div>`;
+
+  /* tabella delle camere */
+  const miniFoto = c => { const f = fotoDi(c); return f.length ? fotoBtn(s, c, f[0], 0, 'g-cam', f.length > 1 ? `${f.length} foto` : '') : ''; };
+  const scelteCam = c => { const x = (c.servizi || []).filter(v => /colazion|prosecco|cancellaz|pensione|cena/i.test(v)); return x.map(v => `<li class="bk-ok">${ico('spunta')}${h(v)}</li>`).join(''); };
+  const cellaTipo = c => {
+    const letto = (c.servizi || []).find(v => /\bletto\b|letti\b/i.test(v));
+    const altri = (c.servizi || []).filter(v => v !== letto).slice(0, 6);
+    const ic = infoCamera(s, c, true);
+    const extra = [c.descrizione ? `<p>${h(c.descrizione)}</p>` : '', (c.servizi || []).length > 6 ? `<ul class="bk-serv">${c.servizi.map(v => `<li>${ico('spunta')}${h(v)}</li>`).join('')}</ul>` : '', ...ic.map(i => `<p><strong>${h(i.domanda)}</strong><br>${h(i.risposta)}</p>`)].join('');
+    return `<div class="bk-cam">${miniFoto(c)}<div style="min-width:0"><span class="bk-cnome">${h(c.nome)}</span><p class="bk-meta">${[letto ? h(letto) : '', c.mq ? c.mq + ' m²' : ''].filter(Boolean).join(' · ')}</p><ul class="bk-serv">${altri.map(v => `<li>${ico('spunta')}${h(v)}</li>`).join('')}</ul>${extra ? `<details><summary>Più dettagli</summary>${extra}</details>` : ''}</div></div>`;
+  };
+  const cellaOsp = c => `<td class="bk-osp" data-l="Ospiti"><span aria-label="fino a ${h(c.ospiti)} ospiti" role="img">${Array.from({ length: Math.min(VA.num(c.ospiti) || 2, 6) }, () => ico('persona')).join('')}</span></td>`;
+  const testa = `<thead><tr><th scope="col">Tipologia di alloggio</th><th scope="col">Ospiti</th><th scope="col">Prezzo per ${nn}</th><th scope="col">Le tue scelte</th><th scope="col">Seleziona</th><th scope="col" class="bk-riep-h"><span class="sr">Prenota</span></th></tr></thead>`;
+  let tabella = '';
+  if (hm) {
+    const cam = s.camere || [];
+    const righe = cam.map((c, k) => {
+      const x = liveCamera(L, c), st = L && L.stato;
+      let prezzo, libera = true;
+      if (st === 'carico') prezzo = '<span class="small muted">Verifico la disponibilità…</span>';
+      else if (st === 'ok') { if (x && x.disponibili > 0 && x.totale > 0) prezzo = `<strong class="bk-tot num">${euro(x.totale)}</strong><span class="small muted">per ${nn}</span>${x.disponibili <= 2 ? `<span class="bk-ultime">${x.disponibili === 1 ? 'Ne resta solo 1!' : `Ne restano solo ${x.disponibili}!`}</span>` : ''}`; else { prezzo = '<span class="bk-no">Non disponibile nelle tue date</span>'; libera = false; } }
+      else prezzo = VA.num(c.prezzo) > 0 ? `<span class="small muted">a partire da</span><strong class="bk-tot num">${euro(c.prezzo)}</strong><span class="small muted">a notte</span>` : '<span class="small muted">Prezzo nel passaggio successivo</span>';
+      const riep = k === 0 ? `<td class="bk-riep" rowspan="${cam.length}"><div class="bk-riep-in"><strong>${h(nn)} · ${h(ospitiTxt)}</strong><span class="small muted">${dataIT(q.checkIn, { day: 'numeric', month: 'short' })} – ${dataIT(q.checkOut, { day: 'numeric', month: 'short', year: 'numeric' })}</span><a class="btn full" href="${h(hmUrl)}" target="_blank" rel="noopener">Prenoterò</a><ul><li>Date e ospiti sono già inseriti</li><li>Scegli camera e tariffa nel passaggio successivo</li><li>Prenoti direttamente con la struttura</li></ul></div></td>` : '';
+      return `<tr${libera ? '' : ' class="bk-esaurita"'}><td class="bk-tip">${cellaTipo(c)}</td>${cellaOsp(c)}<td class="bk-pr" data-l="Prezzo per ${nn}">${prezzo}</td><td data-l="Le tue scelte"><ul class="bk-scelte">${scelteCam(c)}<li>${ico('spunta')}Prezzo diretto della struttura</li></ul></td><td data-l="Seleziona">${libera ? `<a class="btn small" href="${h(hmUrl)}" target="_blank" rel="noopener">Prenota</a>` : '<span class="small muted">Prova altre date</span>'}</td>${riep}</tr>`;
+    }).join('');
+    tabella = `<div class="bk-tw"><table class="bk-tab">${testa}<tbody>${righe}</tbody></table></div>
+      <div class="bk-solo-m addbar"><span class="small muted">${h(nn)} · ${h(ospitiTxt)}</span><a class="btn" href="${h(hmUrl)}" target="_blank" rel="noopener">Prenoterò</a></div>
+      <p class="small muted" style="margin:10px 0 0">Scegli camera e tariffa e prenoti qui, senza lasciare ViaggiAbruzzo: le tue date e gli ospiti sono già inseriti. Se la prenotazione non si apre: <button class="linkbtn" type="button" data-act="copiaLink" data-url="${h(hmUrl)}">copia il link</button> e incollalo nel browser.</p>`;
+  } else if (prezzate.length) {
+    const prevCam = (c, pid) => VA.preventivoSoggiorno({ struttura: s, camera: c, checkIn: q.checkIn, checkOut: q.checkOut, piano: pid, quantita: 1, adulti: Math.min(q.adulti, c.ospiti), bambini: 0, oggiISO: oggi });
+    const minCam = c => { if (VA.disponibili(s, c, D.prenotazioni, q.checkIn, q.checkOut) <= 0) return Infinity; const t = VA.PIANI.map(p => prevCam(c, p.id)).filter(x => x.ok).map(x => x.totale); return t.length ? Math.min(...t) : Infinity; };
+    const ordinate = prezzate.map(c => ({ c, m: minCam(c) })).sort((a, b) => a.m - b.m || VA.num(a.c.prezzo) - VA.num(b.c.prezzo)).map(x => x.c);
+    const totRighe = ordinate.length * VA.PIANI.length;
+    let k = 0;
+    const righe = ordinate.map(c => {
+      const disp = VA.disponibili(s, c, D.prenotazioni, q.checkIn, q.checkOut);
+      const piani = VA.PIANI.map(p => ({ p, prev: prevCam(c, p.id) })).sort((a, b) => (a.prev.ok ? a.prev.totale : Infinity) - (b.prev.ok ? b.prev.totale : Infinity));
+      return piani.map(({ p, prev }, j) => {
+        const ok = prev.ok && disp > 0;
+        const cond = p.cancGiorni != null ? (prev.cancellabileFino ? `<li class="bk-ok">${ico('spunta')}Cancellazione gratuita fino al ${dataIT(prev.cancellabileFino, { day: 'numeric', month: 'long' })}</li>` : `<li>${ico('info')}Cancellazione gratuita non più disponibile</li>`) : `<li>${ico('info')}Prezzo scontato del ${p.sconto}%, nessun rimborso</li>`;
+        const riep = k++ === 0 ? `<td class="bk-riep" rowspan="${totRighe}"><div class="bk-riep-in"><strong>${h(nn)} · ${h(ospitiTxt)}</strong><button class="btn full" type="submit">Prenoterò</button><ul><li>Scegli quante camere nella colonna «Seleziona»</li><li>Prezzo per camera per tutto il soggiorno</li></ul></div></td>` : '';
+        return `<tr${disp > 0 ? '' : ' class="bk-esaurita"'}>${j === 0 ? `<td class="bk-tip" rowspan="${piani.length}">${cellaTipo(c)}${disp > 0 && disp <= 1 ? '<span class="bk-ultime">Ne resta solo 1!</span>' : ''}</td>${cellaOsp(c).replace('<td', `<td rowspan="${piani.length}"`)}` : ''}<td class="bk-pr" data-l="Prezzo per ${nn}">${ok ? `<strong class="bk-tot num">${euro(prev.totale)}</strong><span class="small muted">per ${nn}</span>` : `<span class="small muted">${disp > 0 ? h(prev.motivo) : 'Esaurita'}</span>`}</td><td data-l="Le tue scelte"><ul class="bk-scelte"><li><strong>${h(p.nome)}</strong></li>${cond}${scelteCam(c)}</ul></td><td data-l="Seleziona">${ok ? `<select name="q|${h(c.id)}|${p.id}" aria-label="Quante ${h(c.nome)}, tariffa ${h(p.nome)}">${Array.from({ length: disp + 1 }, (_, x) => `<option>${x}</option>`).join('')}</select>` : ''}</td>${riep}</tr>`;
+      }).join('');
+    }).join('');
+    tabella = `<form data-form="aggiungiSoggiorno"><input type="hidden" name="sid" value="${h(s.id)}"><div class="bk-tw"><table class="bk-tab">${testa}<tbody>${righe}</tbody></table></div>
+      <div class="bk-solo-m addbar"><span class="small muted">Prezzo per camera per tutto il soggiorno.</span><button class="btn" type="submit">Prenoterò</button></div>
+      ${VA.num(s.tassa) ? `<p class="small muted" style="margin:10px 0 0">Tassa di soggiorno ${euro(s.tassa)} a persona a notte, in struttura.</p>` : ''}</form>`;
+  } else tabella = `<div style="max-width:640px">${formChiedi(s.id, s.nome)}</div>`;
+
+  const tabs = [['bk-panoramica', 'Panoramica'], ['disponibilita', 'Info e prezzi'], ['bk-servizi', 'Servizi'], haOfferte ? ['bk-offerte', 'Offerte'] : null, ['bk-regole', 'Regole della casa'], faq.length ? ['bk-faq', 'Domande frequenti'] : null].filter(Boolean);
+  const regole = [['orologio', 'Check-in', s.checkIn ? `dalle ${h(s.checkIn)}` : '—'], ['orologio', 'Check-out', s.checkOut ? `entro le ${h(s.checkOut)}` : '—'], ['cuore', 'Animali', h(s.animali || 'da definire')], ['info', 'Tassa di soggiorno', VA.num(s.tassa) ? euro(s.tassa) + ' a persona a notte, da pagare in struttura' : 'Non prevista'], hm ? ['prenotazione', 'Prenotazione e pagamento', `Sul sistema di prenotazione di ${h(s.nome)}: prezzi, condizioni di cancellazione e pagamento sono indicati prima di confermare.`] : null].filter(Boolean);
+
+  return `<div class="wrap bk"><p class="crumbs"><button data-go="home">Home</button> › <button data-go="cerca">Soggiorni</button> › ${h(s.nome)}</p>
+    <nav class="bk-tabs" aria-label="Sezioni della pagina">${tabs.map(([id, t]) => `<button type="button" data-act="vaiA" data-id="${id}">${t}</button>`).join('')}</nav>
+    <div class="bk-top" id="bk-panoramica"><div style="min-width:0"><p class="eyebrow">${h(TIPI[s.tipo] || s.tipo || '')}</p><h1>${h(s.nome)}</h1>${luogo ? `<p class="bk-ind">${ico('mappa')}<span>${h(luogo)}</span>${mappa ? ` – <a href="${h(mappa)}" target="_blank" rel="noopener">Mostra sulla mappa</a>` : ''}</p>` : ''}</div>
+      <div class="bk-azioni">${S.canEdit ? `<button class="btn sec small" data-act="bo" data-tab="struttura" data-id="${h(s.id)}" data-edit="1">${ico('modifica')}Modifica pagina</button>` : ''}<button class="btn sec small" type="button" data-act="condividi">${ico('condividi')}Condividi</button><button class="btn" type="button" data-act="vaiA" data-id="disponibilita">Prenota ora</button></div></div>
+    ${gal}
+    <div class="bk-pan"><div class="mainc" style="gap:10px;min-width:0">${serv.length ? `<ul class="bk-pop" aria-label="Servizi più apprezzati">${serv.slice(0, 8).map(x => `<li>${ico(icoServ(x))}${h(x)}</li>`).join('')}</ul>` : ''}
+      ${/completare/i.test(s.descrizione) ? '<div class="notice warn">Le informazioni su questa struttura sono in arrivo.</div>' : paragrafi(s.descrizione)}</div>
+      <aside class="bk-forza"><h3>Punti di forza della struttura</h3>${s.breve ? `<p class="small" style="margin:0">${h(s.breve)}</p>` : ''}<ul>${serv.slice(0, 5).map(x => `<li>${ico('spunta')}${h(x)}</li>`).join('')}</ul>${prezzoTop ? `<div class="bk-prezzo">${prezzoTop}</div>` : ''}<button class="btn full" type="button" data-act="vaiA" data-id="disponibilita">Prenota ora</button></aside></div>
+    ${s.prezziDiProva && !hm ? '<p class="small muted" style="margin-top:20px">Prezzi indicativi di prova: quelli definitivi arriveranno da Hotel Matrix o dal back-office.</p>' : ''}
+    <section id="disponibilita" class="section" style="margin-top:28px"><h2>Disponibilità</h2>${hm ? '<p class="muted" style="margin:4px 0 0">Prezzi e disponibilità in tempo reale dal sistema di prenotazione della struttura.</p>' : ''}
+      ${prezzate.length || hm ? formRicerca('bk-cerca', `<input type="hidden" name="ritorno" value="${h(s.id)}">`) : ''}
+      ${tabella}</section>
+    <section id="bk-servizi" class="section"><h2 style="margin-bottom:12px">Servizi di ${h(s.nome)}</h2>${tuttiServ.length ? `<ul class="bk-tutti">${tuttiServ.map(x => `<li>${ico(icoServ(x))}${h(x)}</li>`).join('')}</ul>` : '<p class="muted">In arrivo.</p>'}</section>
+    ${haOfferte ? `<div id="bk-offerte">${hm && urlOk(hm.offerte) ? `<section class="section"><div class="card pad" style="display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between"><div style="min-width:0;flex:1 1 300px"><h2 style="font-size:26px">Offerte del momento</h2><p class="muted" style="margin:6px 0 0">Tutte le offerte aggiornate di ${h(s.nome)}, con prezzi e condizioni, sul nostro sistema di prenotazione.</p></div><a class="btn" href="${h(hm.offerte)}" target="_blank" rel="noopener">Vedi le offerte</a></div></section>` : ''}
+    ${pacchettiDi(s).length ? `<section class="section"><h2 style="margin-bottom:12px">Pacchetti e offerte</h2><div class="grid scorri pk-grid">${gruppiPk(s).map(g => cardGruppo(s, g)).join('')}</div><p style="margin:10px 0 0"><button class="linkbtn" data-go="offerte">Tutte le offerte delle nostre strutture</button></p></section>` : ''}</div>` : ''}
+    <section id="bk-regole" class="section"><h2 style="margin-bottom:12px">Regole della casa</h2><dl class="bk-regole">${regole.map(([i, t, v]) => `<div><dt>${ico(i)}${t}</dt><dd>${v}</dd></div>`).join('')}</dl></section>
+    ${faq.length ? `<section id="bk-faq" class="section"><h2>Domande frequenti su ${h(s.nome)}</h2><div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">${faq.map((i, k) => `<details class="faq" ${k < 2 ? 'open' : ''}><summary>${h(i.domanda)}</summary><p>${h(i.risposta)}</p></details>`).join('')}</div><p><button class="linkbtn" data-go="pianifica">Hai un'altra domanda? Chiedi all'assistente</button></p></section>` : ''}
+    ${vicine.length ? `<section class="section"><h2 style="margin-bottom:16px">Da fare nei dintorni</h2><div class="grid scorri">${vicine.map(cardEsperienza).join('')}</div></section>` : ''}
+    ${bloccoGuide('strutture', s.id)}
+    <div class="bk-mbar"><div class="bk-prezzo" style="border:0;padding:0">${prezzoTop || `<strong>${h(s.nome)}</strong>`}</div><button class="btn" type="button" data-act="vaiA" data-id="disponibilita">Vedi le camere</button></div></div>`;
+};
 /* ---------- offerte e pacchetti ---------- */
 const scadPk = p => (VA.isISO(p.scadenza) ? p.scadenza : '');
 const scadutoPk = p => !!scadPk(p) && scadPk(p) < VA.oggi();
@@ -2488,6 +2660,24 @@ function controllaCookie() { if (S.view === 'backoffice') { const el = document.
 window.addEventListener('hashchange', controllaCookie);
 setTimeout(controllaCookie, 600);
 document.addEventListener('click', () => setTimeout(controllaCookie, 0));
+
+/* pagina struttura: sezioni, condivisione, foto a tutto schermo */
+ACT.vaiA = d => { const el = document.getElementById(d.id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+ACT.condividi = async () => { const u = location.href; try { if (navigator.share) { await navigator.share({ title: document.title, url: u }); return; } await navigator.clipboard.writeText(u); flash('ok', 'Link copiato: puoi incollarlo in un messaggio.'); } catch (e) { if (e && e.name === 'AbortError') return; flash('warn', 'Copia questo indirizzo: ' + u); } render(); };
+ACT.foto = d => {
+  const s = struttura(d.sid); if (!s) return;
+  const c = d.cid ? (s.camere || []).find(x => x.id === d.cid) : null;
+  const fs = fotoDi(c || s); if (!fs.length) return;
+  let i = Number(d.i) || 0;
+  const vecchio = document.getElementById('bk-lb'); if (vecchio) vecchio.remove();
+  const el = document.createElement('div'); el.id = 'bk-lb'; el.className = 'bk-lb'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Foto di ' + (c || s).nome);
+  const draw = () => { el.innerHTML = `<button class="lb-x" type="button" aria-label="Chiudi">×</button>${fs.length > 1 ? '<button class="lb-n lb-p" type="button" aria-label="Foto precedente">‹</button>' : ''}<figure><img src="${h(blobSrc(fs[i]))}" alt="${h((c || s).nome)}, foto ${i + 1} di ${fs.length}"><figcaption>${h((c || s).nome)} · ${i + 1} / ${fs.length}</figcaption></figure>${fs.length > 1 ? '<button class="lb-n lb-s" type="button" aria-label="Foto successiva">›</button>' : ''}`; };
+  const tasti = e => { if (e.key === 'Escape') chiudi(); else if (e.key === 'ArrowLeft') sposta(-1); else if (e.key === 'ArrowRight') sposta(1); };
+  const chiudi = () => { el.remove(); document.removeEventListener('keydown', tasti); };
+  const sposta = k => { i = (i + k + fs.length) % fs.length; draw(); };
+  el.addEventListener('click', e => { e.stopPropagation(); const t = e.target; if (t === el || t.closest('.lb-x')) chiudi(); else if (t.closest('.lb-p')) sposta(-1); else if (t.closest('.lb-s')) sposta(1); });
+  draw(); document.body.appendChild(el); document.addEventListener('keydown', tasti); const x = el.querySelector('.lb-x'); if (x) x.focus();
+};
 
 avvio();
 })();
