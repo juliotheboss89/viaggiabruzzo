@@ -64,7 +64,7 @@ sost("function go(view, p = {}) {",
   `const VA_DETT = ['struttura', 'esperienza', 'guida', 'evento'];
 function vaHash(view, p = {}) { return HASH.includes(view) ? '#' + view : VA_DETT.includes(view) && p.id ? '#' + view + '=' + encodeURIComponent(p.id) : view === 'zona' && p.z ? '#zona=' + encodeURIComponent(p.z) : ''; }
 function vaLeggiHash() { const hv = (location.hash || '').slice(1); S.p = {}; if (HASH.includes(hv)) { S.view = hv; return; } const [hk, hid] = hv.split('='); if (hid && VA_DETT.includes(hk)) { S.view = hk; S.p = { id: decodeURIComponent(hid) }; } else if (hid && hk === 'zona') { S.view = 'zona'; S.p = { z: decodeURIComponent(hid) }; } else S.view = 'home'; }
-window.addEventListener('popstate', () => { vaLeggiHash(); S.flash = null; S.editing = false; render(); window.scrollTo(0, 0); });
+window.addEventListener('popstate', () => { const hv = (location.hash || '').slice(1); if (hv && !HASH.includes(hv) && !hv.includes('=')) return; vaLeggiHash(); S.flash = null; S.editing = false; render(); window.scrollTo(0, 0); });
 function go(view, p = {}) {`, 'go helper');
 sost("try { history.replaceState(null, '', HASH.includes(view) ? '#' + view : location.pathname + location.search); } catch (e) { /* ignorato */ }",
   "try { const u = vaHash(view, p); if (u !== location.hash) history.pushState(null, '', u || location.pathname + location.search); } catch (e) { /* ignorato */ }", 'go url');
