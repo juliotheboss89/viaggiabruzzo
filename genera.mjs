@@ -17,12 +17,17 @@ copia(SRC, OUT);
 // 10/12/2026: i contenuti del portale (strutture, esperienze, domande, contatti) stanno in dati/*.json e finiscono in dist/dati.json.
 // Foto, descrizioni delle camere, prezzi e disponibilità arrivano dal vivo da Hotel Matrix (api/portal?a=catalog e api/vetrina).
 const leggi = f => JSON.parse(readFileSync(join(R, 'dati', f), 'utf8'));
+// 28/12/2026: impostazioni, eventi e luoghi consigliati si salvano dal back-office del sito (file creati al primo salvataggio)
+const leggiSe = (f, d) => existsSync(join(R, 'dati', f)) ? leggi(f) : d;
+const CONTATTI = { id: 'contatti', telefono: '3899490945', whatsapp: '3899490945', dalle: '08:00', alle: '23:00' };
+const impostazioni = leggiSe('impostazioni.json', []);
 const dati = {
   strutture: leggi('strutture.json'),
   esperienze: leggi('esperienze.json'),
-  info: leggi('info.json').map(i => ({ ...i, visibilita: 'sito' })),
-  impostazioni: [{ id: 'contatti', telefono: '3899490945', whatsapp: '3899490945', dalle: '08:00', alle: '23:00' }],
-  articoli: leggi('guide.json'), eventi: [], consigliati: [], domande: [], prenotazioni: [],
+  // le voci «solo staff» non finiscono nel sito pubblico
+  info: leggi('info.json').map(i => ({ ...i, visibilita: i.visibilita || 'sito' })).filter(i => i.visibilita === 'sito'),
+  impostazioni: [{ ...CONTATTI, ...(impostazioni.find(x => x.id === 'contatti') || {}) }, ...impostazioni.filter(x => x.id !== 'contatti')],
+  articoli: leggi('guide.json'), eventi: leggiSe('eventi.json', []), consigliati: leggiSe('consigliati.json', []), domande: [], prenotazioni: [],
 };
 writeFileSync(join(OUT, 'dati.json'), JSON.stringify(dati));
 let idx = readFileSync(join(OUT, 'index.html'), 'utf8');
@@ -70,14 +75,16 @@ sost("try { history.replaceState(null, '', HASH.includes(view) ? '#' + view : lo
   "try { const u = vaHash(view, p); if (u !== location.hash) history.pushState(null, '', u || location.pathname + location.search); } catch (e) { /* ignorato */ }", 'go url');
 
 // foto delle guide (id «guida-<id>»): file statici in /guide/img, non asset del prototipo
-sost("const blobSrc = id => UUID_RE.test(id) ? `${HM_API}?a=photo&id=${id}` : '/_blob/' + id;",
-  "const blobSrc = id => UUID_RE.test(id) ? `${HM_API}?a=photo&id=${id}` : id.startsWith('guida-') ? '/guide/img/' + id.slice(6) + '-1600.jpg' : '/_blob/' + id;", 'blobSrc');
+sost("UUID_RE.test(id) ? `${HM_API}?a=photo&id=${id}` : '/_blob/' + id);",
+  "UUID_RE.test(id) ? `${HM_API}?a=photo&id=${id}` : id.startsWith('guida-') ? '/guide/img/' + id.slice(6) + '-1600.jpg' : '/_blob/' + id);", 'blobSrc');
 if (ORIGINE && !/rel="canonical"/.test(idx)) idx = idx.replace(/<\/head>/i, `<link rel="canonical" href="${ORIGINE}/">${TUTTE.map(l => `<link rel="alternate" hreflang="${l}" href="${ORIGINE}${PERCORSI[l].home === '/' ? '/' : PERCORSI[l].home}">`).join('')}<link rel="alternate" hreflang="x-default" href="${ORIGINE}/"></head>`);
 // barra delle lingue nel portale (il portale è in italiano; le altre lingue hanno le loro pagine)
 if (!idx.includes('class="va-lingue"')) idx = idx.replace('<header class="top">', `<div class="va-lingue" style="background:#082a3f;padding:4px 16px;display:flex;justify-content:flex-end;gap:4px;font:600 13px 'DM Sans',system-ui,sans-serif">${TUTTE.map(l => `<a href="${PERCORSI[l].home}" hreflang="${l}" lang="${l}" title="${NOMI[l]}" style="color:#fff;text-decoration:none;padding:2px 6px;border-radius:6px;${l === 'it' ? 'background:rgba(255,255,255,.15)' : 'opacity:.8'}"${l === 'it' ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('')}</div><header class="top">`);
 if (!idx.includes("va:lingua")) idx = idx.replace(/<\/body>/i, invitoLingua() + '</body>');
 writeFileSync(join(OUT, 'index.html'), idx);
 writeFileSync(join(OUT, '.nojekyll'), '');
+// 28/12/2026: www.viaggiabruzzo.it/area-riservata porta al back-office del portale (accesso con il login del gestionale)
+writeFileSync(join(OUT, 'area-riservata.html'), '<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Area riservata · ViaggiAbruzzo.it</title><meta http-equiv="refresh" content="0;url=/#backoffice"><script>location.replace("/#backoffice")</script></head><body><p><a href="/#backoffice">Vai all\'area riservata</a></p></body></html>');
 // motori di ricerca e assistenti IA (GEO): tutti ammessi esplicitamente
 const BOT = ['Googlebot', 'Bingbot', 'Google-Extended', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Applebot', 'Applebot-Extended', 'CCBot', 'DuckAssistBot', 'Meta-ExternalAgent'];
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\n${BOT.map(b => `User-agent: ${b}\nAllow: /\n`).join('\n')}${ORIGINE ? `\nSitemap: ${ORIGINE}/sitemap.xml\n` : ''}`);

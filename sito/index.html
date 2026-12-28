@@ -967,6 +967,109 @@ const fotoOk = id => typeof id === 'string' && /^[A-Za-z0-9_-]{8,64}$/.test(id);
 // 10/12/2026: sul sito pubblico le foto arrivano da Hotel Matrix (id uuid); nel prototipo su claude.ai restano gli asset (/_blob/)
 const HM_API = 'https://gestionale.hotelmatrix.it/api/portal';
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+/* ---------- back-office sul sito vero (28/12/2026) ----------
+   Sul sito (fuori da claude.ai) si entra con email e password del gestionale Hotel Matrix: solo l'amministratore della piattaforma.
+   Ogni salvataggio diventa un commit su dati/*.json del repository viaggiabruzzo (api/viaggiabruzzo del gestionale) e il server
+   ripubblica il sito entro 5 minuti. Foto, camere e prezzi delle strutture collegate restano quelli del gestionale. */
+const BO_API = HM_API.replace(/portal$/, 'viaggiabruzzo');
+const BO_FILE = ['strutture', 'esperienze', 'info', 'articoli', 'impostazioni', 'eventi', 'consigliati'];
+const BO_SITO = { raw: {}, sha: {}, sess: null, catalogo: null, fotoLocali: {} };
+const boSess = {
+  leggi() { try { return JSON.parse(localStorage.getItem('va:bo') || 'null'); } catch (e) { return null; } },
+  scrivi(x) { try { if (x) localStorage.setItem('va:bo', JSON.stringify(x)); else localStorage.removeItem('va:bo'); } catch (e) { /* ignorato */ } },
+};
+const clona = x => JSON.parse(JSON.stringify(x));
+async function boChiama(corpo, conToken = true) {
+  const s = BO_SITO.sess;
+  if (conToken && s && s.refresh_token && (!s.expires_at || s.expires_at * 1000 < Date.now() + 60000)) {
+    BO_SITO.sess = await boChiama({ a: 'refresh', refresh_token: s.refresh_token }, false); boSess.scrivi(BO_SITO.sess);
+  }
+  const r = await fetch(BO_API, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(conToken && BO_SITO.sess ? { Authorization: 'Bearer ' + BO_SITO.sess.access_token } : {}) }, body: JSON.stringify(corpo) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(j.error || 'Errore ' + r.status); e.status = r.status; e.boMsg = j.error || 'Servizio non raggiungibile: riprova tra poco.'; throw e; }
+  return j;
+}
+function boDerivaD(coll) {
+  let v = clona(BO_SITO.raw[coll] || []);
+  if (coll === 'info') v = v.map(i => ({ ...i, visibilita: i.visibilita || 'sito' }));
+  D[coll] = v;
+  if (coll === 'strutture') {
+    D.strutture.forEach(st => { if (st.prezziDiProva) (st.camere || []).forEach(c => { c.prezzo = 0; c.prezzoAlta = 0; }); });
+    if (BO_SITO.catalogo) applicaCatalogo(BO_SITO.catalogo);
+  }
+}
+// foto, collegamenti e prezzi di prova delle strutture collegate a Hotel Matrix li mette la pagina: nel file resta quello che c'era
+function boGuardaHM(nuovo, vecchio) {
+  if (!vecchio || !(nuovo.hotelMatrix && nuovo.hotelMatrix.id)) return nuovo;
+  const rimetti = (o, v, k) => { if (v && k in v) o[k] = clona(v[k]); else delete o[k]; };
+  const out = { ...nuovo }; rimetti(out, vecchio, 'foto'); rimetti(out, vecchio, 'copertine');
+  out.camere = (nuovo.camere || []).map(c => { const v = (vecchio.camere || []).find(x => x.id === c.id), o = { ...c };
+    rimetti(o, v, 'foto'); rimetti(o, v, 'matrix'); if (out.prezziDiProva && v) { rimetti(o, v, 'prezzo'); rimetti(o, v, 'prezzoAlta'); }
+    if (v && !v.descrizione && o.descrizione && o.descrizione === c.descrizione && BO_SITO.catalogo) { /* descrizione presa dal gestionale: non si copia */
+      const daHM = (BO_SITO.catalogo || []).flatMap(p => p.room_types || []).some(t => t.description === o.descrizione); if (daHM) delete o.descrizione; }
+    return o; });
+  return out;
+}
+const boErr = (msg, code) => Object.assign(new Error(msg), { code, boMsg: msg });
+async function boSalva(coll, fn) {
+  if (!BO_FILE.includes(coll)) throw boErr('Questa parte non si gestisce dal sito.', 'invalid_argument');
+  const dopo = fn(clona(BO_SITO.raw[coll] || []));
+  try { const r = await boChiama({ a: 'salva', file: coll, dati: dopo, sha: BO_SITO.sha[coll] || '' }); BO_SITO.raw[coll] = dopo; BO_SITO.sha[coll] = r.sha; }
+  catch (e) { if (e.status === 409) await boAvvia().catch(() => {}); throw e; }
+  boDerivaD(coll);
+}
+const boNuovoId = coll => coll.slice(0, 3) + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const BO_DB = {
+  doc(path) {
+    const [coll, id] = String(path).split('/');
+    return {
+      set: doc => boSalva(coll, arr => { const v = arr.find(x => x.id === id), n0 = { ...clona(doc), id }, n = coll === 'strutture' ? boGuardaHM(n0, v) : n0; return v ? arr.map(x => x.id === id ? n : x) : [...arr, n]; }),
+      update: ch => boSalva(coll, arr => { if (!arr.some(x => x.id === id)) throw boErr('Scheda non trovata: ricarica la pagina.', 'invalid_argument'); return arr.map(x => { if (x.id !== id) return x; const n = { ...x, ...clona(ch), id }; return coll === 'strutture' ? boGuardaHM(n, x) : n; }); }),
+      delete: () => boSalva(coll, arr => arr.filter(x => x.id !== id)),
+      get: async () => { const v = (BO_SITO.raw[coll] || []).find(x => x.id === id); return { exists: !!v, id, data: () => v && clona(v) }; },
+    };
+  },
+  collection(coll) {
+    return {
+      add: doc => { const id = boNuovoId(coll); return boSalva(coll, arr => [...arr, { ...clona(doc), id }]).then(() => ({ id })); },
+      get: async () => ({ docs: (BO_SITO.raw[coll] || []).map(x => ({ id: x.id, data: () => clona(x) })) }),
+      onSnapshot: (ok, ko) => { if (ko) ko(boErr('non disponibile sul sito')); return () => {}; },
+    };
+  },
+};
+async function boRiduci(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ko(new Error('foto illeggibile')); i.src = url; });
+    const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.84);
+  } finally { URL.revokeObjectURL(url); }
+}
+const BO_ASSETS = {
+  async upload(file) { const dati = await boRiduci(file); const r = await boChiama({ a: 'foto', tipo: 'image/jpeg', dati }); BO_SITO.fotoLocali[r.id] = dati; return { id: r.id, contentType: 'image/jpeg' }; },
+  async delete() { /* le foto restano nel repository: si tolgono solo dalla scheda */ },
+};
+async function boAvvia() {
+  const j = await boChiama({ a: 'leggi' });
+  for (const k of BO_FILE) {
+    const f = j.file && j.file[k]; if (!f) continue;
+    let raw = Array.isArray(f.dati) ? f.dati : [];
+    // contatti non ancora salvati dal back-office: si parte da quelli che il sito mostra già
+    if (k === 'impostazioni' && !raw.some(x => x.id === 'contatti')) { const c = D.impostazioni.find(x => x.id === 'contatti'); if (c) raw = [clona(c), ...raw]; }
+    BO_SITO.raw[k] = raw; BO_SITO.sha[k] = f.sha; boDerivaD(k);
+  }
+  S.db = BO_DB; S.assets = BO_ASSETS; S.canEdit = true; S.boSito = true; S.boEmail = j.email || (BO_SITO.sess && BO_SITO.sess.email) || '';
+  aggiorna();
+}
+async function boRiprendi() {
+  const s = boSess.leggi(); if (!s || !s.access_token || (s.expires_at && s.expires_at * 1000 < Date.now())) { boSess.scrivi(null); return; }
+  BO_SITO.sess = s; S.boCarico = true; aggiorna();
+  try { await boAvvia(); }
+  catch (e) { console.warn('back-office', e); if (e.status === 401 || e.status === 403) { BO_SITO.sess = null; boSess.scrivi(null); } }
+  S.boCarico = false; aggiorna();
+}
 const CENTRO_EMAIL = 'prenotazioni@viaggiabruzzo.it';   // 11/12: sul sito si mostra solo l'indirizzo @viaggiabruzzo.it (le richieste dei moduli arrivano comunque al centro prenotazioni)
 const T0 = Date.now();
 const statico = () => !S.db;
@@ -978,7 +1081,7 @@ async function inviaPortale(dati, sid) {
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !j.ok) throw new Error(j.error || 'Invio non riuscito');
 }
-const blobSrc = id => UUID_RE.test(id) ? `${HM_API}?a=photo&id=${id}` : '/_blob/' + id;
+const blobSrc = id => BO_SITO.fotoLocali[id] || (/^f-[0-9a-f]{18}$/.test(id) ? '/foto/' + id + '.jpg' : UUID_RE.test(id) ? `${HM_API}?a=photo&id=${id}` : '/_blob/' + id);
 const fotoDi = x => (x && Array.isArray(x.foto) ? x.foto.filter(fotoOk) : []);
 const copScelte = x => { const fs = fotoDi(x); return (x && Array.isArray(x.copertine) ? x.copertine : []).filter(f => fs.includes(f)); };
 const copDi = x => { const c = copScelte(x); return c.length ? c : fotoDi(x).slice(0, 1); };
@@ -1706,13 +1809,14 @@ function vistaPiano(pl) {
 /* ---------- back-office ---------- */
 const BO_TABS = [['dashboard', 'Dashboard'], ['prenotazioni', 'Prenotazioni'], ['prenotare', 'Come prenotare'], ['strutture', 'Strutture e camere'], ['esperienze', 'Esperienze ed escursioni'], ['guide', 'Guide e articoli'], ['domande', 'Domande degli ospiti'], ['info', 'Informazioni del portale']];
 VIEWS.backoffice = () => {
+  if (!S.canEdit && S.dbStato === 'statico') return S.boCarico ? `<div class="wrap section"><p class="muted">Accesso al back-office in corso…</p></div>` : `<div class="wrap section" style="max-width:460px"><h1>Area riservata</h1><p class="muted" style="margin:6px 0 0">Entra con l'email e la password del gestionale Hotel Matrix.</p>${S.boErr ? `<div class="notice warn" role="alert" style="margin-top:14px">${h(S.boErr)}</div>` : ''}${S.boPre ? `<form class="card pad" data-form="boCodice" style="display:flex;flex-direction:column;gap:12px;margin-top:14px"><p style="margin:0">${S.boPre.need === 'totp' ? 'Scrivi il codice di 6 cifre dell\'app di autenticazione (come nel gestionale).' : `Ti abbiamo mandato un codice via email a <b>${h(S.boPre.email || '')}</b>.`}</p><label class="f">Codice<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="9" required placeholder="6 cifre" autofocus></label><button class="btn" type="submit" ${S.boAttesa ? 'disabled' : ''}>${S.boAttesa ? 'Verifica in corso…' : 'Verifica e entra'}</button>${S.boPre.need === 'email' ? '<button class="btn ghost" type="button" data-act="boReinvia">Mandami un altro codice</button>' : ''}<button class="btn ghost" type="button" data-act="boAnnulla">Torna a email e password</button></form>` : `<form class="card pad" data-form="boLogin" style="display:flex;flex-direction:column;gap:12px;margin-top:14px"><label class="f">Email<input type="email" name="email" autocomplete="username" required value="${h(S.boMailT || '')}"></label><label class="f">Password<input type="password" name="password" autocomplete="current-password" required></label><button class="btn" type="submit" ${S.boAttesa ? 'disabled' : ''}>${S.boAttesa ? 'Accesso in corso…' : 'Entra'}</button></form>`}<p class="small muted" style="margin-top:10px">Possono entrare solo gli amministratori del portale.</p></div>`;
   if (!S.canEdit) return `<div class="wrap section" style="max-width:720px"><h1>Area riservata</h1><div class="notice warn" style="margin-top:14px">Il back-office è riservato allo staff: serve l'accesso in modifica a questo portale.</div></div>`;
   const aperte = D.domande.filter(d => d.stato === 'da_rispondere').length;
   const t = S.bo.tab;
   const corpo = (BO[t] || BO.dashboard)();
   return `<div class="bo-area"><div class="wrap"><div class="bo"><nav class="bo-nav" aria-label="Back-office"><p class="eyebrow bo-eyebrow">Back-office</p>
-    ${BO_TABS.map(([k, l]) => `<button data-act="bo" data-tab="${k}" ${t === k || (k === 'strutture' && t === 'struttura') || (k === 'esperienze' && t === 'esperienza') || (k === 'guide' && t === 'articolo') ? 'aria-current="page"' : ''}><span class="lbl">${ico({ esperienze: 'esperienze', info: 'info', guide: 'guide', prenotare: 'prenotazione' }[k] || k)}${l}</span>${k === 'domande' && aperte ? `<span class="badge">${aperte}</span>` : ''}</button>`).join('')}
-    <button data-go="home" class="bo-sito"><span class="lbl">${ico('sito')}Vai al sito</span></button></nav><div class="bo-main">${corpo}</div></div></div></div>`;
+    ${BO_TABS.filter(([k]) => !S.boSito || !['prenotazioni', 'prenotare', 'domande'].includes(k)).map(([k, l]) => `<button data-act="bo" data-tab="${k}" ${t === k || (k === 'strutture' && t === 'struttura') || (k === 'esperienze' && t === 'esperienza') || (k === 'guide' && t === 'articolo') ? 'aria-current="page"' : ''}><span class="lbl">${ico({ esperienze: 'esperienze', info: 'info', guide: 'guide', prenotare: 'prenotazione' }[k] || k)}${l}</span>${k === 'domande' && aperte ? `<span class="badge">${aperte}</span>` : ''}</button>`).join('')}
+    <button data-go="home" class="bo-sito"><span class="lbl">${ico('sito')}Vai al sito</span></button>${S.boSito ? `<button data-act="boEsci" class="bo-sito"><span class="lbl">${ico('riservata')}Esci${S.boEmail ? ` <span class="small muted">(${h(S.boEmail)})</span>` : ''}</span></button>` : ''}</nav><div class="bo-main">${S.boSito ? '<div class="notice" style="margin-bottom:16px">Stai modificando il sito vero: ogni salvataggio va online entro circa 5 minuti. Foto, camere e prezzi delle strutture collegate si cambiano nel gestionale Hotel Matrix.</div>' : ''}${corpo}</div></div></div></div>`;
 };
 const BO = {};
 BO.dashboard = () => {
@@ -2057,7 +2161,7 @@ FORM.salvaGuidaPrenotazioni = fd => scrivi(() => S.db.doc('impostazioni/guida-pr
 async function scrivi(fn, ok) {
   if (!S.db) { flash('err', 'Il salvataggio non è disponibile in questa visualizzazione.'); render(); return false; }
   try { await fn(); S.editing = false; if (ok) flash('ok', ok); render(); return true; }
-  catch (e) { console.error(e); flash('err', e && e.code === 'invalid_argument' ? 'Non hai i permessi per questa modifica, oppure i dati non sono validi.' : 'Salvataggio non riuscito: riprova tra poco.'); S.editing = false; render(); return false; }
+  catch (e) { console.error(e); flash('err', e && e.boMsg ? e.boMsg : e && e.code === 'invalid_argument' ? 'Non hai i permessi per questa modifica, oppure i dati non sono validi.' : 'Salvataggio non riuscito: riprova tra poco.'); S.editing = false; render(); return false; }
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-go],[data-act]'); if (!t) return;
@@ -2600,10 +2704,11 @@ async function caricaStatico() {
     for (const k of Object.keys(D)) S.arrivati.add(k);
     D.strutture.forEach(st => { if (st.prezziDiProva) (st.camere || []).forEach(c => { c.prezzo = 0; c.prezzoAlta = 0; }); });   // niente prezzi di prova: arrivano da Hotel Matrix
     render();
+    boRiprendi();
   } catch (e) { console.warn('dati', e); S.dbStato = 'assente'; render(); return; }
   try {
     const cat = await fetch(HM_API + '?a=catalog').then(r => r.ok ? r.json() : Promise.reject(new Error('catalogo ' + r.status)));
-    applicaCatalogo(cat); aggiorna();
+    BO_SITO.catalogo = cat; applicaCatalogo(cat); aggiorna();
     await prezziDa();
   } catch (e) { console.warn('catalogo Hotel Matrix', e); }
 }
@@ -2679,6 +2784,27 @@ ACT.foto = d => {
   draw(); document.body.appendChild(el); document.addEventListener('keydown', tasti); const x = el.querySelector('.lb-x'); if (x) x.focus();
 };
 
+/* back-office sul sito vero: accesso e uscita */
+FORM.boLogin = async fd => {
+  S.boErr = ''; S.boAttesa = true; S.boMailT = String(fd.get('email') || '').trim(); render();
+  try {
+    const r = await boChiama({ a: 'login', email: String(fd.get('email') || '').trim(), password: String(fd.get('password') || '') }, false);
+    if (r && r.need) { S.boPre = r; S.boAttesa = false; render(); return; }   // secondo passaggio: codice via email o app
+    BO_SITO.sess = r; boSess.scrivi(BO_SITO.sess); await boAvvia(); flash('ok', 'Sei nel back-office: ogni salvataggio va online sul sito entro circa 5 minuti.');
+  } catch (e) { BO_SITO.sess = null; boSess.scrivi(null); S.boErr = e.boMsg || e.message || 'Accesso non riuscito: riprova.'; }
+  S.boAttesa = false; render();
+};
+FORM.boCodice = async fd => {
+  S.boErr = ''; S.boAttesa = true; render();
+  try {
+    BO_SITO.sess = await boChiama({ a: 'mfa', pre: S.boPre && S.boPre.pre, code: String(fd.get('code') || '').trim() }, false);
+    S.boPre = null; boSess.scrivi(BO_SITO.sess); await boAvvia(); flash('ok', 'Sei nel back-office: ogni salvataggio va online sul sito entro circa 5 minuti.');
+  } catch (e) { S.boErr = e.boMsg || e.message || 'Codice non corretto: riprova.'; if (e.status === 401 && /scadut/i.test(S.boErr)) S.boPre = null; BO_SITO.sess = null; boSess.scrivi(null); }
+  S.boAttesa = false; render();
+};
+ACT.boReinvia = async () => { S.boErr = ''; try { await boChiama({ a: 'mfa_resend', pre: S.boPre && S.boPre.pre }, false); flash('ok', 'Ti abbiamo mandato un nuovo codice'); } catch (e) { S.boErr = e.boMsg || e.message; if (e.status === 401) S.boPre = null; } render(); };
+ACT.boAnnulla = () => { S.boPre = null; S.boErr = ''; render(); };
+ACT.boEsci = () => { BO_SITO.sess = null; boSess.scrivi(null); location.hash = '#home'; location.reload(); };
 avvio();
 })();
 </script>
